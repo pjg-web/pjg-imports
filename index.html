@@ -15,7 +15,7 @@ header{position:relative;background:linear-gradient(105deg,#12C8C5 0%,#258FE8 48
 .cart-btn{position:absolute;right:max(20px,calc((100vw - 1200px)/2));top:50%;transform:translateY(-50%);width:44px;height:44px;padding:0;border:1px solid #ffffffa8;color:#fff;background:#ffffff20;border-radius:11px;font-size:0;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:2px}
 .cart-btn span{font-size:11px}
 .cart-btn::before{content:"🛒";font-size:18px}
-.hero{max-width:1200px;margin:0 auto;padding:22px 20px 18px}.category-cover{display:none;width:100%;max-width:760px;height:auto;margin:0 auto;border-radius:14px}
+.hero:empty{display:none}.hero{max-width:1200px;margin:0 auto;padding:0 20px}.category-cover{display:none;width:100%;max-width:760px;height:auto;margin:22px auto 18px;border-radius:14px}
 .controls{max-width:1200px;margin:0 auto;padding:18px 20px 22px;display:flex;gap:12px;flex-wrap:wrap}
 .search{flex:1;min-width:230px;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:15px;background:white;outline-color:var(--turquoise)}
 .filter{border:1px solid var(--line);border-radius:12px;padding:0 14px;background:white;color:var(--ink);font-weight:600}
@@ -48,7 +48,7 @@ footer{background:var(--brown);color:#fff;text-align:center;padding:28px 18px;fo
 </head>
 <body>
 <header><div class="brand"><img class="brand-logo" src="logo-pjg.jpg" alt="Logotipo original PJG IMPORTS"><div><div class="slogan">IMPORTAMOS CALIDAD, ENTREGAMOS CONFIANZA.</div></div><button class="cart-btn" onclick="openCart()">🛒 Carrito (<span id="cartCount">0</span>)</button></div></header>
-<section class="hero"><img id="cover-accessories" class="category-cover" src="portada-accesorios.jpg" alt="" onerror="this.style.display='none'"><img id="cover-foods" class="category-cover" src="assets/alimentos/portada-alimentos.webp" alt="Portada de Alimentos"></section>
+<section class="hero"><img id="cover-accessories" class="category-cover" src="portada-accesorios.jpg" alt="" onerror="this.style.display='none'"><img id="cover-foods" class="category-cover" src="assets/alimentos/portada-alimentos.jpg?v=4" alt="Portada de Alimentos" onerror="this.style.display='none';this.closest('.hero').style.display='none'"></section>
 <section class="controls"><input id="search" class="search" type="search" placeholder="Buscar por nombre o código..." aria-label="Buscar productos"><select id="category" class="filter"><option value="all">Todas las categorías</option><option value="ACCESORIOS PERSONALES">Accesorios personales</option><option value="ALIMENTOS">Alimentos</option><option value="BAÑO">Baño</option><option value="AÑO NUEVO">Año Nuevo</option></select><select id="availability" class="filter"><option value="all">Todos los productos</option><option value="available">Disponibles</option><option value="sold">Agotados</option></select></section>
 <div class="count" id="count"></div><main class="grid" id="products"></main>
 <footer><div class="gold">PJG IMPORTS</div><p>IMPORTAMOS CALIDAD, ENTREGAMOS CONFIANZA.</p></footer>
