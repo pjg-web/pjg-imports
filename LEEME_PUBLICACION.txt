@@ -1,0 +1,20 @@
+PJG IMPORTS — PAQUETE DE PUBLICACIÓN
+=====================================
+
+Este paquete contiene el sitio web y los archivos multimedia adicionales para ACCESORIOS PERSONALES.
+
+SUBIDA:
+1. Descomprime este ZIP.
+2. Abre la carpeta PJG_IMPORTS_tienda.
+3. Sube TODO su contenido al repositorio pjg-web/pjg-imports, rama main, conservando la carpeta assets.
+4. Si GitHub pregunta si deseas reemplazar index.html y los archivos existentes, confirma.
+5. Espera la publicación de GitHub Pages.
+
+IMPORTANTE:
+- Mantén index.html en la raíz del repositorio.
+- Mantén la carpeta assets al mismo nivel que index.html.
+- No subas la carpeta contenedora PJG_IMPORTS_tienda como una subcarpeta dentro del repositorio: sube su CONTENIDO.
+- Los videos 4057.mp4 y 133061.mp4 están asociados respectivamente a PER-010 (Colet de Silicona) y PER-011 (Abanico).
+- El video PER-005 se conserva del paquete de tienda existente.
+
+Este paquete incluye galerías ampliadas para PER-001, PER-008, PER-010 y PER-011, usando archivos originales localizados y revisados en la conversación.

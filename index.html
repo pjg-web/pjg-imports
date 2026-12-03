@@ -19,10 +19,10 @@ header{background:linear-gradient(110deg,var(--turquoise),var(--navy));color:#ff
 .grid{max-width:1200px;margin:0 auto;padding:0 20px 60px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .card{background:#fff;border:1px solid var(--line);border-radius:17px;overflow:hidden;box-shadow:0 3px 12px #14243b0a;position:relative}
 .photo{height:270px;background:#fff;display:flex;align-items:center;justify-content:center;padding:12px;position:relative}
-.photo img{cursor:zoom-in;max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain}
+.photo img{max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain}
 .card.sold .photo img{opacity:.48;filter:grayscale(.3)}
 .sold-ribbon{position:absolute;left:0;right:0;top:48%;transform:translateY(-50%);background:#a92d36d9;color:white;text-align:center;padding:11px 6px;font-size:18px;font-weight:800;letter-spacing:2px}
-.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;padding:0 10px 10px}.gallery img{width:100%;height:96px;cursor:zoom-in;object-fit:contain;background:#f8fafc;border-radius:7px}.product-video{padding:0 12px 12px}.product-video video{width:100%;max-height:220px;border-radius:10px;background:#111}.category-tag{font-size:10px;color:var(--muted);margin:3px 0 8px;text-transform:uppercase;letter-spacing:.7px}.info{padding:16px}.code{font-size:11px;color:var(--gold);font-weight:800;letter-spacing:1px}.name{font-size:17px;line-height:1.3;margin:8px 0 12px;min-height:44px;text-transform:uppercase;font-weight:900;letter-spacing:.45px;background:linear-gradient(90deg,var(--navy),var(--gold),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 1px 0 #7925c81a}
+.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;padding:0 10px 10px}.gallery img{width:100%;height:76px;object-fit:contain;background:#f8fafc;border-radius:7px}.product-video{padding:0 12px 12px}.product-video video{width:100%;max-height:220px;border-radius:10px;background:#111}.category-tag{font-size:10px;color:var(--muted);margin:3px 0 8px;text-transform:uppercase;letter-spacing:.7px}.info{padding:16px}.code{font-size:11px;color:var(--gold);font-weight:800;letter-spacing:1px}.name{font-size:17px;line-height:1.3;margin:8px 0 12px;min-height:44px;text-transform:uppercase;font-weight:900;letter-spacing:.45px;background:linear-gradient(90deg,var(--navy),var(--gold),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 1px 0 #7925c81a}
 .status{font-size:12px;font-weight:800;letter-spacing:.6px;color:#23804e}.sold .status{color:#a92d36}
 .prices{display:flex;justify-content:space-between;gap:8px;align-items:end;margin:12px 0 14px}.price-label{font-size:11px;color:var(--muted)}.price{font-size:13px;font-weight:600;color:#7b8492;text-decoration:line-through}.liquidation-label{font-size:11px;color:var(--pink);font-weight:700}.liquidation{font-size:21px;font-weight:800;color:var(--pink)}
 .add{width:100%;border:0;border-radius:10px;background:var(--navy);color:white;padding:12px;font-weight:700;cursor:pointer}.add:disabled{background:#b7bdc6;color:#fff;cursor:not-allowed}
@@ -38,9 +38,9 @@ footer{background:var(--brown);color:#fff;text-align:center;padding:28px 18px;fo
 </style>
 </head>
 <body>
-<header><div class="brand"><img class="brand-logo" src="logo-pjg.jpg" alt="Logotipo original PJG IMPORTS"><div><div class="slogan">IMPORTAMOS CALIDAD, ENTREGAMOS CONFIANZA.</div></div><button class="cart-btn" onclick="openCart()">🛒 Carrito (<span id="cartCount">0</span>)</button></div></header>
+<header><div class="brand"><img class="brand-logo" src="assets/logo-pjg.jpg" alt="Logotipo original PJG IMPORTS"><div><div class="slogan">IMPORTAMOS CALIDAD, ENTREGAMOS CONFIANZA.</div></div><button class="cart-btn" onclick="openCart()">🛒 Carrito (<span id="cartCount">0</span>)</button></div></header>
 <section class="hero"><div class="eyebrow">CATÁLOGO ONLINE</div><h2>Accesorios personales</h2><p>Encuentra tu próximo accesorio favorito. Consulta disponibilidad y realiza tu pedido por WhatsApp.</p></section>
-<section class="controls"><input id="search" class="search" type="search" placeholder="Buscar por nombre o código..." aria-label="Buscar productos"><select id="category" class="filter"><option value="all">Todas las categorías</option><option value="ACCESORIOS PERSONALES">Accesorios personales</option><option value="ALIMENTOS">Alimentos</option><option value="BAÑO">Baño</option><option value="AÑO NUEVO">Año Nuevo</option></select><select id="availability" class="filter"><option value="all">Todos los productos</option><option value="available">Disponibles</option><option value="sold">Agotados</option></select></section>
+<section class="controls"><input id="search" class="search" type="search" placeholder="Buscar por nombre o código..." aria-label="Buscar productos"><select id="category" class="filter"><option value="all">Todas las categorías</option><option value="ACCESORIOS PERSONALES">Accesorios personales</option><option value="BAÑO">Baño</option><option value="AÑO NUEVO">Año Nuevo</option></select><select id="availability" class="filter"><option value="all">Todos los productos</option><option value="available">Disponibles</option><option value="sold">Agotados</option></select></section>
 <div class="count" id="count"></div><main class="grid" id="products"></main>
 <footer><div class="gold">PJG IMPORTS</div><p>IMPORTAMOS CALIDAD, ENTREGAMOS CONFIANZA.</p></footer>
 <div class="overlay" id="cartOverlay" onclick="if(event.target===this)closeCart()"><div class="modal"><div class="modal-head"><h3>Tu carrito</h3><button class="close" onclick="closeCart()">×</button></div><div class="cart-list" id="cartList"></div><div class="total"><span>Total</span><span id="cartTotal">S/ 0</span></div><button class="checkout" onclick="checkout()">Realizar pedido por WhatsApp</button><p class="note" id="waNote">Los pedidos se enviarán al WhatsApp de PJG IMPORTS: 945 725 360.</p></div></div>
@@ -54,7 +54,8 @@ const PRODUCTS = [
     "available": false,
     "price": 7,
     "liquidation": 6,
-    "image": "per-001.jpg"
+    "image": "assets/per-001.jpg",
+    "gallery": ["assets/per-001-02.jpg","assets/per-001-03.jpg","assets/per-001-04.jpg","assets/per-001-05.jpg","assets/per-001-06.jpg"]
   },
   {
     "code": "PER-002-PJG",
@@ -64,7 +65,7 @@ const PRODUCTS = [
     "available": false,
     "price": 23,
     "liquidation": 20,
-    "image": "per-002.jpg"
+    "image": "assets/per-002.jpg"
   },
   {
     "code": "PER-003-PJG",
@@ -74,7 +75,7 @@ const PRODUCTS = [
     "available": false,
     "price": 12,
     "liquidation": 10,
-    "image": "per-003.jpg"
+    "image": "assets/per-003.jpg"
   },
   {
     "code": "PER-004-PJG",
@@ -84,7 +85,7 @@ const PRODUCTS = [
     "available": false,
     "price": 9,
     "liquidation": 8,
-    "image": "per-004.jpg"
+    "image": "assets/per-004.jpg"
   },
   {
     "code": "PER-005-PJG",
@@ -94,7 +95,7 @@ const PRODUCTS = [
     "available": false,
     "price": 12,
     "liquidation": 11,
-    "image": "per-005.jpg"
+    "image": "assets/per-005.jpg"
   },
   {
     "code": "PER-006-PJG",
@@ -104,7 +105,7 @@ const PRODUCTS = [
     "available": false,
     "price": 1,
     "liquidation": 1,
-    "image": "per-006.jpg"
+    "image": "assets/per-006.jpg"
   },
   {
     "code": "PER-007-PJG",
@@ -114,7 +115,7 @@ const PRODUCTS = [
     "available": false,
     "price": 1,
     "liquidation": 1,
-    "image": "per-007.jpg"
+    "image": "assets/per-007.jpg"
   },
   {
     "code": "PER-008-PJG",
@@ -124,7 +125,8 @@ const PRODUCTS = [
     "available": true,
     "price": 13,
     "liquidation": 11.5,
-    "image": "per-008.jpg",
+    "image": "assets/per-008.jpg",
+    "gallery": ["assets/per-008-02.jpg","assets/per-008-03.jpg","assets/per-008-04.jpg"]
   },
   {
     "code": "PER-009-PJG",
@@ -134,7 +136,7 @@ const PRODUCTS = [
     "available": false,
     "price": 5,
     "liquidation": 4,
-    "image": "per-009.jpg"
+    "image": "assets/per-009.jpg"
   },
   {
     "code": "PER-010-PJG",
@@ -144,7 +146,9 @@ const PRODUCTS = [
     "available": true,
     "price": 1,
     "liquidation": 0.5,
-    "image": "per-010.jpg"
+    "image": "assets/per-010.jpg",
+    "gallery": ["assets/per-010-02.jpg","assets/per-010-03.jpg"],
+    "video": "assets/per-010-video.mp4"
   },
   {
     "code": "PER-011-PJG",
@@ -154,7 +158,9 @@ const PRODUCTS = [
     "available": true,
     "price": 2.5,
     "liquidation": 1.5,
-    "image": "per-011.jpg"
+    "image": "assets/per-011.jpg",
+    "gallery": ["assets/per-011-02.jpg","assets/per-011-03.jpg","assets/per-011-04.jpg","assets/per-011-05.jpg"],
+    "video": "assets/per-011-video.mp4"
   },
   {
     "code": "PER-012-PJG",
@@ -164,7 +170,7 @@ const PRODUCTS = [
     "available": true,
     "price": 6,
     "liquidation": 5,
-    "image": "per-012.jpg"
+    "image": "assets/per-012.jpg"
   },
   {
     "code": "PER-013-PJG",
@@ -174,7 +180,7 @@ const PRODUCTS = [
     "available": true,
     "price": 24,
     "liquidation": 21,
-    "image": "per-013.jpg"
+    "image": "assets/per-013.jpg"
   },
   {
     "code": "PER-014-PJG",
@@ -184,7 +190,7 @@ const PRODUCTS = [
     "available": true,
     "price": 22,
     "liquidation": 19,
-    "image": "per-014.jpg"
+    "image": "assets/per-014.jpg"
   },
   {
     "code": "PER-015-PJG",
@@ -194,7 +200,7 @@ const PRODUCTS = [
     "available": true,
     "price": 15,
     "liquidation": 13,
-    "image": "per-015.jpg"
+    "image": "assets/per-015.jpg"
   },
   {
     "code": "PER-016-PJG",
@@ -204,7 +210,7 @@ const PRODUCTS = [
     "available": true,
     "price": 15,
     "liquidation": 13,
-    "image": "per-016.jpg"
+    "image": "assets/per-016.jpg"
   },
   {
     "code": "PER-017-PJG",
@@ -214,7 +220,7 @@ const PRODUCTS = [
     "available": true,
     "price": 18,
     "liquidation": 16,
-    "image": "per-017.jpg"
+    "image": "assets/per-017.jpg"
   },
   {
     "code": "PER-018-PJG",
@@ -224,42 +230,27 @@ const PRODUCTS = [
     "available": true,
     "price": 20,
     "liquidation": 17,
-    "image": "per-018.jpg"
+    "image": "assets/per-018.jpg"
   }
 
   ,{
-    "code":"ALI-001","name":"Chocolates con Maní","category":"ALIMENTOS","stock":0,"available":false,"price":0,"liquidation":0,"image":""
-  },
-  {
-    "code":"ALI-002","name":"Panetón Las Delicias","category":"ALIMENTOS","stock":0,"available":false,"price":3,"liquidation":2.6,"image":""
-  },
-  {
-    "code":"ALI-003","name":"Máquina Chiclera Redonda","category":"ALIMENTOS","stock":2,"available":true,"price":486,"liquidation":421.2,"image":""
-  },
-  {
-    "code":"ALI-004","name":"Bolsa de Insumos de Chicles","category":"ALIMENTOS","stock":515,"available":true,"price":0.26,"liquidation":0.22,"image":""
-  },
-  {
-    "code":"ALI-005","name":"Bolsa de Insumos de Cápsulas","category":"ALIMENTOS","stock":100,"available":true,"price":0.66,"liquidation":0.57,"image":""
-  }
-  ,{
-    "code":"AÑO-001","name":"Vincha Año Nuevo","category":"AÑO NUEVO","stock":72,"available":true,"price":1,"liquidation":1,"image":"ano-001-vincha-ano-nuevo.jpg"
+    "code":"AÑO-001","name":"Vincha Año Nuevo","category":"AÑO NUEVO","stock":72,"available":true,"price":1,"liquidation":1,"image":"assets/ano-001-vincha-ano-nuevo.jpg"
   },
   {
     "code":"BAN-001-PJG","name":"Cepillo de baño con dispensador","category":"BAÑO","stock":0,"available":false,"price":4,"liquidation":4,
-    "image":"ban-001-cepillo-turquesa.jpg","gallery":["ban-001-cepillo-uso.jpg","ban-001-cepillo-medidas.jpg","ban-001-cepillo-amarillo.jpg","ban-001-cepillo-turquesa-frontal.jpg"]
+    "image":"assets/ban-001-cepillo-turquesa.jpg","gallery":["assets/ban-001-cepillo-uso.jpg","assets/ban-001-cepillo-medidas.jpg","assets/ban-001-cepillo-amarillo.jpg","assets/ban-001-cepillo-turquesa-frontal.jpg"]
   },
   {
     "code":"BAN-004-PJG","name":"Cortina de baño básica","category":"BAÑO","stock":1,"available":true,"price":15,"liquidation":13,
-    "image":"ban-004-cortina-basica.jpg"
+    "image":"assets/ban-004-cortina-basica.jpg"
   },
   {
     "code":"BAN-005-PJG","name":"Cortina de baño premium","category":"BAÑO","stock":7,"available":true,"price":15,"liquidation":13,
-    "image":"ban-005-cortina-premium-publicidad.jpg","gallery":["ban-005-modelo-1.jpg","ban-005-modelo-3.jpg","ban-005-modelo-4.jpg","ban-005-modelo-5.jpg","ban-005-modelo-7.jpg","ban-005-modelo-8.jpg","ban-005-modelo-9.jpg"]
+    "image":"assets/ban-005-cortina-premium-publicidad.jpg","gallery":["assets/ban-005-modelo-1.jpg","assets/ban-005-modelo-3.jpg","assets/ban-005-modelo-4.jpg","assets/ban-005-modelo-5.jpg","assets/ban-005-modelo-7.jpg","assets/ban-005-modelo-8.jpg","assets/ban-005-modelo-9.jpg"]
   },
   {
     "code":"BAN-006-PJG","name":"Esponjas exfoliantes (quita mugre)","category":"BAÑO","stock":0,"available":false,"price":2,"liquidation":2,
-    "image":"ban-006-esponjas-publicidad.jpg","gallery":["ban-006-esponjas-colores.jpg","ban-006-esponja-uso-1.jpg","ban-006-esponja-uso-2.jpg"],"video":"ban-006-esponjas-video.mp4"
+    "image":"assets/ban-006-esponjas-publicidad.jpg","gallery":["assets/ban-006-esponjas-colores.jpg","assets/ban-006-esponja-uso-1.jpg","assets/ban-006-esponja-uso-2.jpg"],"video":"assets/ban-006-esponjas-video.mp4"
   }
 ];
 const WHATSAPP_NUMBER = "51945725360"; // WhatsApp PJG IMPORTS (Perú).
@@ -272,7 +263,7 @@ function render(){
  const filtered=PRODUCTS.filter(p=>(p.name.toLowerCase().includes(q)||p.code.toLowerCase().includes(q))&&(c==='all'||p.category===c)&&(f==='all'||(f==='available'&&p.available)||(f==='sold'&&!p.available))).sort((a,b)=>a.category.localeCompare(b.category)||Number(b.available)-Number(a.available));
  document.getElementById('count').textContent=filtered.length+" productos";
  document.getElementById('products').innerHTML=filtered.length?filtered.map(p=>`
- <article class="card ${p.available?'':'sold'}"><div class="photo">${p.image?`<img src="${p.image}" alt="${p.name}" loading="lazy">`:`<div style="color:#8993a1;text-align:center;font-size:13px">Fotografía pendiente de cargar</div>`}${p.available?'':'<div class="sold-ribbon">AGOTADO</div>'}</div>${p.gallery?.length?`<div class="gallery">${p.gallery.map(src=>`<img src="${src}" alt="${p.name}" loading="lazy">`).join('')}</div>`:''}${p.video?`<div class="product-video"><video controls playsinline preload="metadata"><source src="${p.video}" type="video/mp4"></video></div>`:''}${p.code==="PER-005-PJG"?'<div class="product-video"><video controls playsinline preload="metadata"><source src="per-005-video.mp4" type="video/mp4"></video></div>':''}
+ <article class="card ${p.available?'':'sold'}"><div class="photo"><img src="${p.image}" alt="${p.name}" loading="lazy">${p.available?'':'<div class="sold-ribbon">AGOTADO</div>'}</div>${p.gallery?.length?`<div class="gallery">${p.gallery.map(src=>`<img src="${src}" alt="${p.name}" loading="lazy">`).join('')}</div>`:''}${p.video?`<div class="product-video"><video controls playsinline preload="metadata"><source src="${p.video}" type="video/mp4"></video></div>`:''}${p.code==="PER-005-PJG"?'<div class="product-video"><video controls playsinline preload="metadata"><source src="assets/per-005-video.mp4" type="video/mp4"></video></div>':''}
  <div class="info"><div class="code">${p.code}</div><div class="name">${p.name}</div><div class="category-tag">${p.category}</div><div class="status">${p.available?'● DISPONIBLE':'● AGOTADO'}</div>
  <div class="prices"><div><div class="price-label">Precio Lima</div><div class="price">${money(p.price)}</div></div><div><div class="liquidation-label">PRECIO LIQUIDACIÓN</div><div class="liquidation">${money(p.liquidation)}</div></div></div>
  <button class="add" ${p.available?'':'disabled'} onclick="addToCart('${p.code}')">${p.available?'Agregar al carrito':'No disponible'}</button></div></article>`).join(''):'<div class="empty">No encontramos productos con esa búsqueda.</div>';
@@ -300,19 +291,4 @@ document.getElementById('availability').addEventListener('change',render);
 document.getElementById('category').addEventListener('change',render);
 render();updateCart();
 </script>
-<div id="photoViewer" style="display:none;position:fixed;inset:0;background:#050914f5;z-index:99;align-items:center;justify-content:center;padding:55px 12px 65px">
-<button onclick="closePhotoViewer()" style="position:absolute;right:14px;top:12px;font-size:30px;color:white;background:#333;border:0;border-radius:50%;width:44px;height:44px">×</button>
-<button onclick="movePhoto(-1)" style="position:absolute;left:10px;top:48%;font-size:32px;color:white;background:#333b;border:0;border-radius:50%;width:46px;height:46px">‹</button>
-<img id="largePhoto" style="max-width:100%;max-height:100%;object-fit:contain">
-<button onclick="movePhoto(1)" style="position:absolute;right:10px;top:48%;font-size:32px;color:white;background:#333b;border:0;border-radius:50%;width:46px;height:46px">›</button>
-<div id="photoNumber" style="position:absolute;bottom:22px;color:white"></div></div>
-<script>
-let photoSet=[],photoPosition=0;
-function openPhoto(code,index){const p=PRODUCTS.find(x=>x.code===code);if(!p)return;photoSet=[p.image,...(p.gallery||[])];photoPosition=index;showPhoto();}
-function showPhoto(){document.getElementById('largePhoto').src=photoSet[photoPosition];document.getElementById('photoNumber').textContent=(photoPosition+1)+' de '+photoSet.length;const v=document.getElementById('photoViewer');v.style.display='flex';document.body.style.overflow='hidden';}
-function movePhoto(n){photoPosition=(photoPosition+n+photoSet.length)%photoSet.length;showPhoto();}
-function closePhotoViewer(){document.getElementById('photoViewer').style.display='none';document.body.style.overflow='';}
-document.addEventListener('click',e=>{const im=e.target.closest('.photo img,.gallery img');if(!im)return;const card=im.closest('.card');const code=card.querySelector('.code').textContent;const p=PRODUCTS.find(x=>x.code===code);const all=[p.image,...(p.gallery||[])];const idx=all.indexOf(im.getAttribute('src'));openPhoto(code,Math.max(0,idx));});
-document.addEventListener('keydown',e=>{if(document.getElementById('photoViewer').style.display!=='flex')return;if(e.key==='Escape')closePhotoViewer();if(e.key==='ArrowRight')movePhoto(1);if(e.key==='ArrowLeft')movePhoto(-1);});
-let startX=0;document.getElementById('photoViewer').addEventListener('touchstart',e=>{startX=e.changedTouches[0].screenX},{passive:true});document.getElementById('photoViewer').addEventListener('touchend',e=>{const dx=e.changedTouches[0].screenX-startX;if(Math.abs(dx)>45)movePhoto(dx<0?1:-1)},{passive:true});
-</script></body></html>
+</body></html>
