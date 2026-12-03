@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#12C8C5">
+<title>PJG IMPORTS | Accesorios personales</title>
+<style>
+:root{--navy:#258FE8;--gold:#7925C8;--turquoise:#12C8C5;--pink:#C51B9B;--brown:#663019;--ink:#18283d;--muted:#667085;--paper:#ffffff;--line:#e3e7ed}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+header{background:linear-gradient(110deg,var(--turquoise),var(--navy));color:#fff;padding:22px max(20px,calc((100vw - 1200px)/2));}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.brand-logo{display:block;width:min(260px,62vw);max-height:112px;object-fit:contain;object-position:left center;background:#fff;border-radius:8px;padding:5px}.brand h1{font-size:27px;letter-spacing:2px;margin:0}.slogan{font-size:12px;color:#fff;letter-spacing:1.1px;margin-top:7px}
+.cart-btn{border:1px solid #ffffff;color:#fff;background:transparent;border-radius:30px;padding:11px 17px;font-weight:700;cursor:pointer}
+.hero{max-width:1200px;margin:0 auto;padding:34px 20px 18px}.eyebrow{color:var(--pink);font-size:12px;font-weight:700;letter-spacing:1.6px}.hero h2{font-size:clamp(26px,4vw,40px);margin:9px 0;color:var(--navy)}.hero p{color:var(--muted);margin:0;line-height:1.5}
+.controls{max-width:1200px;margin:0 auto;padding:18px 20px 22px;display:flex;gap:12px;flex-wrap:wrap}
+.search{flex:1;min-width:230px;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:15px;background:white;outline-color:var(--turquoise)}
+.filter{border:1px solid var(--line);border-radius:12px;padding:0 14px;background:white;color:var(--ink);font-weight:600}
+.count{max-width:1200px;margin:0 auto;padding:0 20px 12px;color:var(--muted);font-size:13px}
+.grid{max-width:1200px;margin:0 auto;padding:0 20px 60px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:17px;overflow:hidden;box-shadow:0 3px 12px #14243b0a;position:relative}
+.photo{height:270px;background:#fff;display:flex;align-items:center;justify-content:center;padding:12px;position:relative}
+.photo img{max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain}
+.card.sold .photo img{opacity:.48;filter:grayscale(.3)}
+.sold-ribbon{position:absolute;left:0;right:0;top:48%;transform:translateY(-50%);background:#a92d36d9;color:white;text-align:center;padding:11px 6px;font-size:18px;font-weight:800;letter-spacing:2px}
+.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;padding:0 10px 10px}.gallery img{width:100%;height:76px;object-fit:contain;background:#f8fafc;border-radius:7px}.product-video{padding:0 12px 12px}.product-video video{width:100%;max-height:220px;border-radius:10px;background:#111}.category-tag{font-size:10px;color:var(--muted);margin:3px 0 8px;text-transform:uppercase;letter-spacing:.7px}.info{padding:16px}.code{font-size:11px;color:var(--gold);font-weight:800;letter-spacing:1px}.name{font-size:17px;line-height:1.3;margin:8px 0 12px;min-height:44px;text-transform:uppercase;font-weight:900;letter-spacing:.45px;background:linear-gradient(90deg,var(--navy),var(--gold),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 1px 0 #7925c81a}
+.status{font-size:12px;font-weight:800;letter-spacing:.6px;color:#23804e}.sold .status{color:#a92d36}
+.prices{display:flex;justify-content:space-between;gap:8px;align-items:end;margin:12px 0 14px}.price-label{font-size:11px;color:var(--muted)}.price{font-size:13px;font-weight:600;color:#7b8492;text-decoration:line-through}.liquidation-label{font-size:11px;color:var(--pink);font-weight:700}.liquidation{font-size:21px;font-weight:800;color:var(--pink)}
+.add{width:100%;border:0;border-radius:10px;background:var(--navy);color:white;padding:12px;font-weight:700;cursor:pointer}.add:disabled{background:#b7bdc6;color:#fff;cursor:not-allowed}
+.empty{grid-column:1/-1;text-align:center;padding:45px;color:var(--muted)}
+footer{background:var(--brown);color:#fff;text-align:center;padding:28px 18px;font-size:12px;letter-spacing:.4px}.gold{color:#12C8C5}
+.overlay{display:none;position:fixed;inset:0;background:#0b1526a6;z-index:10;align-items:center;justify-content:center;padding:16px}.overlay.open{display:flex}
+.modal{background:white;border-radius:18px;width:min(540px,100%);max-height:85vh;overflow:auto;padding:22px}.modal-head{display:flex;justify-content:space-between;align-items:center}.modal h3{margin:0;color:var(--navy)}.close{border:0;background:#eef1f5;border-radius:50%;width:34px;height:34px;font-size:20px;cursor:pointer}
+.cart-list{margin:16px 0}.cart-row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:11px 0;font-size:14px}.qty{display:flex;align-items:center;gap:8px}.qty button{border:1px solid var(--line);background:white;border-radius:6px;padding:3px 8px;cursor:pointer}
+.total{display:flex;justify-content:space-between;font-size:18px;font-weight:800;padding:15px 0}.checkout{width:100%;border:0;border-radius:10px;background:#16834b;color:white;padding:14px;font-weight:800;font-size:15px;cursor:pointer}
+.note{font-size:12px;color:var(--muted);line-height:1.45;margin-top:12px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.photo{height:240px}}
+@media(max-width:560px){.gallery img{height:58px}.gallery{gap:4px;padding:0 7px 8px}header{padding:18px 16px}.brand h1{font-size:23px}.hero{padding:27px 16px 12px}.controls{padding:14px 16px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0 12px 40px}.photo{height:175px;padding:7px}.info{padding:11px}.name{font-size:13px;min-height:54px;letter-spacing:.25px}.prices{display:block}.price{font-size:12px}.liquidation{font-size:19px;margin-top:4px}.add{padding:10px 6px;font-size:12px}.code{font-size:10px}.sold-ribbon{font-size:14px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><img class="brand-logo" src="assets/logo-pjg.jpg" alt="Logotipo original PJG IMPORTS"><div><div class="slogan">IMPORTAMOS CALIDAD, ENTREGAMOS CONFIANZA.</div></div><button class="cart-btn" onclick="openCart()">🛒 Carrito (<span id="cartCount">0</span>)</button></div></header>
+<section class="hero"><div class="eyebrow">CATÁLOGO ONLINE</div><h2>Accesorios personales</h2><p>Encuentra tu próximo accesorio favorito. Consulta disponibilidad y realiza tu pedido por WhatsApp.</p></section>
+<section class="controls"><input id="search" class="search" type="search" placeholder="Buscar por nombre o código..." aria-label="Buscar productos"><select id="category" class="filter"><option value="all">Todas las categorías</option><option value="ACCESORIOS PERSONALES">Accesorios personales</option><option value="BAÑO">Baño</option><option value="AÑO NUEVO">Año Nuevo</option></select><select id="availability" class="filter"><option value="all">Todos los productos</option><option value="available">Disponibles</option><option value="sold">Agotados</option></select></section>
+<div class="count" id="count"></div><main class="grid" id="products"></main>
+<footer><div class="gold">PJG IMPORTS</div><p>IMPORTAMOS CALIDAD, ENTREGAMOS CONFIANZA.</p></footer>
+<div class="overlay" id="cartOverlay" onclick="if(event.target===this)closeCart()"><div class="modal"><div class="modal-head"><h3>Tu carrito</h3><button class="close" onclick="closeCart()">×</button></div><div class="cart-list" id="cartList"></div><div class="total"><span>Total</span><span id="cartTotal">S/ 0</span></div><button class="checkout" onclick="checkout()">Realizar pedido por WhatsApp</button><p class="note" id="waNote">Los pedidos se enviarán al WhatsApp de PJG IMPORTS: 945 725 360.</p></div></div>
+<script>
+const PRODUCTS = [
+  {
+    "code": "PER-001-PJG",
+    "name": "Aretes de cereza",
+    "category": "ACCESORIOS PERSONALES",
+    "stock": 0,
+    "available": false,
+    "price": 7,
+    "liquidation": 6,
+    "image": "assets/per-001.jpg"
+  },
+  {
+    "code": "PER-002-PJG",
+    "name": "Cadenas con logos deportivos",
+    "category": "ACCESORIOS PERSONALES",
+    "stock": 0,
+    "available": false,
+    "price": 23,
+    "liquidation": 20,
+    "image": "assets/per-002.jpg"
+  },
+  {
+    "code": "PER-003-PJG",
+    "name": "Cofre Corazon",
+    "category": "ACCESORIOS PERSONALES",
+    "stock": 0,
+    "available": false,
+    "price": 12,
+    "liquidation": 10,
+    "image": "assets/per-003.jpg"
+  },
+  {
+    "code": "PER-004-PJG",
+    "name": "Pulseras Pandora",
+    "category": "ACCESORIOS PERSONALES",
+    "stock": 0,
+    "available": false,
+    "price": 9,
+    "liquidation": 8,
+    "image": "assets/per-004.jpg"
+  },
+  {
+    "code": "PER-005-PJG",
+    "name": "Relojes con Pulseras",
+    "category": "ACCESORIOS PERSONALES",
+    "stock": 0,
+    "available": false,
+    "price": 12,
+    "liquidation": 11,
+    "image": "assets/per-005.jpg"
+  },
+  {
+    "code": "PER-006-PJG",
+    "name": "Imprendibles de Perlitas",
+    "category": "ACCESORIOS PERSONALES",
+    "stock": 0,
+    "available": false,
+    "price": 1,
+    "liquidation": 1,
+    "image": "assets/per-006.jpg"
+  },
+  {
+    "code": "PER-007-PJG",
+    "name": "Aretes",
+    "category": "ACCESORIOS PERSONALES",
+    "stock": 0,
+    "available": false,
+    "price": 1,
+    "liquidation": 1,
+    "image": "assets/per-007.jpg"
+  },
+  {
+    "code": "PER-008-PJG",
+    "name": "Reloj para Hombre con Pulsera",
+    "category": "ACCESORIOS PERSONALES",
+    "stock": 3,
+    "available": true,
+    "price": 13,
+    "liquidation": 11.5,
+    "image": "assets/per-008.jpg"
+  },
+  {
+    "code": "PER-009-PJG",
+    "name": "Gancho de flores",
+    "category": "ACCESORIOS PERSONALES",
+    "stock": 0,
+    "available": false,
+    "price": 5,
+    "liquidation": 4,
+    "image": "assets/per-009.jpg"
+  },
+  {
+    "code": "PER-010-PJG",
+    "name": "Colet de Silicona",
+    "category": "ACCESORIOS PERSONALES",
+    "stock": 20,
+    "available": true,
+    "price": 1,
+    "liquidation": 0.5,
+    "image": "assets/per-010.jpg"
+  },
+  {
+    "code": "PER-011-PJG",
+    "name": "Abanico",
+    "category": "ACCESORIOS PERSONALES",
+    "stock": 52,
+    "available": true,
+    "price": 2.5,
+    "liquidation": 1.5,
+    "image": "assets/per-011.jpg"
+  },
+  {
+    "code": "PER-012-PJG",
+    "name": "Anillos Dama ESIKA",
+    "category": "ACCESORIOS PERSONALES",
+    "stock": 21,
+    "available": true,
+    "price": 6,
+    "liquidation": 5,
+    "image": "assets/per-012.jpg"
+  },
+  {
+    "code": "PER-013-PJG",
+    "name": "Pulseras Hombre ESIKA",
+    "category": "ACCESORIOS PERSONALES",
+    "stock": 6,
+    "available": true,
+    "price": 24,
+    "liquidation": 21,
+    "image": "assets/per-013.jpg"
+  },
+  {
+    "code": "PER-014-PJG",
+    "name": "Collares Modelos Varios",
+    "category": "ACCESORIOS PERSONALES",
+    "stock": 3,
+    "available": true,
+    "price": 22,
+    "liquidation": 19,
+    "image": "assets/per-014.jpg"
+  },
+  {
+    "code": "PER-015-PJG",
+    "name": "Collar Perlas",
+    "category": "ACCESORIOS PERSONALES",
+    "stock": 1,
+    "available": true,
+    "price": 15,
+    "liquidation": 13,
+    "image": "assets/per-015.jpg"
+  },
+  {
+    "code": "PER-016-PJG",
+    "name": "Collar Corazón",
+    "category": "ACCESORIOS PERSONALES",
+    "stock": 2,
+    "available": true,
+    "price": 15,
+    "liquidation": 13,
+    "image": "assets/per-016.jpg"
+  },
+  {
+    "code": "PER-017-PJG",
+    "name": "Pack Aretes PACK 1",
+    "category": "ACCESORIOS PERSONALES",
+    "stock": 3,
+    "available": true,
+    "price": 18,
+    "liquidation": 16,
+    "image": "assets/per-017.jpg"
+  },
+  {
+    "code": "PER-018-PJG",
+    "name": "Pack Aretes PACK 2",
+    "category": "ACCESORIOS PERSONALES",
+    "stock": 2,
+    "available": true,
+    "price": 20,
+    "liquidation": 17,
+    "image": "assets/per-018.jpg"
+  }
+
+  ,{
+    "code":"AÑO-001","name":"Vincha Año Nuevo","category":"AÑO NUEVO","stock":72,"available":true,"price":1,"liquidation":1,"image":"assets/ano-001-vincha-ano-nuevo.jpg"
+  },
+  {
+    "code":"BAN-001-PJG","name":"Cepillo de baño con dispensador","category":"BAÑO","stock":0,"available":false,"price":4,"liquidation":4,
+    "image":"assets/ban-001-cepillo-turquesa.jpg","gallery":["assets/ban-001-cepillo-uso.jpg","assets/ban-001-cepillo-medidas.jpg","assets/ban-001-cepillo-amarillo.jpg","assets/ban-001-cepillo-turquesa-frontal.jpg"]
+  },
+  {
+    "code":"BAN-004-PJG","name":"Cortina de baño básica","category":"BAÑO","stock":1,"available":true,"price":15,"liquidation":13,
+    "image":"assets/ban-004-cortina-basica.jpg"
+  },
+  {
+    "code":"BAN-005-PJG","name":"Cortina de baño premium","category":"BAÑO","stock":7,"available":true,"price":15,"liquidation":13,
+    "image":"assets/ban-005-cortina-premium-publicidad.jpg","gallery":["assets/ban-005-modelo-1.jpg","assets/ban-005-modelo-3.jpg","assets/ban-005-modelo-4.jpg","assets/ban-005-modelo-5.jpg","assets/ban-005-modelo-7.jpg","assets/ban-005-modelo-8.jpg","assets/ban-005-modelo-9.jpg"]
+  },
+  {
+    "code":"BAN-006-PJG","name":"Esponjas exfoliantes (quita mugre)","category":"BAÑO","stock":0,"available":false,"price":2,"liquidation":2,
+    "image":"assets/ban-006-esponjas-publicidad.jpg","gallery":["assets/ban-006-esponjas-colores.jpg","assets/ban-006-esponja-uso-1.jpg","assets/ban-006-esponja-uso-2.jpg"],"video":"assets/ban-006-esponjas-video.mp4"
+  }
+];
+const WHATSAPP_NUMBER = "51945725360"; // WhatsApp PJG IMPORTS (Perú).
+const cart = {};
+const money = n => "S/ " + (Number.isInteger(Number(n)) ? Number(n).toFixed(0) : Number(n).toFixed(2));
+function render(){
+ const q=document.getElementById('search').value.trim().toLowerCase();
+ const f=document.getElementById('availability').value;
+ const c=document.getElementById('category').value;
+ const filtered=PRODUCTS.filter(p=>(p.name.toLowerCase().includes(q)||p.code.toLowerCase().includes(q))&&(c==='all'||p.category===c)&&(f==='all'||(f==='available'&&p.available)||(f==='sold'&&!p.available))).sort((a,b)=>a.category.localeCompare(b.category)||Number(b.available)-Number(a.available));
+ document.getElementById('count').textContent=filtered.length+" productos";
+ document.getElementById('products').innerHTML=filtered.length?filtered.map(p=>`
+ <article class="card ${p.available?'':'sold'}"><div class="photo"><img src="${p.image}" alt="${p.name}" loading="lazy">${p.available?'':'<div class="sold-ribbon">AGOTADO</div>'}</div>${p.gallery?.length?`<div class="gallery">${p.gallery.map(src=>`<img src="${src}" alt="${p.name}" loading="lazy">`).join('')}</div>`:''}${p.video?`<div class="product-video"><video controls playsinline preload="metadata"><source src="${p.video}" type="video/mp4"></video></div>`:''}${p.code==="PER-005-PJG"?'<div class="product-video"><video controls playsinline preload="metadata"><source src="assets/per-005-video.mp4" type="video/mp4"></video></div>':''}
+ <div class="info"><div class="code">${p.code}</div><div class="name">${p.name}</div><div class="category-tag">${p.category}</div><div class="status">${p.available?'● DISPONIBLE':'● AGOTADO'}</div>
+ <div class="prices"><div><div class="price-label">Precio Lima</div><div class="price">${money(p.price)}</div></div><div><div class="liquidation-label">PRECIO LIQUIDACIÓN</div><div class="liquidation">${money(p.liquidation)}</div></div></div>
+ <button class="add" ${p.available?'':'disabled'} onclick="addToCart('${p.code}')">${p.available?'Agregar al carrito':'No disponible'}</button></div></article>`).join(''):'<div class="empty">No encontramos productos con esa búsqueda.</div>';
+}
+function addToCart(code){const p=PRODUCTS.find(x=>x.code===code);if(!p||!p.available)return;cart[code]=(cart[code]||0)+1;updateCart()}
+function updateCart(){
+ const count=Object.values(cart).reduce((a,b)=>a+b,0);document.getElementById('cartCount').textContent=count;
+ const rows=Object.entries(cart).map(([code,qty])=>{const p=PRODUCTS.find(x=>x.code===code);return `<div class="cart-row"><div><b>${p.name}</b><br>${money(p.liquidation)} c/u</div><div class="qty"><button onclick="changeQty('${code}',-1)">−</button>${qty}<button onclick="changeQty('${code}',1)">+</button></div></div>`});
+ document.getElementById('cartList').innerHTML=rows.length?rows.join(''):'<p>Tu carrito está vacío.</p>';
+ const total=Object.entries(cart).reduce((s,[code,q])=>s+PRODUCTS.find(p=>p.code===code).liquidation*q,0);document.getElementById('cartTotal').textContent=money(total);
+}
+function changeQty(code,d){cart[code]=(cart[code]||0)+d;if(cart[code]<=0)delete cart[code];updateCart()}
+function openCart(){document.getElementById('cartOverlay').classList.add('open');updateCart()}
+function closeCart(){document.getElementById('cartOverlay').classList.remove('open')}
+function checkout(){
+ if(!Object.keys(cart).length){alert('Agrega productos disponibles al carrito.');return}
+ if(!WHATSAPP_NUMBER){alert('No se pudo abrir WhatsApp. Inténtalo nuevamente.');return}
+ const lines=Object.entries(cart).map(([code,q])=>{const p=PRODUCTS.find(x=>x.code===code);return `• ${p.name} (${code}) x ${q} = ${money(p.liquidation*q)}`});
+ const total=Object.entries(cart).reduce((s,[code,q])=>s+PRODUCTS.find(p=>p.code===code).liquidation*q,0);
+ const msg=`Hola, deseo realizar este pedido en PJG IMPORTS:\n${lines.join('\n')}\nTotal: ${money(total)}`;
+ window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`,'_blank');
+}
+document.getElementById('search').addEventListener('input',render);
+document.getElementById('availability').addEventListener('change',render);
+document.getElementById('category').addEventListener('change',render);
+render();updateCart();
+</script>
+</body></html>

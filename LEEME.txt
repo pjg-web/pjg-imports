@@ -1,0 +1,9 @@
+PJG IMPORTS - CATÁLOGO ESTÁTICO
+
+Abrir index.html en un navegador.
+Incluye la categoría Accesorios personales y los artículos recibidos para AÑO NUEVO y BAÑO: AÑO-001, BAN-001, BAN-004, BAN-005 y BAN-006.
+Los precios de estos artículos se tomaron de la hoja “Catalogo actualizado” del Excel compartido; los importes de esa hoja ya están redondeados al sol superior.
+Existencias según la columna “Existencia Unidades”. No se muestra la cantidad exacta al público.
+Las fotografías y el video enviados se copiaron sin editar a assets.
+Pedidos por WhatsApp: 51945725360.
+Esta versión todavía no está publicada en Internet.
