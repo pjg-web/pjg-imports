@@ -40,7 +40,7 @@ footer{background:var(--brown);color:#fff;text-align:center;padding:28px 18px;fo
 <body>
 <header><div class="brand"><img class="brand-logo" src="logo-pjg.jpg" alt="Logotipo original PJG IMPORTS"><div><div class="slogan">IMPORTAMOS CALIDAD, ENTREGAMOS CONFIANZA.</div></div><button class="cart-btn" onclick="openCart()">🛒 Carrito (<span id="cartCount">0</span>)</button></div></header>
 <section class="hero"><div class="eyebrow">CATÁLOGO ONLINE</div><h2>Accesorios personales</h2><p>Encuentra tu próximo accesorio favorito. Consulta disponibilidad y realiza tu pedido por WhatsApp.</p></section>
-<section class="controls"><input id="search" class="search" type="search" placeholder="Buscar por nombre o código..." aria-label="Buscar productos"><select id="category" class="filter"><option value="all">Todas las categorías</option><option value="ACCESORIOS PERSONALES">Accesorios personales</option><option value="BAÑO">Baño</option><option value="AÑO NUEVO">Año Nuevo</option></select><select id="availability" class="filter"><option value="all">Todos los productos</option><option value="available">Disponibles</option><option value="sold">Agotados</option></select></section>
+<section class="controls"><input id="search" class="search" type="search" placeholder="Buscar por nombre o código..." aria-label="Buscar productos"><select id="category" class="filter"><option value="all">Todas las categorías</option><option value="ACCESORIOS PERSONALES">Accesorios personales</option><option value="ALIMENTOS">Alimentos</option><option value="BAÑO">Baño</option><option value="AÑO NUEVO">Año Nuevo</option></select><select id="availability" class="filter"><option value="all">Todos los productos</option><option value="available">Disponibles</option><option value="sold">Agotados</option></select></section>
 <div class="count" id="count"></div><main class="grid" id="products"></main>
 <footer><div class="gold">PJG IMPORTS</div><p>IMPORTAMOS CALIDAD, ENTREGAMOS CONFIANZA.</p></footer>
 <div class="overlay" id="cartOverlay" onclick="if(event.target===this)closeCart()"><div class="modal"><div class="modal-head"><h3>Tu carrito</h3><button class="close" onclick="closeCart()">×</button></div><div class="cart-list" id="cartList"></div><div class="total"><span>Total</span><span id="cartTotal">S/ 0</span></div><button class="checkout" onclick="checkout()">Realizar pedido por WhatsApp</button><p class="note" id="waNote">Los pedidos se enviarán al WhatsApp de PJG IMPORTS: 945 725 360.</p></div></div>
@@ -125,7 +125,6 @@ const PRODUCTS = [
     "price": 13,
     "liquidation": 11.5,
     "image": "per-008.jpg",
-    "gallery": ["per-008-1.jpg", "per-008-2.jpg", "per-008-3.jpg", "per-008-4.jpg"]
   },
   {
     "code": "PER-009-PJG",
@@ -229,6 +228,21 @@ const PRODUCTS = [
   }
 
   ,{
+    "code":"ALI-001","name":"Chocolates con Maní","category":"ALIMENTOS","stock":0,"available":false,"price":0,"liquidation":0,"image":""
+  },
+  {
+    "code":"ALI-002","name":"Panetón Las Delicias","category":"ALIMENTOS","stock":0,"available":false,"price":3,"liquidation":2.6,"image":""
+  },
+  {
+    "code":"ALI-003","name":"Máquina Chiclera Redonda","category":"ALIMENTOS","stock":2,"available":true,"price":486,"liquidation":421.2,"image":""
+  },
+  {
+    "code":"ALI-004","name":"Bolsa de Insumos de Chicles","category":"ALIMENTOS","stock":515,"available":true,"price":0.26,"liquidation":0.22,"image":""
+  },
+  {
+    "code":"ALI-005","name":"Bolsa de Insumos de Cápsulas","category":"ALIMENTOS","stock":100,"available":true,"price":0.66,"liquidation":0.57,"image":""
+  }
+  ,{
     "code":"AÑO-001","name":"Vincha Año Nuevo","category":"AÑO NUEVO","stock":72,"available":true,"price":1,"liquidation":1,"image":"ano-001-vincha-ano-nuevo.jpg"
   },
   {
@@ -258,7 +272,7 @@ function render(){
  const filtered=PRODUCTS.filter(p=>(p.name.toLowerCase().includes(q)||p.code.toLowerCase().includes(q))&&(c==='all'||p.category===c)&&(f==='all'||(f==='available'&&p.available)||(f==='sold'&&!p.available))).sort((a,b)=>a.category.localeCompare(b.category)||Number(b.available)-Number(a.available));
  document.getElementById('count').textContent=filtered.length+" productos";
  document.getElementById('products').innerHTML=filtered.length?filtered.map(p=>`
- <article class="card ${p.available?'':'sold'}"><div class="photo"><img src="${p.image}" alt="${p.name}" loading="lazy">${p.available?'':'<div class="sold-ribbon">AGOTADO</div>'}</div>${p.gallery?.length?`<div class="gallery">${p.gallery.map(src=>`<img src="${src}" alt="${p.name}" loading="lazy">`).join('')}</div>`:''}${p.video?`<div class="product-video"><video controls playsinline preload="metadata"><source src="${p.video}" type="video/mp4"></video></div>`:''}${p.code==="PER-005-PJG"?'<div class="product-video"><video controls playsinline preload="metadata"><source src="per-005-video.mp4" type="video/mp4"></video></div>':''}
+ <article class="card ${p.available?'':'sold'}"><div class="photo">${p.image?`<img src="${p.image}" alt="${p.name}" loading="lazy">`:`<div style="color:#8993a1;text-align:center;font-size:13px">Fotografía pendiente de cargar</div>`}${p.available?'':'<div class="sold-ribbon">AGOTADO</div>'}</div>${p.gallery?.length?`<div class="gallery">${p.gallery.map(src=>`<img src="${src}" alt="${p.name}" loading="lazy">`).join('')}</div>`:''}${p.video?`<div class="product-video"><video controls playsinline preload="metadata"><source src="${p.video}" type="video/mp4"></video></div>`:''}${p.code==="PER-005-PJG"?'<div class="product-video"><video controls playsinline preload="metadata"><source src="per-005-video.mp4" type="video/mp4"></video></div>':''}
  <div class="info"><div class="code">${p.code}</div><div class="name">${p.name}</div><div class="category-tag">${p.category}</div><div class="status">${p.available?'● DISPONIBLE':'● AGOTADO'}</div>
  <div class="prices"><div><div class="price-label">Precio Lima</div><div class="price">${money(p.price)}</div></div><div><div class="liquidation-label">PRECIO LIQUIDACIÓN</div><div class="liquidation">${money(p.liquidation)}</div></div></div>
  <button class="add" ${p.available?'':'disabled'} onclick="addToCart('${p.code}')">${p.available?'Agregar al carrito':'No disponible'}</button></div></article>`).join(''):'<div class="empty">No encontramos productos con esa búsqueda.</div>';
