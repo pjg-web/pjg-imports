@@ -388,6 +388,8 @@ function render(){
  const q=document.getElementById('search').value.trim().toLowerCase();
  const f=document.getElementById('availability').value;
  const c=document.getElementById('category').value;
+ const cover=document.querySelector('.category-cover');
+ if(cover) cover.style.display=c==='ACCESORIOS PERSONALES'?'block':'none';
  const filtered=PRODUCTS.filter(p=>(p.name.toLowerCase().includes(q)||p.code.toLowerCase().includes(q))&&(c==='all'||p.category===c)&&(f==='all'||(f==='available'&&p.available)||(f==='sold'&&!p.available))).sort((a,b)=>a.category.localeCompare(b.category)||Number(b.available)-Number(a.available));
  document.getElementById('count').textContent=filtered.length+" productos";
  document.getElementById('products').innerHTML=filtered.length?filtered.map(p=>`
