@@ -378,7 +378,7 @@ const PRODUCTS = [
 ];
 const WHATSAPP_NUMBER = "51945725360"; // WhatsApp PJG IMPORTS (Perú).
 const cart = {};
-const money = n => "S/ " + (Number.isInteger(Number(n)) ? Number(n).toFixed(0) : Number(n).toFixed(2));
+const money = n => "S/ " + Number(n).toFixed(2);
 // Regla de portada para todo el catálogo:
 // 1) p.image debe ser la imagen promocional con logotipo cuando exista.
 // 2) Si no existe, p.image debe ser la mejor fotografía original.
