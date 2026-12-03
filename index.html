@@ -11,7 +11,7 @@
 header{background:linear-gradient(110deg,var(--turquoise),var(--navy));color:#fff;padding:22px max(20px,calc((100vw - 1200px)/2));}
 .brand{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.brand-logo{display:block;width:min(260px,62vw);max-height:112px;object-fit:contain;object-position:left center;background:#fff;border-radius:8px;padding:5px}.brand h1{font-size:27px;letter-spacing:2px;margin:0}.slogan{font-size:12px;color:#fff;letter-spacing:1.1px;margin-top:7px}
 .cart-btn{border:1px solid #ffffff;color:#fff;background:transparent;border-radius:30px;padding:11px 17px;font-weight:700;cursor:pointer}
-.hero{max-width:1200px;margin:0 auto;padding:34px 20px 18px}.eyebrow{color:var(--pink);font-size:12px;font-weight:700;letter-spacing:1.6px}.hero h2{font-size:clamp(26px,4vw,40px);margin:9px 0;color:var(--navy)}.hero p{color:var(--muted);margin:0;line-height:1.5}
+.hero{max-width:1200px;margin:0 auto;padding:22px 20px 18px}.category-cover{display:block;width:100%;max-width:760px;height:auto;margin:0 auto;border-radius:14px}
 .controls{max-width:1200px;margin:0 auto;padding:18px 20px 22px;display:flex;gap:12px;flex-wrap:wrap}
 .search{flex:1;min-width:230px;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:15px;background:white;outline-color:var(--turquoise)}
 .filter{border:1px solid var(--line);border-radius:12px;padding:0 14px;background:white;color:var(--ink);font-weight:600}
@@ -39,7 +39,7 @@ footer{background:var(--brown);color:#fff;text-align:center;padding:28px 18px;fo
 </head>
 <body>
 <header><div class="brand"><img class="brand-logo" src="logo-pjg.jpg" alt="Logotipo original PJG IMPORTS"><div><div class="slogan">IMPORTAMOS CALIDAD, ENTREGAMOS CONFIANZA.</div></div><button class="cart-btn" onclick="openCart()">🛒 Carrito (<span id="cartCount">0</span>)</button></div></header>
-<section class="hero"><div class="eyebrow">CATÁLOGO ONLINE</div><h2>Accesorios personales</h2><p>Encuentra tu próximo accesorio favorito. Consulta disponibilidad y realiza tu pedido por WhatsApp.</p></section>
+<section class="hero"><img class="category-cover" src="portada-accesorios.jpg" alt="Portada de la categoría Accesorios Personales de PJG IMPORTS"></section>
 <section class="controls"><input id="search" class="search" type="search" placeholder="Buscar por nombre o código..." aria-label="Buscar productos"><select id="category" class="filter"><option value="all">Todas las categorías</option><option value="ACCESORIOS PERSONALES">Accesorios personales</option><option value="ALIMENTOS">Alimentos</option><option value="BAÑO">Baño</option><option value="AÑO NUEVO">Año Nuevo</option></select><select id="availability" class="filter"><option value="all">Todos los productos</option><option value="available">Disponibles</option><option value="sold">Agotados</option></select></section>
 <div class="count" id="count"></div><main class="grid" id="products"></main>
 <footer><div class="gold">PJG IMPORTS</div><p>IMPORTAMOS CALIDAD, ENTREGAMOS CONFIANZA.</p></footer>
