@@ -48,7 +48,7 @@ footer{background:var(--brown);color:#fff;text-align:center;padding:28px 18px;fo
 </head>
 <body>
 <header><div class="brand"><img class="brand-logo" src="logo-pjg.jpg" alt="Logotipo original PJG IMPORTS"><div><div class="slogan">IMPORTAMOS CALIDAD, ENTREGAMOS CONFIANZA.</div></div><button class="cart-btn" onclick="openCart()">🛒 Carrito (<span id="cartCount">0</span>)</button></div></header>
-<section class="hero"><img class="category-cover" src="portada-accesorios.jpg" alt="Portada de la categoría Accesorios Personales de PJG IMPORTS"></section>
+<section class="hero"><img id="cover-accessories" class="category-cover" src="portada-accesorios.jpg" alt="Portada de la categoría Accesorios Personales de PJG IMPORTS"><img id="cover-foods" class="category-cover" src="assets/alimentos/portada-alimentos.jpg" alt="Portada original de la categoría Alimentos de PJG IMPORTS"></section>
 <section class="controls"><input id="search" class="search" type="search" placeholder="Buscar por nombre o código..." aria-label="Buscar productos"><select id="category" class="filter"><option value="all">Todas las categorías</option><option value="ACCESORIOS PERSONALES">Accesorios personales</option><option value="ALIMENTOS">Alimentos</option><option value="BAÑO">Baño</option><option value="AÑO NUEVO">Año Nuevo</option></select><select id="availability" class="filter"><option value="all">Todos los productos</option><option value="available">Disponibles</option><option value="sold">Agotados</option></select></section>
 <div class="count" id="count"></div><main class="grid" id="products"></main>
 <footer><div class="gold">PJG IMPORTS</div><p>IMPORTAMOS CALIDAD, ENTREGAMOS CONFIANZA.</p></footer>
@@ -404,8 +404,10 @@ function render(){
  const q=document.getElementById('search').value.trim().toLowerCase();
  const f=document.getElementById('availability').value;
  const c=document.getElementById('category').value;
- const cover=document.querySelector('.category-cover');
- if(cover) cover.style.display=(c==='all'||c==='ACCESORIOS PERSONALES')?'block':'none';
+ const coverAccessories=document.getElementById('cover-accessories');
+ const coverFoods=document.getElementById('cover-foods');
+ if(coverAccessories) coverAccessories.style.display=(c==='all'||c==='ACCESORIOS PERSONALES')?'block':'none';
+ if(coverFoods) coverFoods.style.display=(c==='all'||c==='ALIMENTOS')?'block':'none';
  const filtered=PRODUCTS.filter(p=>(p.name.toLowerCase().includes(q)||p.code.toLowerCase().includes(q))&&(c==='all'||p.category===c)&&(f==='all'||(f==='available'&&p.available)||(f==='sold'&&!p.available))).sort((a,b)=>a.category.localeCompare(b.category)||Number(b.available)-Number(a.available));
  document.getElementById('count').textContent=filtered.length+" productos";
  document.getElementById('products').innerHTML=filtered.length?filtered.map(p=>`
