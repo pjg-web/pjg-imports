@@ -49,12 +49,7267 @@ footer{background:var(--brown);color:#fff;text-align:center;padding:28px 18px;fo
 <body>
 <header><div class="brand"><img class="brand-logo" src="logo-pjg.jpg" alt="Logotipo original PJG IMPORTS"><div><div class="slogan">IMPORTAMOS CALIDAD, ENTREGAMOS CONFIANZA.</div></div><button class="cart-btn" onclick="openCart()">🛒 Carrito (<span id="cartCount">0</span>)</button></div></header>
 <section class="hero"><img id="cover-accessories" class="category-cover" src="portada-accesorios.jpg" alt="" onerror="this.style.display='none'"><img id="cover-foods" class="category-cover" src="portada-alimentos-alta-calidad.jpg?v=1" alt="Portada de Alimentos" onerror="this.style.display='none'"><img id="cover-bath" class="category-cover" src="portada-bano.jpg" alt="Portada de Accesorios para el baño" onerror="this.style.display='none'"><img id="cover-newyear" class="category-cover" src="portada-ano-nuevo.png?v=1" alt="Portada de Año Nuevo" onerror="this.style.display='none'"><img id="cover-baby" class="category-cover" src="assets/bebe/IMG-20260615-WA0102.jpg" alt="Portada de Accesorios para Bebés" onerror="this.style.display='none'"></section>
-<section class="controls"><input id="search" class="search" type="search" placeholder="Buscar por nombre o código..." aria-label="Buscar productos"><select id="category" class="filter"><option value="all">Todas las categorías</option></select><select id="availability" class="filter"><option value="all">Todos los productos</option><option value="available">Disponibles</option><option value="sold">Agotados</option></select></section>
+<section class="controls"><input id="search" class="search" type="search" placeholder="Buscar por nombre o código..." aria-label="Buscar productos"><select id="category" class="filter"><option value="all">Todas las categorías</option><option value="ACCESORIOS PERSONALES">Accesorios Personales</option><option value="ALIMENTOS">Alimentos</option><option value="BAÑO">BañO</option><option value="BEBÉ">Bebé</option><option value="COCINA">Cocina</option><option value="ELECTRODOMESTICOS">Electrodomesticos</option><option value="ENVASE PARA BEBIDAS">Envase Para Bebidas</option><option value="EQUIPAJE Y BOLSOS">Equipaje Y Bolsos</option><option value="HALLOWEN">Hallowen</option><option value="HOGAR">Hogar</option><option value="JUGUETES">Juguetes</option><option value="LIMPIEZA">Limpieza</option><option value="NAVIDAD">Navidad</option><option value="ROPA">Ropa</option><option value="SALUD Y BELLEZA">Salud Y Belleza</option><option value="TECNOLOGIA">Tecnologia</option><option value="UTILES DE ESCRITORIO">Utiles De Escritorio</option><option value="VARIOS">Varios</option><option value="FERRETERIA">Ferreteria</option><option value="AÑO NUEVO">AñO Nuevo</option></select><select id="availability" class="filter"><option value="all">Todos los productos</option><option value="available">Disponibles</option><option value="sold">Agotados</option></select></section>
 <div class="count" id="count"></div><main class="grid" id="products"></main>
 <footer><div class="gold">PJG IMPORTS</div><p>IMPORTAMOS CALIDAD, ENTREGAMOS CONFIANZA.</p></footer>
 <div class="overlay" id="cartOverlay" onclick="if(event.target===this)closeCart()"><div class="modal"><div class="modal-head"><h3>Tu carrito</h3><button class="close" onclick="closeCart()">×</button></div><div class="cart-list" id="cartList"></div><div class="total"><span>Total</span><span id="cartTotal">S/ 0</span></div><button class="checkout" onclick="checkout()">Realizar pedido por WhatsApp</button><p class="note" id="waNote">Los pedidos se enviarán al WhatsApp de PJG IMPORTS: 945 725 360.</p></div></div>
 <script>
-const PRODUCTS = [];
+const PRODUCTS = [
+  {
+    "code": "PER-001-PJG",
+    "name": "Aretes de cereza",
+    "category": "ACCESORIOS PERSONALES",
+    "stock": 0,
+    "available": false,
+    "price": 7,
+    "liquidation": 6
+  },
+  {
+    "code": "PER-002-PJG",
+    "name": "Cadenas con logos deportivos",
+    "category": "ACCESORIOS PERSONALES",
+    "stock": 0,
+    "available": false,
+    "price": 23,
+    "liquidation": 20
+  },
+  {
+    "code": "PER-003-PJG",
+    "name": "Cofre Corazon",
+    "category": "ACCESORIOS PERSONALES",
+    "stock": 0,
+    "available": false,
+    "price": 12,
+    "liquidation": 10
+  },
+  {
+    "code": "PER-004-PJG",
+    "name": "Pulseras Pandora",
+    "category": "ACCESORIOS PERSONALES",
+    "stock": 0,
+    "available": false,
+    "price": 9,
+    "liquidation": 8
+  },
+  {
+    "code": "PER-005-PJG",
+    "name": "Relojes con Pulseras",
+    "category": "ACCESORIOS PERSONALES",
+    "stock": 0,
+    "available": false,
+    "price": 12,
+    "liquidation": 11
+  },
+  {
+    "code": "PER-006-PJG",
+    "name": "Imprendibles de Perlitas",
+    "category": "ACCESORIOS PERSONALES",
+    "stock": 0,
+    "available": false,
+    "price": 1,
+    "liquidation": 1
+  },
+  {
+    "code": "PER-007-PJG",
+    "name": "Aretes",
+    "category": "ACCESORIOS PERSONALES",
+    "stock": 0,
+    "available": false,
+    "price": 1,
+    "liquidation": 1
+  },
+  {
+    "code": "PER-008-PJG",
+    "name": "Reloj para Hombre con Pulsera",
+    "category": "ACCESORIOS PERSONALES",
+    "stock": 3,
+    "available": true,
+    "price": 13,
+    "liquidation": 12
+  },
+  {
+    "code": "PER-009-PJG",
+    "name": "Gancho de flores",
+    "category": "ACCESORIOS PERSONALES",
+    "stock": 0,
+    "available": false,
+    "price": 5,
+    "liquidation": 4
+  },
+  {
+    "code": "PER-010-PJG",
+    "name": "Colet de Silicona",
+    "category": "ACCESORIOS PERSONALES",
+    "stock": 20,
+    "available": true,
+    "price": 1,
+    "liquidation": 1
+  },
+  {
+    "code": "PER-011-PJG",
+    "name": "Abanico",
+    "category": "ACCESORIOS PERSONALES",
+    "stock": 52,
+    "available": true,
+    "price": 2,
+    "liquidation": 1
+  },
+  {
+    "code": "PER-012-PJG",
+    "name": "Anillos Dama ESIKA",
+    "category": "ACCESORIOS PERSONALES",
+    "stock": 21,
+    "available": true,
+    "price": 6,
+    "liquidation": 5
+  },
+  {
+    "code": "PER-013-PJG",
+    "name": "Pulseras Hombre ESIKA",
+    "category": "ACCESORIOS PERSONALES",
+    "stock": 6,
+    "available": true,
+    "price": 24,
+    "liquidation": 21
+  },
+  {
+    "code": "PER-014-PJG",
+    "name": "Collares Modelos Varios",
+    "category": "ACCESORIOS PERSONALES",
+    "stock": 3,
+    "available": true,
+    "price": 22,
+    "liquidation": 19
+  },
+  {
+    "code": "PER-015-PJG",
+    "name": "Collar Perlas",
+    "category": "ACCESORIOS PERSONALES",
+    "stock": 1,
+    "available": true,
+    "price": 15,
+    "liquidation": 13
+  },
+  {
+    "code": "PER-016-PJG",
+    "name": "Collar Corazón",
+    "category": "ACCESORIOS PERSONALES",
+    "stock": 2,
+    "available": true,
+    "price": 15,
+    "liquidation": 13
+  },
+  {
+    "code": "PER-017-PJG",
+    "name": "Pack Aretes PACK 1",
+    "category": "ACCESORIOS PERSONALES",
+    "stock": 3,
+    "available": true,
+    "price": 18,
+    "liquidation": 16
+  },
+  {
+    "code": "PER-018-PJG",
+    "name": "Pack Aretes PACK 2",
+    "category": "ACCESORIOS PERSONALES",
+    "stock": 2,
+    "available": true,
+    "price": 20,
+    "liquidation": 17
+  },
+  {
+    "code": "ALI-001",
+    "name": "Chocolates con Mani",
+    "category": "ALIMENTOS",
+    "stock": 0,
+    "available": false,
+    "price": 0,
+    "liquidation": 0
+  },
+  {
+    "code": "ALI-002",
+    "name": "Paneton Las Delicias",
+    "category": "ALIMENTOS",
+    "stock": 0,
+    "available": false,
+    "price": 3,
+    "liquidation": 3
+  },
+  {
+    "code": "ALI-003",
+    "name": "Maquina Chiclera Redonda",
+    "category": "ALIMENTOS",
+    "stock": 2,
+    "available": true,
+    "price": 486,
+    "liquidation": 422
+  },
+  {
+    "code": "ALI-004",
+    "name": "Bolsa de Insumos de chicles ",
+    "category": "ALIMENTOS",
+    "stock": 515,
+    "available": true,
+    "price": 1,
+    "liquidation": 1
+  },
+  {
+    "code": "ALI-005",
+    "name": "Bolsa de Insumos de capsulas ",
+    "category": "ALIMENTOS",
+    "stock": 100,
+    "available": true,
+    "price": 1,
+    "liquidation": 1
+  },
+  {
+    "code": "BAN-001-PJG",
+    "name": "Cepillo de baño con dispensador",
+    "category": "BAÑO",
+    "stock": 0,
+    "available": false,
+    "price": 4,
+    "liquidation": 4
+  },
+  {
+    "code": "BAN-002-PJG",
+    "name": "Cortinas Economicas Nueva Presentación",
+    "category": "BAÑO",
+    "stock": 0,
+    "available": false,
+    "price": 4,
+    "liquidation": 4
+  },
+  {
+    "code": "BAN-003-PJG",
+    "name": "Cortina de baño economica",
+    "category": "BAÑO",
+    "stock": 0,
+    "available": false,
+    "price": 6,
+    "liquidation": 5
+  },
+  {
+    "code": "BAN-004-PJG",
+    "name": "Cortina de baño basica",
+    "category": "BAÑO",
+    "stock": 1,
+    "available": true,
+    "price": 15,
+    "liquidation": 13
+  },
+  {
+    "code": "BAN-005-PJG",
+    "name": "Cortina de baño premium",
+    "category": "BAÑO",
+    "stock": 7,
+    "available": true,
+    "price": 15,
+    "liquidation": 13
+  },
+  {
+    "code": "BAN-006-PJG",
+    "name": "Esponjas Exfoliantes (quita mugre)",
+    "category": "BAÑO",
+    "stock": 0,
+    "available": false,
+    "price": 2,
+    "liquidation": 2
+  },
+  {
+    "code": "BAN-007-PJG",
+    "name": "Esquineros de ducha",
+    "category": "BAÑO",
+    "stock": 4,
+    "available": true,
+    "price": 36,
+    "liquidation": 31
+  },
+  {
+    "code": "BAN-008-PJG",
+    "name": "Forro Inodoro",
+    "category": "BAÑO",
+    "stock": 0,
+    "available": false,
+    "price": 4,
+    "liquidation": 3
+  },
+  {
+    "code": "BAN-009-PJG",
+    "name": "Jaboneras Patito",
+    "category": "BAÑO",
+    "stock": 3,
+    "available": true,
+    "price": 3,
+    "liquidation": 3
+  },
+  {
+    "code": "BAN-010-PJG",
+    "name": "Porta Cepillo con UV",
+    "category": "BAÑO",
+    "stock": 4,
+    "available": true,
+    "price": 16,
+    "liquidation": 14
+  },
+  {
+    "code": "BAN-011-PJG",
+    "name": "Porta Cepillos bàsico",
+    "category": "BAÑO",
+    "stock": 1,
+    "available": true,
+    "price": 6,
+    "liquidation": 5
+  },
+  {
+    "code": "BAN-012-PJG",
+    "name": "Dispensador de Papel Higienico",
+    "category": "BAÑO",
+    "stock": 3,
+    "available": true,
+    "price": 14,
+    "liquidation": 13
+  },
+  {
+    "code": "BAN-013-PJG",
+    "name": "Pisos de baño capibara",
+    "category": "BAÑO",
+    "stock": 0,
+    "available": false,
+    "price": 6,
+    "liquidation": 5
+  },
+  {
+    "code": "BAN-014-PJG",
+    "name": "Organizadores de baño",
+    "category": "BAÑO",
+    "stock": 3,
+    "available": true,
+    "price": 41,
+    "liquidation": 36
+  },
+  {
+    "code": "BAN-015-PJG",
+    "name": "Organizadores de baño Modernos",
+    "category": "BAÑO",
+    "stock": 1,
+    "available": true,
+    "price": 32,
+    "liquidation": 28
+  },
+  {
+    "code": "BAN-016-PJG",
+    "name": "Toalla Vestido Kawaii",
+    "category": "BAÑO",
+    "stock": 0,
+    "available": false,
+    "price": 9,
+    "liquidation": 8
+  },
+  {
+    "code": "BAN-017-PJG",
+    "name": "Set porta cepillos y dispensador de jabón liquido",
+    "category": "BAÑO",
+    "stock": 1,
+    "available": true,
+    "price": 8,
+    "liquidation": 7
+  },
+  {
+    "code": "BAN-018-PJG",
+    "name": "Alfombra de 3 piezas para baño",
+    "category": "BAÑO",
+    "stock": 3,
+    "available": true,
+    "price": 15,
+    "liquidation": 13
+  },
+  {
+    "code": "BAN-019-PJG",
+    "name": "Desatorador",
+    "category": "BAÑO",
+    "stock": 0,
+    "available": false,
+    "price": 6,
+    "liquidation": 6
+  },
+  {
+    "code": "BAN-020-PJG",
+    "name": "Jaboneras diseños",
+    "category": "BAÑO",
+    "stock": 0,
+    "available": false,
+    "price": 2,
+    "liquidation": 2
+  },
+  {
+    "code": "BAN-021-PJG",
+    "name": "Alfombra de Baño",
+    "category": "BAÑO",
+    "stock": 2,
+    "available": true,
+    "price": 5,
+    "liquidation": 4
+  },
+  {
+    "code": "BAN-022-PJG",
+    "name": "Set para ducha",
+    "category": "BAÑO",
+    "stock": 3,
+    "available": true,
+    "price": 3,
+    "liquidation": 2
+  },
+  {
+    "code": "BEB-001-PJG",
+    "name": "Arnes de bebe",
+    "category": "BEBÉ",
+    "stock": 0,
+    "available": false,
+    "price": 9,
+    "liquidation": 8
+  },
+  {
+    "code": "BEB-002-PJG",
+    "name": "Bividi economico de niña",
+    "category": "BEBÉ",
+    "stock": 0,
+    "available": false,
+    "price": 5,
+    "liquidation": 4
+  },
+  {
+    "code": "BEB-003-PJG",
+    "name": "Conjunto para ninos",
+    "category": "BEBÉ",
+    "stock": 1,
+    "available": true,
+    "price": 10,
+    "liquidation": 9
+  },
+  {
+    "code": "BEB-004-PJG",
+    "name": "Mochila Pañalera",
+    "category": "BEBÉ",
+    "stock": 2,
+    "available": true,
+    "price": 27,
+    "liquidation": 23
+  },
+  {
+    "code": "BEB-005-PJG",
+    "name": "Pijamas la Bubu para niño",
+    "category": "BEBÉ",
+    "stock": 0,
+    "available": false,
+    "price": 18,
+    "liquidation": 15
+  },
+  {
+    "code": "BEB-006-PJG",
+    "name": "Protector de Cabeza para bebe",
+    "category": "BEBÉ",
+    "stock": 2,
+    "available": true,
+    "price": 5,
+    "liquidation": 4
+  },
+  {
+    "code": "BEB-007-PJG",
+    "name": "Asiento de carro para bebé",
+    "category": "BEBÉ",
+    "stock": 0,
+    "available": false,
+    "price": 18,
+    "liquidation": 16
+  },
+  {
+    "code": "BEB-008-PJG",
+    "name": "Short de niña economico",
+    "category": "BEBÉ",
+    "stock": 0,
+    "available": false,
+    "price": 3,
+    "liquidation": 3
+  },
+  {
+    "code": "BEB-009-PJG",
+    "name": "Sofa Cama para Niños",
+    "category": "BEBÉ",
+    "stock": 0,
+    "available": false,
+    "price": 89,
+    "liquidation": 77
+  },
+  {
+    "code": "BEB-010-PJG",
+    "name": "Sombrero con cartera",
+    "category": "BEBÉ",
+    "stock": 0,
+    "available": false,
+    "price": 15,
+    "liquidation": 13
+  },
+  {
+    "code": "BEB-011-PJG",
+    "name": "Urinario Sapito",
+    "category": "BEBÉ",
+    "stock": 1,
+    "available": true,
+    "price": 12,
+    "liquidation": 11
+  },
+  {
+    "code": "BEB-012-PJG",
+    "name": "Rodillera para bebe",
+    "category": "BEBÉ",
+    "stock": 0,
+    "available": false,
+    "price": 6,
+    "liquidation": 5
+  },
+  {
+    "code": "BEB-013-PJG",
+    "name": "Cubre bebe",
+    "category": "BEBÉ",
+    "stock": 0,
+    "available": false,
+    "price": 8,
+    "liquidation": 7
+  },
+  {
+    "code": "BEB-014-PJG",
+    "name": "Porta granos y/o leche",
+    "category": "BEBÉ",
+    "stock": 6,
+    "available": true,
+    "price": 6,
+    "liquidation": 6
+  },
+  {
+    "code": "BEB-015-PJG",
+    "name": "Manta de Bebe",
+    "category": "BEBÉ",
+    "stock": 3,
+    "available": true,
+    "price": 5,
+    "liquidation": 4
+  },
+  {
+    "code": "BEB-016-PJG",
+    "name": "Set Melamine Licencia con Tomatodo",
+    "category": "BEBÉ",
+    "stock": 0,
+    "available": false,
+    "price": 20,
+    "liquidation": 17
+  },
+  {
+    "code": "BEB-017-PJG",
+    "name": "Vinchas Disney",
+    "category": "BEBÉ",
+    "stock": 29,
+    "available": true,
+    "price": 2,
+    "liquidation": 2
+  },
+  {
+    "code": "BEB-018-PJG",
+    "name": "Sombrero Perrito",
+    "category": "BEBÉ",
+    "stock": 6,
+    "available": true,
+    "price": 6,
+    "liquidation": 5
+  },
+  {
+    "code": "BEB-019-PJG",
+    "name": "Sombrero Minie",
+    "category": "BEBÉ",
+    "stock": 7,
+    "available": true,
+    "price": 7,
+    "liquidation": 6
+  },
+  {
+    "code": "BEB-020-PJG",
+    "name": "Flotador Niña",
+    "category": "BEBÉ",
+    "stock": 6,
+    "available": true,
+    "price": 8,
+    "liquidation": 7
+  },
+  {
+    "code": "BEB-021-PJG",
+    "name": "Baberos de Tela Niña",
+    "category": "BEBÉ",
+    "stock": 11,
+    "available": true,
+    "price": 4,
+    "liquidation": 3
+  },
+  {
+    "code": "BEB-022-PJG",
+    "name": "Plato Rana con Cubiertos",
+    "category": "BEBÉ",
+    "stock": 21,
+    "available": true,
+    "price": 2,
+    "liquidation": 2
+  },
+  {
+    "code": "BEB-023-PJG",
+    "name": "Plato Avión con Cubiertos",
+    "category": "BEBÉ",
+    "stock": 4,
+    "available": true,
+    "price": 4,
+    "liquidation": 4
+  },
+  {
+    "code": "BEB-024-PJG",
+    "name": "Vincha Niña Kawai",
+    "category": "BEBÉ",
+    "stock": 0,
+    "available": false,
+    "price": 3,
+    "liquidation": 3
+  },
+  {
+    "code": "BEB-025-PJG",
+    "name": "Ligas en Biberon",
+    "category": "BEBÉ",
+    "stock": 12,
+    "available": true,
+    "price": 1,
+    "liquidation": 1
+  },
+  {
+    "code": "BEB-026-PJG",
+    "name": "Happy Nappers 2 en 1 (bolsa de dormir)",
+    "category": "BEBÉ",
+    "stock": 1,
+    "available": true,
+    "price": 26,
+    "liquidation": 23
+  },
+  {
+    "code": "BEB-027-PJG",
+    "name": "Visera Kawaii",
+    "category": "BEBÉ",
+    "stock": 2,
+    "available": true,
+    "price": 11,
+    "liquidation": 10
+  },
+  {
+    "code": "BEB-028-PJG",
+    "name": "Pandereta",
+    "category": "BEBÉ",
+    "stock": 3,
+    "available": true,
+    "price": 8,
+    "liquidation": 7
+  },
+  {
+    "code": "COC-001",
+    "name": "Escurridor de verduras",
+    "category": "COCINA",
+    "stock": 0,
+    "available": false,
+    "price": 15,
+    "liquidation": 13
+  },
+  {
+    "code": "COC-002",
+    "name": "7 en 1 Multiusos",
+    "category": "COCINA",
+    "stock": 0,
+    "available": false,
+    "price": 12,
+    "liquidation": 11
+  },
+  {
+    "code": "COC-003",
+    "name": "Carrito Multifuncional 3 en 1",
+    "category": "COCINA",
+    "stock": 0,
+    "available": false,
+    "price": 29,
+    "liquidation": 25
+  },
+  {
+    "code": "COC-004",
+    "name": "Coladores de Ojitos",
+    "category": "COCINA",
+    "stock": 0,
+    "available": false,
+    "price": 3,
+    "liquidation": 3
+  },
+  {
+    "code": "COC-005",
+    "name": "Condimenteros",
+    "category": "COCINA",
+    "stock": 0,
+    "available": false,
+    "price": 3,
+    "liquidation": 3
+  },
+  {
+    "code": "COC-006",
+    "name": "Condimenteros Box X 3 U",
+    "category": "COCINA",
+    "stock": 0,
+    "available": false,
+    "price": 6,
+    "liquidation": 6
+  },
+  {
+    "code": "COC-007",
+    "name": "Condimenteros Multiples de 4 niveles",
+    "category": "COCINA",
+    "stock": 3,
+    "available": true,
+    "price": 15,
+    "liquidation": 13
+  },
+  {
+    "code": "COC-008",
+    "name": "Cortador de Verduras 14 en 1",
+    "category": "COCINA",
+    "stock": 0,
+    "available": false,
+    "price": 23,
+    "liquidation": 20
+  },
+  {
+    "code": "COC-009",
+    "name": "Cucharas de Conejito",
+    "category": "COCINA",
+    "stock": 3,
+    "available": true,
+    "price": 2,
+    "liquidation": 2
+  },
+  {
+    "code": "COC-010",
+    "name": "Dispensador de Arroz",
+    "category": "COCINA",
+    "stock": 0,
+    "available": false,
+    "price": 38,
+    "liquidation": 33
+  },
+  {
+    "code": "COC-011",
+    "name": "Dispensador de miel",
+    "category": "COCINA",
+    "stock": 2,
+    "available": true,
+    "price": 9,
+    "liquidation": 8
+  },
+  {
+    "code": "COC-012",
+    "name": "Encendedor Electrico",
+    "category": "COCINA",
+    "stock": 0,
+    "available": false,
+    "price": 11,
+    "liquidation": 10
+  },
+  {
+    "code": "COC-013",
+    "name": "Escurridor de Platos",
+    "category": "COCINA",
+    "stock": 5,
+    "available": true,
+    "price": 57,
+    "liquidation": 50
+  },
+  {
+    "code": "COC-014",
+    "name": "Espatula Silicona 2 en 1",
+    "category": "COCINA",
+    "stock": 0,
+    "available": false,
+    "price": 4,
+    "liquidation": 4
+  },
+  {
+    "code": "COC-015",
+    "name": "Estante Multifuncional 4 niveles",
+    "category": "COCINA",
+    "stock": 0,
+    "available": false,
+    "price": 41,
+    "liquidation": 36
+  },
+  {
+    "code": "COC-016",
+    "name": "Forros de marmol para cocina",
+    "category": "COCINA",
+    "stock": 0,
+    "available": false,
+    "price": 12,
+    "liquidation": 11
+  },
+  {
+    "code": "COC-017",
+    "name": "Forros de Refrigerador",
+    "category": "COCINA",
+    "stock": 0,
+    "available": false,
+    "price": 6,
+    "liquidation": 5
+  },
+  {
+    "code": "COC-018",
+    "name": "Loncheras",
+    "category": "COCINA",
+    "stock": 0,
+    "available": false,
+    "price": 12,
+    "liquidation": 10
+  },
+  {
+    "code": "COC-019",
+    "name": "Molde para Empanadas",
+    "category": "COCINA",
+    "stock": 0,
+    "available": false,
+    "price": 4,
+    "liquidation": 3
+  },
+  {
+    "code": "COC-020",
+    "name": "Moldes Multifuncion para arroz",
+    "category": "COCINA",
+    "stock": 0,
+    "available": false,
+    "price": 8,
+    "liquidation": 7
+  },
+  {
+    "code": "COC-021",
+    "name": "Moldes para kekes",
+    "category": "COCINA",
+    "stock": 1,
+    "available": true,
+    "price": 20,
+    "liquidation": 17
+  },
+  {
+    "code": "COC-022",
+    "name": "Moldes para loncheras",
+    "category": "COCINA",
+    "stock": 0,
+    "available": false,
+    "price": 3,
+    "liquidation": 3
+  },
+  {
+    "code": "COC-023",
+    "name": "Organizador de cubiertos",
+    "category": "COCINA",
+    "stock": 5,
+    "available": true,
+    "price": 12,
+    "liquidation": 11
+  },
+  {
+    "code": "COC-024",
+    "name": "Organizador de Granos 1600 ml",
+    "category": "COCINA",
+    "stock": 0,
+    "available": false,
+    "price": 6,
+    "liquidation": 5
+  },
+  {
+    "code": "COC-025",
+    "name": "Soporte de huevos 4 niveles deslizante",
+    "category": "COCINA",
+    "stock": 0,
+    "available": false,
+    "price": 6,
+    "liquidation": 6
+  },
+  {
+    "code": "COC-026",
+    "name": "Organizador Multiple",
+    "category": "COCINA",
+    "stock": 0,
+    "available": false,
+    "price": 2,
+    "liquidation": 2
+  },
+  {
+    "code": "COC-027",
+    "name": "Pack Aceitero",
+    "category": "COCINA",
+    "stock": 0,
+    "available": false,
+    "price": 16,
+    "liquidation": 14
+  },
+  {
+    "code": "COC-028",
+    "name": "Panera o Frutero",
+    "category": "COCINA",
+    "stock": 0,
+    "available": false,
+    "price": 10,
+    "liquidation": 9
+  },
+  {
+    "code": "COC-029",
+    "name": "Papel Adhesivo Kawai para Cocina",
+    "category": "COCINA",
+    "stock": 0,
+    "available": false,
+    "price": 6,
+    "liquidation": 5
+  },
+  {
+    "code": "COC-030",
+    "name": "Pelador de Frutas",
+    "category": "COCINA",
+    "stock": 2,
+    "available": true,
+    "price": 2,
+    "liquidation": 2
+  },
+  {
+    "code": "COC-031",
+    "name": "Pisos para cocina Capibara",
+    "category": "COCINA",
+    "stock": 1,
+    "available": true,
+    "price": 11,
+    "liquidation": 10
+  },
+  {
+    "code": "COC-032",
+    "name": "Pisos para cocina modelos varios",
+    "category": "COCINA",
+    "stock": 11,
+    "available": true,
+    "price": 12,
+    "liquidation": 11
+  },
+  {
+    "code": "COC-033",
+    "name": "Porta Condimenteros con base",
+    "category": "COCINA",
+    "stock": 0,
+    "available": false,
+    "price": 38,
+    "liquidation": 33
+  },
+  {
+    "code": "COC-034",
+    "name": "Rejilla para tapas",
+    "category": "COCINA",
+    "stock": 7,
+    "available": true,
+    "price": 2,
+    "liquidation": 2
+  },
+  {
+    "code": "COC-035",
+    "name": "Rompechorro",
+    "category": "COCINA",
+    "stock": 8,
+    "available": true,
+    "price": 3,
+    "liquidation": 2
+  },
+  {
+    "code": "COC-036",
+    "name": "Set de Cuchillos en caja",
+    "category": "COCINA",
+    "stock": 0,
+    "available": false,
+    "price": 7,
+    "liquidation": 6
+  },
+  {
+    "code": "COC-037",
+    "name": "Set Thermo",
+    "category": "COCINA",
+    "stock": 0,
+    "available": false,
+    "price": 12,
+    "liquidation": 11
+  },
+  {
+    "code": "COC-038",
+    "name": "Tachito Plegable",
+    "category": "COCINA",
+    "stock": 0,
+    "available": false,
+    "price": 14,
+    "liquidation": 12
+  },
+  {
+    "code": "COC-039",
+    "name": "Filtro para Fregadero",
+    "category": "COCINA",
+    "stock": 9,
+    "available": true,
+    "price": 1,
+    "liquidation": 1
+  },
+  {
+    "code": "COC-040",
+    "name": "Maquina Mezcladora de Panqueques",
+    "category": "COCINA",
+    "stock": 3,
+    "available": true,
+    "price": 20,
+    "liquidation": 17
+  },
+  {
+    "code": "COC-041",
+    "name": "Set de 8 cuchillos con revestimiento de piedra",
+    "category": "COCINA",
+    "stock": 0,
+    "available": false,
+    "price": 21,
+    "liquidation": 18
+  },
+  {
+    "code": "COC-042",
+    "name": "Platos con divisiones",
+    "category": "COCINA",
+    "stock": 6,
+    "available": true,
+    "price": 3,
+    "liquidation": 3
+  },
+  {
+    "code": "COC-043",
+    "name": "Platos para Salsa",
+    "category": "COCINA",
+    "stock": 4,
+    "available": true,
+    "price": 8,
+    "liquidation": 7
+  },
+  {
+    "code": "COC-044",
+    "name": "Copas para papas fritas",
+    "category": "COCINA",
+    "stock": 6,
+    "available": true,
+    "price": 5,
+    "liquidation": 4
+  },
+  {
+    "code": "COC-045",
+    "name": "Set de 7  Contenedores Acrilicos",
+    "category": "COCINA",
+    "stock": 0,
+    "available": false,
+    "price": 45,
+    "liquidation": 39
+  },
+  {
+    "code": "COC-046",
+    "name": "Termo Dispensador 8 Litros",
+    "category": "COCINA",
+    "stock": 2,
+    "available": true,
+    "price": 72,
+    "liquidation": 63
+  },
+  {
+    "code": "COC-047",
+    "name": "Aceite de Canola en Aerosol",
+    "category": "COCINA",
+    "stock": 3,
+    "available": true,
+    "price": 9,
+    "liquidation": 8
+  },
+  {
+    "code": "COC-048",
+    "name": "Set de Utensilios de cocina Premium",
+    "category": "COCINA",
+    "stock": 6,
+    "available": true,
+    "price": 35,
+    "liquidation": 30
+  },
+  {
+    "code": "COC-049",
+    "name": "Escurridor cuadrado de platos 2 niveles",
+    "category": "COCINA",
+    "stock": 3,
+    "available": true,
+    "price": 66,
+    "liquidation": 58
+  },
+  {
+    "code": "COC-050",
+    "name": "Servilletero de Chanchito con resorte y sin",
+    "category": "COCINA",
+    "stock": 8,
+    "available": true,
+    "price": 6,
+    "liquidation": 6
+  },
+  {
+    "code": "COC-051",
+    "name": "Paños quita grasa",
+    "category": "COCINA",
+    "stock": 0,
+    "available": false,
+    "price": 9,
+    "liquidation": 8
+  },
+  {
+    "code": "COC-052",
+    "name": "Esponja Comprimida",
+    "category": "COCINA",
+    "stock": 21,
+    "available": true,
+    "price": 1,
+    "liquidation": 1
+  },
+  {
+    "code": "COC-053",
+    "name": "Sarten con Espatula",
+    "category": "COCINA",
+    "stock": 0,
+    "available": false,
+    "price": 30,
+    "liquidation": 26
+  },
+  {
+    "code": "COC-054",
+    "name": "sarten Wok",
+    "category": "COCINA",
+    "stock": 0,
+    "available": false,
+    "price": 30,
+    "liquidation": 26
+  },
+  {
+    "code": "COC-055",
+    "name": "Posa Ollas",
+    "category": "COCINA",
+    "stock": 2,
+    "available": true,
+    "price": 4,
+    "liquidation": 3
+  },
+  {
+    "code": "COC-056",
+    "name": "Set de Taper de aluminio",
+    "category": "COCINA",
+    "stock": 0,
+    "available": false,
+    "price": 12,
+    "liquidation": 10
+  },
+  {
+    "code": "COC-057",
+    "name": "Lonchera con Divisiones",
+    "category": "COCINA",
+    "stock": 2,
+    "available": true,
+    "price": 15,
+    "liquidation": 13
+  },
+  {
+    "code": "COC-058",
+    "name": "Jarra de Plastico de 2 Litros",
+    "category": "COCINA",
+    "stock": 0,
+    "available": false,
+    "price": 2,
+    "liquidation": 2
+  },
+  {
+    "code": "COC-059",
+    "name": "Pack de aceitero de 4 piezas (2 botellas y 2 condimenteros)",
+    "category": "COCINA",
+    "stock": 1,
+    "available": true,
+    "price": 14,
+    "liquidation": 13
+  },
+  {
+    "code": "COC-060",
+    "name": "Set de taper de plastico 5 en 1",
+    "category": "COCINA",
+    "stock": 5,
+    "available": true,
+    "price": 16,
+    "liquidation": 14
+  },
+  {
+    "code": "C0C-061",
+    "name": "Cucharas x 12",
+    "category": "COCINA",
+    "stock": 0,
+    "available": false,
+    "price": 8,
+    "liquidation": 7
+  },
+  {
+    "code": "COC-062",
+    "name": "Tenedores X 12",
+    "category": "COCINA",
+    "stock": 0,
+    "available": false,
+    "price": 8,
+    "liquidation": 7
+  },
+  {
+    "code": "COC-063",
+    "name": "Jarra Acrilica con Vasos",
+    "category": "COCINA",
+    "stock": 0,
+    "available": false,
+    "price": 21,
+    "liquidation": 18
+  },
+  {
+    "code": "COC-064",
+    "name": "Organizador de ollas",
+    "category": "COCINA",
+    "stock": 2,
+    "available": true,
+    "price": 18,
+    "liquidation": 16
+  },
+  {
+    "code": "COC-065",
+    "name": "Rallador con base",
+    "category": "COCINA",
+    "stock": 0,
+    "available": false,
+    "price": 8,
+    "liquidation": 7
+  },
+  {
+    "code": "COC-066",
+    "name": "Olla diseño a rayas",
+    "category": "COCINA",
+    "stock": 1,
+    "available": true,
+    "price": 43,
+    "liquidation": 38
+  },
+  {
+    "code": "COC-067",
+    "name": "Olla calabaza",
+    "category": "COCINA",
+    "stock": 5,
+    "available": true,
+    "price": 37,
+    "liquidation": 32
+  },
+  {
+    "code": "COC-068",
+    "name": "Cesta de Drenaje para Fregadero",
+    "category": "COCINA",
+    "stock": 11,
+    "available": true,
+    "price": 2,
+    "liquidation": 2
+  },
+  {
+    "code": "COC-069",
+    "name": "Set Taper Kawai x 5 pz",
+    "category": "COCINA",
+    "stock": 2,
+    "available": true,
+    "price": 18,
+    "liquidation": 15
+  },
+  {
+    "code": "COC-070",
+    "name": "Set Taper Rectangular x 5pz",
+    "category": "COCINA",
+    "stock": 2,
+    "available": true,
+    "price": 16,
+    "liquidation": 14
+  },
+  {
+    "code": "COC-071",
+    "name": "Botella de Vidrio",
+    "category": "COCINA",
+    "stock": 6,
+    "available": true,
+    "price": 8,
+    "liquidation": 7
+  },
+  {
+    "code": "COC-072",
+    "name": "Termo con Vacum de 1 Lt con diseño",
+    "category": "COCINA",
+    "stock": 0,
+    "available": false,
+    "price": 27,
+    "liquidation": 24
+  },
+  {
+    "code": "COC-073",
+    "name": "Termo Vacum Negro con Flores",
+    "category": "COCINA",
+    "stock": 0,
+    "available": false,
+    "price": 33,
+    "liquidation": 29
+  },
+  {
+    "code": "COC-074",
+    "name": "Papel ahdesivo x 6 metros",
+    "category": "COCINA",
+    "stock": 5,
+    "available": true,
+    "price": 9,
+    "liquidation": 8
+  },
+  {
+    "code": "COC-075",
+    "name": "Set de Vasos Barbie x 6 Und",
+    "category": "COCINA",
+    "stock": 14,
+    "available": true,
+    "price": 11,
+    "liquidation": 9
+  },
+  {
+    "code": "COC-076",
+    "name": "Manga Pastelera Chica",
+    "category": "COCINA",
+    "stock": 2,
+    "available": true,
+    "price": 4,
+    "liquidation": 4
+  },
+  {
+    "code": "COC-077",
+    "name": "Manga Pastelera Grande",
+    "category": "COCINA",
+    "stock": 3,
+    "available": true,
+    "price": 6,
+    "liquidation": 6
+  },
+  {
+    "code": "COC-078",
+    "name": "Lamina para Cocina ",
+    "category": "COCINA",
+    "stock": 5,
+    "available": true,
+    "price": 2,
+    "liquidation": 2
+  },
+  {
+    "code": "COC-079",
+    "name": "Platos de Bambu",
+    "category": "COCINA",
+    "stock": 11,
+    "available": true,
+    "price": 3,
+    "liquidation": 3
+  },
+  {
+    "code": "COC-080",
+    "name": "Tazas Calentadoras",
+    "category": "COCINA",
+    "stock": 6,
+    "available": true,
+    "price": 15,
+    "liquidation": 13
+  },
+  {
+    "code": "COC-081",
+    "name": "Termo de 1L",
+    "category": "COCINA",
+    "stock": 0,
+    "available": false,
+    "price": 19,
+    "liquidation": 17
+  },
+  {
+    "code": "COC-082",
+    "name": "Set de Rayador",
+    "category": "COCINA",
+    "stock": 13,
+    "available": true,
+    "price": 3,
+    "liquidation": 2
+  },
+  {
+    "code": "COC-083",
+    "name": "Taza Pato",
+    "category": "COCINA",
+    "stock": 4,
+    "available": true,
+    "price": 2,
+    "liquidation": 1
+  },
+  {
+    "code": "COC-084",
+    "name": "Taza Pollito",
+    "category": "COCINA",
+    "stock": 64,
+    "available": true,
+    "price": 2,
+    "liquidation": 1
+  },
+  {
+    "code": "COC-085",
+    "name": "Vaso Pato",
+    "category": "COCINA",
+    "stock": 10,
+    "available": true,
+    "price": 2,
+    "liquidation": 1
+  },
+  {
+    "code": "COC-086",
+    "name": "Taper + Tomatodo",
+    "category": "COCINA",
+    "stock": 5,
+    "available": true,
+    "price": 7,
+    "liquidation": 6
+  },
+  {
+    "code": "COC-087",
+    "name": "Afilador de Cuchillos",
+    "category": "COCINA",
+    "stock": 0,
+    "available": false,
+    "price": 5,
+    "liquidation": 5
+  },
+  {
+    "code": "COC-088",
+    "name": "Vaso Set x 6 Und",
+    "category": "COCINA",
+    "stock": 6,
+    "available": true,
+    "price": 10,
+    "liquidation": 9
+  },
+  {
+    "code": "COC-089",
+    "name": "Taper + Tomatodo Astronauta",
+    "category": "COCINA",
+    "stock": 3,
+    "available": true,
+    "price": 7,
+    "liquidation": 6
+  },
+  {
+    "code": "COC-090",
+    "name": "Fuentes de Papel para Freidora",
+    "category": "COCINA",
+    "stock": 10,
+    "available": true,
+    "price": 4,
+    "liquidation": 4
+  },
+  {
+    "code": "COC-091",
+    "name": "Pack Cubre Hornillas x 5PZ",
+    "category": "COCINA",
+    "stock": 12,
+    "available": true,
+    "price": 5,
+    "liquidation": 4
+  },
+  {
+    "code": "COC-092",
+    "name": "Posa Ollas",
+    "category": "COCINA",
+    "stock": 9,
+    "available": true,
+    "price": 3,
+    "liquidation": 3
+  },
+  {
+    "code": "COC-093",
+    "name": "Mini Mondadientes",
+    "category": "COCINA",
+    "stock": 36,
+    "available": true,
+    "price": 1,
+    "liquidation": 1
+  },
+  {
+    "code": "ELE-001",
+    "name": "Freidoras de Aire de 12L",
+    "category": "ELECTRODOMESTICOS",
+    "stock": 0,
+    "available": false,
+    "price": 147,
+    "liquidation": 128
+  },
+  {
+    "code": "ELE-002",
+    "name": "Gallinas",
+    "category": "ELECTRODOMESTICOS",
+    "stock": 0,
+    "available": false,
+    "price": 19,
+    "liquidation": 16
+  },
+  {
+    "code": "ELE-003",
+    "name": "Hervidora 2 litros vidrio NUEVO",
+    "category": "ELECTRODOMESTICOS",
+    "stock": 0,
+    "available": false,
+    "price": 37,
+    "liquidation": 32
+  },
+  {
+    "code": "ELE-004",
+    "name": "Hervidora 2.5 NUEVAS",
+    "category": "ELECTRODOMESTICOS",
+    "stock": 1,
+    "available": true,
+    "price": 32,
+    "liquidation": 28
+  },
+  {
+    "code": "ELE-005",
+    "name": "Hervidora de 2 L",
+    "category": "ELECTRODOMESTICOS",
+    "stock": 0,
+    "available": false,
+    "price": 49,
+    "liquidation": 43
+  },
+  {
+    "code": "ELE-006",
+    "name": "Hervidora de 2.3 L",
+    "category": "ELECTRODOMESTICOS",
+    "stock": 0,
+    "available": false,
+    "price": 0,
+    "liquidation": 0
+  },
+  {
+    "code": "ELE-007",
+    "name": "Hervidora de 2.5 L",
+    "category": "ELECTRODOMESTICOS",
+    "stock": 0,
+    "available": false,
+    "price": 42,
+    "liquidation": 37
+  },
+  {
+    "code": "ELE-008",
+    "name": "Hielera Parlante de 7 litros",
+    "category": "ELECTRODOMESTICOS",
+    "stock": 0,
+    "available": false,
+    "price": 37,
+    "liquidation": 32
+  },
+  {
+    "code": "ELE-009",
+    "name": "Licuadora",
+    "category": "ELECTRODOMESTICOS",
+    "stock": 0,
+    "available": false,
+    "price": 84,
+    "liquidation": 73
+  },
+  {
+    "code": "ELE-010",
+    "name": "Licuadora  Portatiles",
+    "category": "ELECTRODOMESTICOS",
+    "stock": 3,
+    "available": true,
+    "price": 15,
+    "liquidation": 13
+  },
+  {
+    "code": "ELE-011",
+    "name": "Licuadoras de inmersion",
+    "category": "ELECTRODOMESTICOS",
+    "stock": 0,
+    "available": false,
+    "price": 58,
+    "liquidation": 51
+  },
+  {
+    "code": "ELE-012",
+    "name": "Licuadoras de inmersion 4 en 1",
+    "category": "ELECTRODOMESTICOS",
+    "stock": 0,
+    "available": false,
+    "price": 92,
+    "liquidation": 80
+  },
+  {
+    "code": "ELE-013",
+    "name": "Maquina Chocolatera",
+    "category": "ELECTRODOMESTICOS",
+    "stock": 0,
+    "available": false,
+    "price": 29,
+    "liquidation": 25
+  },
+  {
+    "code": "ELE-014",
+    "name": "Maquina de cortar cabello",
+    "category": "ELECTRODOMESTICOS",
+    "stock": 2,
+    "available": true,
+    "price": 14,
+    "liquidation": 12
+  },
+  {
+    "code": "ELE-015",
+    "name": "Maquinas de Coser",
+    "category": "ELECTRODOMESTICOS",
+    "stock": 0,
+    "available": false,
+    "price": 41,
+    "liquidation": 36
+  },
+  {
+    "code": "ELE-016",
+    "name": "Masajeador de espalda",
+    "category": "ELECTRODOMESTICOS",
+    "stock": 0,
+    "available": false,
+    "price": 68,
+    "liquidation": 59
+  },
+  {
+    "code": "ELE-017",
+    "name": "Plancha Celeste",
+    "category": "ELECTRODOMESTICOS",
+    "stock": 0,
+    "available": false,
+    "price": 48,
+    "liquidation": 42
+  },
+  {
+    "code": "ELE-018",
+    "name": "Plancha Roja",
+    "category": "ELECTRODOMESTICOS",
+    "stock": 0,
+    "available": false,
+    "price": 51,
+    "liquidation": 45
+  },
+  {
+    "code": "ELE-019",
+    "name": "Planchas de cabello de viaje",
+    "category": "ELECTRODOMESTICOS",
+    "stock": 7,
+    "available": true,
+    "price": 7,
+    "liquidation": 6
+  },
+  {
+    "code": "ELE-020",
+    "name": "Pop corera",
+    "category": "ELECTRODOMESTICOS",
+    "stock": 3,
+    "available": true,
+    "price": 43,
+    "liquidation": 37
+  },
+  {
+    "code": "ELE-021",
+    "name": "Secador de Zapatillas",
+    "category": "ELECTRODOMESTICOS",
+    "stock": 31,
+    "available": true,
+    "price": 26,
+    "liquidation": 23
+  },
+  {
+    "code": "ELE-022",
+    "name": "Ventilador con Control remoto",
+    "category": "ELECTRODOMESTICOS",
+    "stock": 0,
+    "available": false,
+    "price": 68,
+    "liquidation": 59
+  },
+  {
+    "code": "ELE-023",
+    "name": "Hidrolavadora de 120 voltios",
+    "category": "ELECTRODOMESTICOS",
+    "stock": 0,
+    "available": false,
+    "price": 80,
+    "liquidation": 69
+  },
+  {
+    "code": "ELE-024",
+    "name": "Plancha de Vapor",
+    "category": "ELECTRODOMESTICOS",
+    "stock": 3,
+    "available": true,
+    "price": 18,
+    "liquidation": 16
+  },
+  {
+    "code": "ELE-025",
+    "name": "Balanza Digital Electronica",
+    "category": "ELECTRODOMESTICOS",
+    "stock": 0,
+    "available": false,
+    "price": 74,
+    "liquidation": 64
+  },
+  {
+    "code": "ELE-026",
+    "name": "Ventilador 3 en 1",
+    "category": "ELECTRODOMESTICOS",
+    "stock": 0,
+    "available": false,
+    "price": 59,
+    "liquidation": 51
+  },
+  {
+    "code": "ELE-027",
+    "name": "Secadora de cabello",
+    "category": "ELECTRODOMESTICOS",
+    "stock": 1,
+    "available": true,
+    "price": 18,
+    "liquidation": 16
+  },
+  {
+    "code": "ELE-028",
+    "name": "Masajeador de Espalda con dedos",
+    "category": "ELECTRODOMESTICOS",
+    "stock": 0,
+    "available": false,
+    "price": 60,
+    "liquidation": 52
+  },
+  {
+    "code": "ELE-029",
+    "name": "Aire Acondicionado Portatill",
+    "category": "ELECTRODOMESTICOS",
+    "stock": 2,
+    "available": true,
+    "price": 149,
+    "liquidation": 129
+  },
+  {
+    "code": "ELE-030",
+    "name": "Masajeador de Rodilla",
+    "category": "ELECTRODOMESTICOS",
+    "stock": 2,
+    "available": true,
+    "price": 45,
+    "liquidation": 39
+  },
+  {
+    "code": "ELE-031",
+    "name": "Afeitadora de Mujer",
+    "category": "ELECTRODOMESTICOS",
+    "stock": 1,
+    "available": true,
+    "price": 21,
+    "liquidation": 19
+  },
+  {
+    "code": "ELE-032",
+    "name": "Masajeador de Pies con base",
+    "category": "ELECTRODOMESTICOS",
+    "stock": 1,
+    "available": true,
+    "price": 78,
+    "liquidation": 68
+  },
+  {
+    "code": "ELE-033",
+    "name": "Batidora de mano",
+    "category": "ELECTRODOMESTICOS",
+    "stock": 2,
+    "available": true,
+    "price": 23,
+    "liquidation": 20
+  },
+  {
+    "code": "ELE-034",
+    "name": "Maquina Profesional Sonar",
+    "category": "ELECTRODOMESTICOS",
+    "stock": 0,
+    "available": false,
+    "price": 38,
+    "liquidation": 33
+  },
+  {
+    "code": "ELE-035",
+    "name": "Secador de Ropa",
+    "category": "ELECTRODOMESTICOS",
+    "stock": 18,
+    "available": true,
+    "price": 27,
+    "liquidation": 24
+  },
+  {
+    "code": "ELE-036",
+    "name": "Plancha para ropa Raf R1808B",
+    "category": "ELECTRODOMESTICOS",
+    "stock": 2,
+    "available": true,
+    "price": 33,
+    "liquidation": 29
+  },
+  {
+    "code": "ELE-037",
+    "name": "Masajeador de senos",
+    "category": "ELECTRODOMESTICOS",
+    "stock": 3,
+    "available": true,
+    "price": 19,
+    "liquidation": 17
+  },
+  {
+    "code": "ELE-038",
+    "name": "Licuadora de inmersion cromada",
+    "category": "ELECTRODOMESTICOS",
+    "stock": 0,
+    "available": false,
+    "price": 72,
+    "liquidation": 63
+  },
+  {
+    "code": "ELE-039",
+    "name": "Batidora de mano RAF",
+    "category": "ELECTRODOMESTICOS",
+    "stock": 0,
+    "available": false,
+    "price": 27,
+    "liquidation": 24
+  },
+  {
+    "code": "ELE-040",
+    "name": "Vaporizador de Alimentos",
+    "category": "ELECTRODOMESTICOS",
+    "stock": 3,
+    "available": true,
+    "price": 56,
+    "liquidation": 49
+  },
+  {
+    "code": "ELE-041",
+    "name": "Hidrolavadora de 160 voltios",
+    "category": "ELECTRODOMESTICOS",
+    "stock": 0,
+    "available": false,
+    "price": 87,
+    "liquidation": 76
+  },
+  {
+    "code": "ELE-042",
+    "name": "Maquina de algodón",
+    "category": "ELECTRODOMESTICOS",
+    "stock": 1,
+    "available": true,
+    "price": 90,
+    "liquidation": 78
+  },
+  {
+    "code": "ELE-043",
+    "name": "Pileta Chocolatera",
+    "category": "ELECTRODOMESTICOS",
+    "stock": 3,
+    "available": true,
+    "price": 43,
+    "liquidation": 38
+  },
+  {
+    "code": "ELE-044",
+    "name": "Batidora Manual ",
+    "category": "ELECTRODOMESTICOS",
+    "stock": 5,
+    "available": true,
+    "price": 12,
+    "liquidation": 10
+  },
+  {
+    "code": "ELE-045",
+    "name": "Hervidor Hello Kitty 2 L",
+    "category": "ELECTRODOMESTICOS",
+    "stock": 4,
+    "available": true,
+    "price": 27,
+    "liquidation": 24
+  },
+  {
+    "code": "ELE-046",
+    "name": "Robot Limpiador",
+    "category": "ELECTRODOMESTICOS",
+    "stock": 12,
+    "available": true,
+    "price": 10,
+    "liquidation": 9
+  },
+  {
+    "code": "ELE-047",
+    "name": "Batidora con Pedestal",
+    "category": "ELECTRODOMESTICOS",
+    "stock": 0,
+    "available": false,
+    "price": 40,
+    "liquidation": 35
+  },
+  {
+    "code": "ELE-048",
+    "name": "Maquina para Donas 2 en 1",
+    "category": "ELECTRODOMESTICOS",
+    "stock": 4,
+    "available": true,
+    "price": 84,
+    "liquidation": 73
+  },
+  {
+    "code": "ENV-001",
+    "name": "Saca Corcho en botella Negra",
+    "category": "ENVASE PARA BEBIDAS",
+    "stock": 0,
+    "available": false,
+    "price": 24,
+    "liquidation": 21
+  },
+  {
+    "code": "ENV-002",
+    "name": "Tazas stanley",
+    "category": "ENVASE PARA BEBIDAS",
+    "stock": 0,
+    "available": false,
+    "price": 35,
+    "liquidation": 30
+  },
+  {
+    "code": "ENV-003",
+    "name": "Thermo Digital",
+    "category": "ENVASE PARA BEBIDAS",
+    "stock": 0,
+    "available": false,
+    "price": 12,
+    "liquidation": 10
+  },
+  {
+    "code": "ENV-004",
+    "name": "Thermo Tomatodo  Capibara",
+    "category": "ENVASE PARA BEBIDAS",
+    "stock": 0,
+    "available": false,
+    "price": 23,
+    "liquidation": 20
+  },
+  {
+    "code": "ENV-005",
+    "name": "Tomatodo Juvenil",
+    "category": "ENVASE PARA BEBIDAS",
+    "stock": 2,
+    "available": true,
+    "price": 9,
+    "liquidation": 8
+  },
+  {
+    "code": "ENV-006",
+    "name": "Tomatodos 3 en 1",
+    "category": "ENVASE PARA BEBIDAS",
+    "stock": 0,
+    "available": false,
+    "price": 14,
+    "liquidation": 12
+  },
+  {
+    "code": "ENV-007",
+    "name": "Vaso unitario DP",
+    "category": "ENVASE PARA BEBIDAS",
+    "stock": 0,
+    "available": false,
+    "price": 9,
+    "liquidation": 8
+  },
+  {
+    "code": "ENV-008",
+    "name": "Vasos astronauta",
+    "category": "ENVASE PARA BEBIDAS",
+    "stock": 0,
+    "available": false,
+    "price": 8,
+    "liquidation": 7
+  },
+  {
+    "code": "ENV-009",
+    "name": "Vasos de Licencia Disney",
+    "category": "ENVASE PARA BEBIDAS",
+    "stock": 0,
+    "available": false,
+    "price": 4,
+    "liquidation": 4
+  },
+  {
+    "code": "ENV-010",
+    "name": "Vasos Shop Dia del Padre",
+    "category": "ENVASE PARA BEBIDAS",
+    "stock": 3,
+    "available": true,
+    "price": 9,
+    "liquidation": 8
+  },
+  {
+    "code": "ENV-011",
+    "name": "Vasos Starbuck",
+    "category": "ENVASE PARA BEBIDAS",
+    "stock": 0,
+    "available": false,
+    "price": 8,
+    "liquidation": 7
+  },
+  {
+    "code": "ENV-012",
+    "name": "Tomatodo con Exprimidor",
+    "category": "ENVASE PARA BEBIDAS",
+    "stock": 4,
+    "available": true,
+    "price": 9,
+    "liquidation": 8
+  },
+  {
+    "code": "ENV-013",
+    "name": "Tomatodo Reno",
+    "category": "ENVASE PARA BEBIDAS",
+    "stock": 0,
+    "available": false,
+    "price": 8,
+    "liquidation": 7
+  },
+  {
+    "code": "ENV-014",
+    "name": "Tomatodo de 2 Litros",
+    "category": "ENVASE PARA BEBIDAS",
+    "stock": 10,
+    "available": true,
+    "price": 9,
+    "liquidation": 8
+  },
+  {
+    "code": "ENV-015",
+    "name": "Vaso de Vidrio con tapa y agarradera",
+    "category": "ENVASE PARA BEBIDAS",
+    "stock": 0,
+    "available": false,
+    "price": 8,
+    "liquidation": 7
+  },
+  {
+    "code": "ENV-016",
+    "name": "Tomatodo Frozen REY 350ML",
+    "category": "ENVASE PARA BEBIDAS",
+    "stock": 1,
+    "available": true,
+    "price": 5,
+    "liquidation": 4
+  },
+  {
+    "code": "ENV-017",
+    "name": "Trio tomatodo Vaso Tipo Stanley Kpop ",
+    "category": "ENVASE PARA BEBIDAS",
+    "stock": 12,
+    "available": true,
+    "price": 18,
+    "liquidation": 16
+  },
+  {
+    "code": "ENV-018",
+    "name": "Tomatodo la Bubu de 1L",
+    "category": "ENVASE PARA BEBIDAS",
+    "stock": 0,
+    "available": false,
+    "price": 6,
+    "liquidation": 5
+  },
+  {
+    "code": "ENV-019",
+    "name": "Tomatodo Helado",
+    "category": "ENVASE PARA BEBIDAS",
+    "stock": 8,
+    "available": true,
+    "price": 6,
+    "liquidation": 6
+  },
+  {
+    "code": "ENV-020",
+    "name": "Tomatodo Dinosaurio",
+    "category": "ENVASE PARA BEBIDAS",
+    "stock": 2,
+    "available": true,
+    "price": 6,
+    "liquidation": 6
+  },
+  {
+    "code": "ENV-021",
+    "name": "Tomatodo Tralalero",
+    "category": "ENVASE PARA BEBIDAS",
+    "stock": 12,
+    "available": true,
+    "price": 3,
+    "liquidation": 2
+  },
+  {
+    "code": "ENV-022",
+    "name": "Tomatodo Kettle Grande 950 ml",
+    "category": "ENVASE PARA BEBIDAS",
+    "stock": 5,
+    "available": true,
+    "price": 12,
+    "liquidation": 10
+  },
+  {
+    "code": "EQU-001",
+    "name": "Billeteras grandes",
+    "category": "EQUIPAJE Y BOLSOS",
+    "stock": 0,
+    "available": false,
+    "price": 11,
+    "liquidation": 10
+  },
+  {
+    "code": "EQU-002",
+    "name": "Bolso a cuadros",
+    "category": "EQUIPAJE Y BOLSOS",
+    "stock": 0,
+    "available": false,
+    "price": 23,
+    "liquidation": 20
+  },
+  {
+    "code": "EQU-003",
+    "name": "Bolso Buho",
+    "category": "EQUIPAJE Y BOLSOS",
+    "stock": 0,
+    "available": false,
+    "price": 21,
+    "liquidation": 18
+  },
+  {
+    "code": "EQU-004",
+    "name": "Bolsos Plegables Floreados",
+    "category": "EQUIPAJE Y BOLSOS",
+    "stock": 0,
+    "available": false,
+    "price": 21,
+    "liquidation": 19
+  },
+  {
+    "code": "EQU-005",
+    "name": "Brazalete porta celular",
+    "category": "EQUIPAJE Y BOLSOS",
+    "stock": 1,
+    "available": true,
+    "price": 9,
+    "liquidation": 8
+  },
+  {
+    "code": "EQU-006",
+    "name": "Carteras Andinas",
+    "category": "EQUIPAJE Y BOLSOS",
+    "stock": 0,
+    "available": false,
+    "price": 27,
+    "liquidation": 24
+  },
+  {
+    "code": "EQU-007",
+    "name": "Maletin Viajero Expandibles",
+    "category": "EQUIPAJE Y BOLSOS",
+    "stock": 6,
+    "available": true,
+    "price": 8,
+    "liquidation": 7
+  },
+  {
+    "code": "EQU-008",
+    "name": "Mochila Love",
+    "category": "EQUIPAJE Y BOLSOS",
+    "stock": 0,
+    "available": false,
+    "price": 11,
+    "liquidation": 10
+  },
+  {
+    "code": "EQU-009",
+    "name": "Mochilas Anti robo",
+    "category": "EQUIPAJE Y BOLSOS",
+    "stock": 0,
+    "available": false,
+    "price": 21,
+    "liquidation": 18
+  },
+  {
+    "code": "EQU-010",
+    "name": "Monederos Renzo Costa",
+    "category": "EQUIPAJE Y BOLSOS",
+    "stock": 0,
+    "available": false,
+    "price": 12,
+    "liquidation": 10
+  },
+  {
+    "code": "EQU-011",
+    "name": "Morral Porta Celular Mujer",
+    "category": "EQUIPAJE Y BOLSOS",
+    "stock": 0,
+    "available": false,
+    "price": 9,
+    "liquidation": 8
+  },
+  {
+    "code": "EQU-012",
+    "name": "Organizadores de Maleta",
+    "category": "EQUIPAJE Y BOLSOS",
+    "stock": 2,
+    "available": true,
+    "price": 14,
+    "liquidation": 12
+  },
+  {
+    "code": "EQU-013",
+    "name": "Morral con Clave - Cuero PU ",
+    "category": "EQUIPAJE Y BOLSOS",
+    "stock": 0,
+    "available": false,
+    "price": 20,
+    "liquidation": 17
+  },
+  {
+    "code": "EQU-014",
+    "name": "Neceser Capibara",
+    "category": "EQUIPAJE Y BOLSOS",
+    "stock": 0,
+    "available": false,
+    "price": 21,
+    "liquidation": 19
+  },
+  {
+    "code": "EQU-015",
+    "name": "Mochila morral ",
+    "category": "EQUIPAJE Y BOLSOS",
+    "stock": 3,
+    "available": true,
+    "price": 27,
+    "liquidation": 24
+  },
+  {
+    "code": "EQU-016",
+    "name": "Cartera Esika Corazon",
+    "category": "EQUIPAJE Y BOLSOS",
+    "stock": 5,
+    "available": true,
+    "price": 8,
+    "liquidation": 7
+  },
+  {
+    "code": "EQU-017",
+    "name": "Mochila antirobo PU",
+    "category": "EQUIPAJE Y BOLSOS",
+    "stock": 3,
+    "available": true,
+    "price": 30,
+    "liquidation": 26
+  },
+  {
+    "code": "EQU-018",
+    "name": "Neceser 3 en 1 modelos varios (rectangular y cuadrado)",
+    "category": "EQUIPAJE Y BOLSOS",
+    "stock": 3,
+    "available": true,
+    "price": 58,
+    "liquidation": 51
+  },
+  {
+    "code": "EQU-019",
+    "name": "Monedero con llavero con licencia",
+    "category": "EQUIPAJE Y BOLSOS",
+    "stock": 3,
+    "available": true,
+    "price": 9,
+    "liquidation": 8
+  },
+  {
+    "code": "EQU-020",
+    "name": "Mochila Cierre Diagonal",
+    "category": "EQUIPAJE Y BOLSOS",
+    "stock": 6,
+    "available": true,
+    "price": 18,
+    "liquidation": 16
+  },
+  {
+    "code": "EQU-021",
+    "name": "Mochila de 4 piezas",
+    "category": "EQUIPAJE Y BOLSOS",
+    "stock": 4,
+    "available": true,
+    "price": 19,
+    "liquidation": 16
+  },
+  {
+    "code": "EQU-022",
+    "name": "Billeteras con Brillos",
+    "category": "EQUIPAJE Y BOLSOS",
+    "stock": 8,
+    "available": true,
+    "price": 4,
+    "liquidation": 4
+  },
+  {
+    "code": "EQU-023",
+    "name": "Monedero Ovalado",
+    "category": "EQUIPAJE Y BOLSOS",
+    "stock": 4,
+    "available": true,
+    "price": 5,
+    "liquidation": 5
+  },
+  {
+    "code": "EQU-024",
+    "name": "Monedero Largo",
+    "category": "EQUIPAJE Y BOLSOS",
+    "stock": 5,
+    "available": true,
+    "price": 5,
+    "liquidation": 5
+  },
+  {
+    "code": "EQU-025",
+    "name": "Mochila A4 Alto Relieve",
+    "category": "EQUIPAJE Y BOLSOS",
+    "stock": 0,
+    "available": false,
+    "price": 15,
+    "liquidation": 13
+  },
+  {
+    "code": "EQU-026",
+    "name": "Mochila Arco iris",
+    "category": "EQUIPAJE Y BOLSOS",
+    "stock": 0,
+    "available": false,
+    "price": 38,
+    "liquidation": 33
+  },
+  {
+    "code": "EQU-027",
+    "name": "Mochila Animalito",
+    "category": "EQUIPAJE Y BOLSOS",
+    "stock": 0,
+    "available": false,
+    "price": 15,
+    "liquidation": 13
+  },
+  {
+    "code": "EQU-028",
+    "name": "Lonchera con Luces",
+    "category": "EQUIPAJE Y BOLSOS",
+    "stock": 1,
+    "available": true,
+    "price": 15,
+    "liquidation": 13
+  },
+  {
+    "code": "EQU-029",
+    "name": "Mochila Kpop",
+    "category": "EQUIPAJE Y BOLSOS",
+    "stock": 2,
+    "available": true,
+    "price": 44,
+    "liquidation": 38
+  },
+  {
+    "code": "EQU-030",
+    "name": "Neceser Disney",
+    "category": "EQUIPAJE Y BOLSOS",
+    "stock": 1,
+    "available": true,
+    "price": 14,
+    "liquidation": 12
+  },
+  {
+    "code": "EQU-031",
+    "name": "Maleta Cosmetico x 2 Pcs",
+    "category": "EQUIPAJE Y BOLSOS",
+    "stock": 1,
+    "available": true,
+    "price": 135,
+    "liquidation": 117
+  },
+  {
+    "code": "EQU-032",
+    "name": "Mochilas Surtidas Disney",
+    "category": "EQUIPAJE Y BOLSOS",
+    "stock": 5,
+    "available": true,
+    "price": 21,
+    "liquidation": 19
+  },
+  {
+    "code": "EQU-033",
+    "name": "Maleta de Viaje Kawaii",
+    "category": "EQUIPAJE Y BOLSOS",
+    "stock": 2,
+    "available": true,
+    "price": 56,
+    "liquidation": 49
+  },
+  {
+    "code": "EQU-034",
+    "name": "Set Neceser x 3",
+    "category": "EQUIPAJE Y BOLSOS",
+    "stock": 2,
+    "available": true,
+    "price": 15,
+    "liquidation": 13
+  },
+  {
+    "code": "EQU-035",
+    "name": "Monedero Kawaii",
+    "category": "EQUIPAJE Y BOLSOS",
+    "stock": 6,
+    "available": true,
+    "price": 7,
+    "liquidation": 6
+  },
+  {
+    "code": "EQU-036",
+    "name": "Billetera Osito",
+    "category": "EQUIPAJE Y BOLSOS",
+    "stock": 3,
+    "available": true,
+    "price": 11,
+    "liquidation": 9
+  },
+  {
+    "code": "EQU-037",
+    "name": "Morral Pequeño",
+    "category": "EQUIPAJE Y BOLSOS",
+    "stock": 6,
+    "available": true,
+    "price": 8,
+    "liquidation": 7
+  },
+  {
+    "code": "HAL-001",
+    "name": "Velas Hallowen",
+    "category": "HALLOWEN",
+    "stock": 0,
+    "available": false,
+    "price": 2,
+    "liquidation": 2
+  },
+  {
+    "code": "HAL-002",
+    "name": "Mascaras Led",
+    "category": "HALLOWEN",
+    "stock": 3,
+    "available": true,
+    "price": 8,
+    "liquidation": 7
+  },
+  {
+    "code": "HAL-003",
+    "name": "Arañas",
+    "category": "HALLOWEN",
+    "stock": 12,
+    "available": true,
+    "price": 1,
+    "liquidation": 1
+  },
+  {
+    "code": "HOG-001",
+    "name": "Adornos Donas para Refri",
+    "category": "HOGAR",
+    "stock": 11,
+    "available": true,
+    "price": 3,
+    "liquidation": 3
+  },
+  {
+    "code": "HOG-002",
+    "name": "Alfombras Peluche de 1.50 x 80 cm",
+    "category": "HOGAR",
+    "stock": 0,
+    "available": false,
+    "price": 24,
+    "liquidation": 21
+  },
+  {
+    "code": "HOG-003",
+    "name": "Almohadas Goldsun",
+    "category": "HOGAR",
+    "stock": 0,
+    "available": false,
+    "price": 37,
+    "liquidation": 32
+  },
+  {
+    "code": "HOG-004",
+    "name": "Bolsas para Edredones",
+    "category": "HOGAR",
+    "stock": 0,
+    "available": false,
+    "price": 6,
+    "liquidation": 5
+  },
+  {
+    "code": "HOG-005",
+    "name": "Botones Expandibles x 12 unidades",
+    "category": "HOGAR",
+    "stock": 12,
+    "available": true,
+    "price": 1,
+    "liquidation": 1
+  },
+  {
+    "code": "HOG-006",
+    "name": "Cesto de ropa Plegable de ropa",
+    "category": "HOGAR",
+    "stock": 0,
+    "available": false,
+    "price": 12,
+    "liquidation": 11
+  },
+  {
+    "code": "HOG-007",
+    "name": "Cojines Stick",
+    "category": "HOGAR",
+    "stock": 0,
+    "available": false,
+    "price": 9,
+    "liquidation": 8
+  },
+  {
+    "code": "HOG-008",
+    "name": "Cortinas Imantadas",
+    "category": "HOGAR",
+    "stock": 9,
+    "available": true,
+    "price": 9,
+    "liquidation": 8
+  },
+  {
+    "code": "HOG-009",
+    "name": "Dispensador de Agua",
+    "category": "HOGAR",
+    "stock": 2,
+    "available": true,
+    "price": 7,
+    "liquidation": 6
+  },
+  {
+    "code": "HOG-010",
+    "name": "Dispensadores para ropa interior x 4",
+    "category": "HOGAR",
+    "stock": 2,
+    "available": true,
+    "price": 20,
+    "liquidation": 17
+  },
+  {
+    "code": "HOG-011",
+    "name": "Estante de ropa de 2 compartimientos",
+    "category": "HOGAR",
+    "stock": 0,
+    "available": false,
+    "price": 26,
+    "liquidation": 22
+  },
+  {
+    "code": "HOG-012",
+    "name": "Filtro de Lavadora quita pelusa",
+    "category": "HOGAR",
+    "stock": 2,
+    "available": true,
+    "price": 3,
+    "liquidation": 2
+  },
+  {
+    "code": "HOG-013",
+    "name": "Foco Ventilador fijo",
+    "category": "HOGAR",
+    "stock": 0,
+    "available": false,
+    "price": 27,
+    "liquidation": 24
+  },
+  {
+    "code": "HOG-014",
+    "name": "Forros de Cajones",
+    "category": "HOGAR",
+    "stock": 2,
+    "available": true,
+    "price": 8,
+    "liquidation": 7
+  },
+  {
+    "code": "HOG-015",
+    "name": "Forros de Silla Color Entero",
+    "category": "HOGAR",
+    "stock": 0,
+    "available": false,
+    "price": 9,
+    "liquidation": 8
+  },
+  {
+    "code": "HOG-016",
+    "name": "Fundas de Silla  Floreada",
+    "category": "HOGAR",
+    "stock": 0,
+    "available": false,
+    "price": 6,
+    "liquidation": 6
+  },
+  {
+    "code": "HOG-017",
+    "name": "Gancho Giratorio Humanoide 360 grados",
+    "category": "HOGAR",
+    "stock": 0,
+    "available": false,
+    "price": 6,
+    "liquidation": 5
+  },
+  {
+    "code": "HOG-018",
+    "name": "Ganchos de Ropa x 144",
+    "category": "HOGAR",
+    "stock": 22,
+    "available": true,
+    "price": 12,
+    "liquidation": 11
+  },
+  {
+    "code": "HOG-019",
+    "name": "Hamacas Andinas",
+    "category": "HOGAR",
+    "stock": 2,
+    "available": true,
+    "price": 20,
+    "liquidation": 17
+  },
+  {
+    "code": "HOG-020",
+    "name": "Humanoides",
+    "category": "HOGAR",
+    "stock": 6,
+    "available": true,
+    "price": 4,
+    "liquidation": 4
+  },
+  {
+    "code": "HOG-021",
+    "name": "Impermeabilizantes Jaysung",
+    "category": "HOGAR",
+    "stock": 0,
+    "available": false,
+    "price": 9,
+    "liquidation": 8
+  },
+  {
+    "code": "HOG-022",
+    "name": "Joyeros",
+    "category": "HOGAR",
+    "stock": 2,
+    "available": true,
+    "price": 6,
+    "liquidation": 6
+  },
+  {
+    "code": "HOG-023",
+    "name": "Manitos rascadoras",
+    "category": "HOGAR",
+    "stock": 4,
+    "available": true,
+    "price": 1,
+    "liquidation": 1
+  },
+  {
+    "code": "HOG-024",
+    "name": "Manta Picnic",
+    "category": "HOGAR",
+    "stock": 1,
+    "available": true,
+    "price": 22,
+    "liquidation": 19
+  },
+  {
+    "code": "HOG-025",
+    "name": "Mesa Tipo C",
+    "category": "HOGAR",
+    "stock": 3,
+    "available": true,
+    "price": 41,
+    "liquidation": 36
+  },
+  {
+    "code": "HOG-026",
+    "name": "Mosquitero Plegable",
+    "category": "HOGAR",
+    "stock": 2,
+    "available": true,
+    "price": 35,
+    "liquidation": 30
+  },
+  {
+    "code": "HOG-027",
+    "name": "Organizador de peines",
+    "category": "HOGAR",
+    "stock": 6,
+    "available": true,
+    "price": 3,
+    "liquidation": 2
+  },
+  {
+    "code": "HOG-028",
+    "name": "Organizador doble para Ropero",
+    "category": "HOGAR",
+    "stock": 2,
+    "available": true,
+    "price": 11,
+    "liquidation": 10
+  },
+  {
+    "code": "HOG-029",
+    "name": "Organizadores de ropa interior con tapa ",
+    "category": "HOGAR",
+    "stock": 0,
+    "available": false,
+    "price": 11,
+    "liquidation": 9
+  },
+  {
+    "code": "HOG-030",
+    "name": "Organizadores de ropa interior x 1 color crema",
+    "category": "HOGAR",
+    "stock": 3,
+    "available": true,
+    "price": 9,
+    "liquidation": 8
+  },
+  {
+    "code": "HOG-031",
+    "name": "Organizadores forma de maiz",
+    "category": "HOGAR",
+    "stock": 2,
+    "available": true,
+    "price": 2,
+    "liquidation": 2
+  },
+  {
+    "code": "HOG-032",
+    "name": "Organizadores Kawai",
+    "category": "HOGAR",
+    "stock": 2,
+    "available": true,
+    "price": 18,
+    "liquidation": 15
+  },
+  {
+    "code": "HOG-033",
+    "name": "Pack de forro de 6 sillas",
+    "category": "HOGAR",
+    "stock": 0,
+    "available": false,
+    "price": 60,
+    "liquidation": 52
+  },
+  {
+    "code": "HOG-034",
+    "name": "Pizarras Led",
+    "category": "HOGAR",
+    "stock": 0,
+    "available": false,
+    "price": 15,
+    "liquidation": 13
+  },
+  {
+    "code": "HOG-035",
+    "name": "Ponchos de Agua",
+    "category": "HOGAR",
+    "stock": 0,
+    "available": false,
+    "price": 3,
+    "liquidation": 2
+  },
+  {
+    "code": "HOG-036",
+    "name": "Ponchos de Agua largos",
+    "category": "HOGAR",
+    "stock": 4,
+    "available": true,
+    "price": 6,
+    "liquidation": 6
+  },
+  {
+    "code": "HOG-037",
+    "name": "Reloj de Arena",
+    "category": "HOGAR",
+    "stock": 2,
+    "available": true,
+    "price": 11,
+    "liquidation": 10
+  },
+  {
+    "code": "HOG-038",
+    "name": "Reloj fluorescente",
+    "category": "HOGAR",
+    "stock": 0,
+    "available": false,
+    "price": 24,
+    "liquidation": 21
+  },
+  {
+    "code": "HOG-039",
+    "name": "Repisas Cisne",
+    "category": "HOGAR",
+    "stock": 0,
+    "available": false,
+    "price": 3,
+    "liquidation": 3
+  },
+  {
+    "code": "HOG-040",
+    "name": "Ropero en 3 cuerpos",
+    "category": "HOGAR",
+    "stock": 4,
+    "available": true,
+    "price": 54,
+    "liquidation": 47
+  },
+  {
+    "code": "HOG-041",
+    "name": "Sujetador de cortinas",
+    "category": "HOGAR",
+    "stock": 1,
+    "available": true,
+    "price": 4,
+    "liquidation": 4
+  },
+  {
+    "code": "HOG-042",
+    "name": "Zapatera Armable de 9 niveles",
+    "category": "HOGAR",
+    "stock": 0,
+    "available": false,
+    "price": 39,
+    "liquidation": 34
+  },
+  {
+    "code": "HOG-043",
+    "name": "Zapatera Plegable de 6 niveles",
+    "category": "HOGAR",
+    "stock": 3,
+    "available": true,
+    "price": 79,
+    "liquidation": 69
+  },
+  {
+    "code": "HOG-044",
+    "name": "Zapateras 5 nivel ",
+    "category": "HOGAR",
+    "stock": 0,
+    "available": false,
+    "price": 24,
+    "liquidation": 21
+  },
+  {
+    "code": "HOG-045",
+    "name": "Zapateras 8 niveles",
+    "category": "HOGAR",
+    "stock": 2,
+    "available": true,
+    "price": 28,
+    "liquidation": 25
+  },
+  {
+    "code": "HOG-046",
+    "name": "Organizador Acrilico colgante",
+    "category": "HOGAR",
+    "stock": 3,
+    "available": true,
+    "price": 16,
+    "liquidation": 14
+  },
+  {
+    "code": "HOG-047",
+    "name": "Gancho Ahorrador de espacio",
+    "category": "HOGAR",
+    "stock": 3,
+    "available": true,
+    "price": 3,
+    "liquidation": 3
+  },
+  {
+    "code": "HOG-048",
+    "name": "Organizador de Escalera",
+    "category": "HOGAR",
+    "stock": 1,
+    "available": true,
+    "price": 24,
+    "liquidation": 21
+  },
+  {
+    "code": "HOG-049",
+    "name": "Mesa Europea",
+    "category": "HOGAR",
+    "stock": 0,
+    "available": false,
+    "price": 15,
+    "liquidation": 13
+  },
+  {
+    "code": "HOG-050",
+    "name": "Carrito Organizador Delgado de 4 niveles",
+    "category": "HOGAR",
+    "stock": 0,
+    "available": false,
+    "price": 24,
+    "liquidation": 21
+  },
+  {
+    "code": "HOG-051",
+    "name": "Tulipan de Nube",
+    "category": "HOGAR",
+    "stock": 0,
+    "available": false,
+    "price": 12,
+    "liquidation": 10
+  },
+  {
+    "code": "HOG-052",
+    "name": "Cortina Roller 1.50 x 2",
+    "category": "HOGAR",
+    "stock": 2,
+    "available": true,
+    "price": 48,
+    "liquidation": 42
+  },
+  {
+    "code": "HOG-053",
+    "name": "Soporte de Lavadoras",
+    "category": "HOGAR",
+    "stock": 0,
+    "available": false,
+    "price": 5,
+    "liquidation": 5
+  },
+  {
+    "code": "HOG-054",
+    "name": "Mini Lamparas con Tajador",
+    "category": "HOGAR",
+    "stock": 4,
+    "available": true,
+    "price": 9,
+    "liquidation": 8
+  },
+  {
+    "code": "HOG-055",
+    "name": "Percheros Acrilicos de 5 U",
+    "category": "HOGAR",
+    "stock": 4,
+    "available": true,
+    "price": 5,
+    "liquidation": 4
+  },
+  {
+    "code": "HOG-056",
+    "name": "Porta Cepillo o porta cubiertos",
+    "category": "HOGAR",
+    "stock": 4,
+    "available": true,
+    "price": 3,
+    "liquidation": 3
+  },
+  {
+    "code": "HOG-057",
+    "name": "Sujetador de celular con diseño",
+    "category": "HOGAR",
+    "stock": 0,
+    "available": false,
+    "price": 1,
+    "liquidation": 1
+  },
+  {
+    "code": "HOG-058",
+    "name": "Bandeja de Almacenamiento Giratorio",
+    "category": "HOGAR",
+    "stock": 4,
+    "available": true,
+    "price": 6,
+    "liquidation": 5
+  },
+  {
+    "code": "HOG-059",
+    "name": "Cinta Antimoho",
+    "category": "HOGAR",
+    "stock": 6,
+    "available": true,
+    "price": 3,
+    "liquidation": 2
+  },
+  {
+    "code": "HOG-060",
+    "name": "Perchero de pantalon",
+    "category": "HOGAR",
+    "stock": 0,
+    "available": false,
+    "price": 5,
+    "liquidation": 4
+  },
+  {
+    "code": "HOG-061",
+    "name": "Perchero Magico",
+    "category": "HOGAR",
+    "stock": 12,
+    "available": true,
+    "price": 2,
+    "liquidation": 2
+  },
+  {
+    "code": "HOG-062",
+    "name": "Toalla Comprimida",
+    "category": "HOGAR",
+    "stock": 0,
+    "available": false,
+    "price": 3,
+    "liquidation": 2
+  },
+  {
+    "code": "HOG-063",
+    "name": "Lampara 3 en 1",
+    "category": "HOGAR",
+    "stock": 3,
+    "available": true,
+    "price": 17,
+    "liquidation": 15
+  },
+  {
+    "code": "HOG-064",
+    "name": "Luciernagas con panel solar de 5 focos",
+    "category": "HOGAR",
+    "stock": 3,
+    "available": true,
+    "price": 16,
+    "liquidation": 14
+  },
+  {
+    "code": "HOG-065",
+    "name": "Tachos Plegables de cocina con dispensador de bolsas",
+    "category": "HOGAR",
+    "stock": 2,
+    "available": true,
+    "price": 14,
+    "liquidation": 12
+  },
+  {
+    "code": "HOG-066",
+    "name": "Multipropositos doble colgadores",
+    "category": "HOGAR",
+    "stock": 0,
+    "available": false,
+    "price": 83,
+    "liquidation": 72
+  },
+  {
+    "code": "HOG-067",
+    "name": "Lampara de flores",
+    "category": "HOGAR",
+    "stock": 0,
+    "available": false,
+    "price": 23,
+    "liquidation": 20
+  },
+  {
+    "code": "HOG-068",
+    "name": "Porta Control con pegatina",
+    "category": "HOGAR",
+    "stock": 1,
+    "available": true,
+    "price": 3,
+    "liquidation": 3
+  },
+  {
+    "code": "HOG-069",
+    "name": "Esquineros para mesas ",
+    "category": "HOGAR",
+    "stock": 2,
+    "available": true,
+    "price": 3,
+    "liquidation": 3
+  },
+  {
+    "code": "HOG-070",
+    "name": "Limpiador de Cañitas",
+    "category": "HOGAR",
+    "stock": 1,
+    "available": true,
+    "price": 2,
+    "liquidation": 2
+  },
+  {
+    "code": "HOG-071",
+    "name": "Cepillo de limpieza multiple",
+    "category": "HOGAR",
+    "stock": 0,
+    "available": false,
+    "price": 18,
+    "liquidation": 16
+  },
+  {
+    "code": "HOG-072",
+    "name": "Tira de Luces terraza",
+    "category": "HOGAR",
+    "stock": 1,
+    "available": true,
+    "price": 38,
+    "liquidation": 33
+  },
+  {
+    "code": "HOG-073",
+    "name": "Piso de Bienvenida de jebe",
+    "category": "HOGAR",
+    "stock": 0,
+    "available": false,
+    "price": 9,
+    "liquidation": 8
+  },
+  {
+    "code": "HOG-074",
+    "name": "Silla Gerencial",
+    "category": "HOGAR",
+    "stock": 4,
+    "available": true,
+    "price": 263,
+    "liquidation": 228
+  },
+  {
+    "code": "HOG-075",
+    "name": "Palomera Stitch",
+    "category": "HOGAR",
+    "stock": 1,
+    "available": true,
+    "price": 11,
+    "liquidation": 10
+  },
+  {
+    "code": "HOG-076",
+    "name": "Mini Cajonera 2 niveles Stitch",
+    "category": "HOGAR",
+    "stock": 2,
+    "available": true,
+    "price": 30,
+    "liquidation": 26
+  },
+  {
+    "code": "HOG-077",
+    "name": "Maleta Organizadora Stitch",
+    "category": "HOGAR",
+    "stock": 2,
+    "available": true,
+    "price": 15,
+    "liquidation": 13
+  },
+  {
+    "code": "HOG-078",
+    "name": "Cesta Organizadora con varillas",
+    "category": "HOGAR",
+    "stock": 4,
+    "available": true,
+    "price": 5,
+    "liquidation": 4
+  },
+  {
+    "code": "HOG-079",
+    "name": "Carrito de Compras Kawai 2 en 1",
+    "category": "HOGAR",
+    "stock": 2,
+    "available": true,
+    "price": 29,
+    "liquidation": 25
+  },
+  {
+    "code": "HOG-080",
+    "name": "Maleta Organizadora Kawaii",
+    "category": "HOGAR",
+    "stock": 2,
+    "available": true,
+    "price": 18,
+    "liquidation": 16
+  },
+  {
+    "code": "HOG-081",
+    "name": "Set Mesa + 4 Sillas",
+    "category": "HOGAR",
+    "stock": 2,
+    "available": true,
+    "price": 123,
+    "liquidation": 107
+  },
+  {
+    "code": "HOG-082",
+    "name": "Organizador de Perfumes con Puerta Acrilico",
+    "category": "HOGAR",
+    "stock": 1,
+    "available": true,
+    "price": 60,
+    "liquidation": 52
+  },
+  {
+    "code": "HOG-083",
+    "name": "Globos Decorativos de Papel",
+    "category": "HOGAR",
+    "stock": 19,
+    "available": true,
+    "price": 2,
+    "liquidation": 2
+  },
+  {
+    "code": "HOG-084",
+    "name": "Perchero Metalico",
+    "category": "HOGAR",
+    "stock": 8,
+    "available": true,
+    "price": 3,
+    "liquidation": 3
+  },
+  {
+    "code": "HOG-085",
+    "name": "Perchero Nube",
+    "category": "HOGAR",
+    "stock": 24,
+    "available": true,
+    "price": 2,
+    "liquidation": 1
+  },
+  {
+    "code": "HOG-086",
+    "name": "Cajonera Organizadora",
+    "category": "HOGAR",
+    "stock": 4,
+    "available": true,
+    "price": 10,
+    "liquidation": 9
+  },
+  {
+    "code": "HOG-087",
+    "name": "Porta Retrato Surtido",
+    "category": "HOGAR",
+    "stock": 14,
+    "available": true,
+    "price": 3,
+    "liquidation": 3
+  },
+  {
+    "code": "HOG-088",
+    "name": "Tendedero armable",
+    "category": "HOGAR",
+    "stock": 3,
+    "available": true,
+    "price": 25,
+    "liquidation": 22
+  },
+  {
+    "code": "HOG-089",
+    "name": "Esquinero Organizador",
+    "category": "HOGAR",
+    "stock": 1,
+    "available": true,
+    "price": 23,
+    "liquidation": 20
+  },
+  {
+    "code": "HOG-090",
+    "name": "Perchero Grande",
+    "category": "HOGAR",
+    "stock": 1,
+    "available": true,
+    "price": 39,
+    "liquidation": 34
+  },
+  {
+    "code": "JUG-001",
+    "name": "Carritos excavadora",
+    "category": "JUGUETES",
+    "stock": 2,
+    "available": true,
+    "price": 74,
+    "liquidation": 64
+  },
+  {
+    "code": "JUG-002",
+    "name": "Disfracez",
+    "category": "JUGUETES",
+    "stock": 7,
+    "available": true,
+    "price": 4,
+    "liquidation": 4
+  },
+  {
+    "code": "JUG-003",
+    "name": "Gato Cola Ancha",
+    "category": "JUGUETES",
+    "stock": 2,
+    "available": true,
+    "price": 14,
+    "liquidation": 12
+  },
+  {
+    "code": "JUG-004",
+    "name": "Juego didactico GARDEN BLOCKS",
+    "category": "JUGUETES",
+    "stock": 1,
+    "available": true,
+    "price": 14,
+    "liquidation": 12
+  },
+  {
+    "code": "JUG-005",
+    "name": "Pescados Didacticos",
+    "category": "JUGUETES",
+    "stock": 0,
+    "available": false,
+    "price": 9,
+    "liquidation": 8
+  },
+  {
+    "code": "JUG-006",
+    "name": "Porta Celulat de Astronauta",
+    "category": "JUGUETES",
+    "stock": 4,
+    "available": true,
+    "price": 5,
+    "liquidation": 4
+  },
+  {
+    "code": "JUG-007",
+    "name": "Burritos Saltarin",
+    "category": "JUGUETES",
+    "stock": 4,
+    "available": true,
+    "price": 20,
+    "liquidation": 17
+  },
+  {
+    "code": "JUG-008",
+    "name": "Carro de barbie con control",
+    "category": "JUGUETES",
+    "stock": 0,
+    "available": false,
+    "price": 29,
+    "liquidation": 25
+  },
+  {
+    "code": "JUG-009",
+    "name": "Scooter Economico",
+    "category": "JUGUETES",
+    "stock": 4,
+    "available": true,
+    "price": 24,
+    "liquidation": 21
+  },
+  {
+    "code": "JUG-010",
+    "name": "Scooter Metal Licencia Disney",
+    "category": "JUGUETES",
+    "stock": 0,
+    "available": false,
+    "price": 45,
+    "liquidation": 39
+  },
+  {
+    "code": "JUG-011",
+    "name": "Muñecas de Disney",
+    "category": "JUGUETES",
+    "stock": 0,
+    "available": false,
+    "price": 18,
+    "liquidation": 16
+  },
+  {
+    "code": "JUG-012",
+    "name": "Muñeca Melissa",
+    "category": "JUGUETES",
+    "stock": 0,
+    "available": false,
+    "price": 20,
+    "liquidation": 17
+  },
+  {
+    "code": "JUG-013",
+    "name": "Dino Proyector",
+    "category": "JUGUETES",
+    "stock": 6,
+    "available": true,
+    "price": 15,
+    "liquidation": 13
+  },
+  {
+    "code": "JUG-014",
+    "name": "Monopolio Economico",
+    "category": "JUGUETES",
+    "stock": 0,
+    "available": false,
+    "price": 6,
+    "liquidation": 5
+  },
+  {
+    "code": "JUG-015",
+    "name": "Triciraptops",
+    "category": "JUGUETES",
+    "stock": 10,
+    "available": true,
+    "price": 23,
+    "liquidation": 20
+  },
+  {
+    "code": "JUG-016",
+    "name": "Pelota de Futbol Fluorescente",
+    "category": "JUGUETES",
+    "stock": 1,
+    "available": true,
+    "price": 20,
+    "liquidation": 17
+  },
+  {
+    "code": "JUG-017",
+    "name": "Pelota de Futbol Metalica",
+    "category": "JUGUETES",
+    "stock": 0,
+    "available": false,
+    "price": 14,
+    "liquidation": 13
+  },
+  {
+    "code": "JUG-018",
+    "name": "Pelota de Voley Surtida",
+    "category": "JUGUETES",
+    "stock": 0,
+    "available": false,
+    "price": 14,
+    "liquidation": 13
+  },
+  {
+    "code": "JUG-019",
+    "name": "Bloques Magneticos X 100",
+    "category": "JUGUETES",
+    "stock": 0,
+    "available": false,
+    "price": 44,
+    "liquidation": 38
+  },
+  {
+    "code": "JUG-020",
+    "name": "Auto Control Remoto",
+    "category": "JUGUETES",
+    "stock": 5,
+    "available": true,
+    "price": 15,
+    "liquidation": 13
+  },
+  {
+    "code": "JUG-021",
+    "name": "Hada en Blister",
+    "category": "JUGUETES",
+    "stock": 0,
+    "available": false,
+    "price": 4,
+    "liquidation": 3
+  },
+  {
+    "code": "JUG-022",
+    "name": "Pelota Playera",
+    "category": "JUGUETES",
+    "stock": 0,
+    "available": false,
+    "price": 2,
+    "liquidation": 2
+  },
+  {
+    "code": "JUG-023",
+    "name": "Cocina c/fuente ",
+    "category": "JUGUETES",
+    "stock": 0,
+    "available": false,
+    "price": 4,
+    "liquidation": 3
+  },
+  {
+    "code": "JUG-024",
+    "name": "Tablet Interactiva",
+    "category": "JUGUETES",
+    "stock": 16,
+    "available": true,
+    "price": 15,
+    "liquidation": 13
+  },
+  {
+    "code": "JUG-025",
+    "name": "Moto Astronauta bateria",
+    "category": "JUGUETES",
+    "stock": 0,
+    "available": false,
+    "price": 170,
+    "liquidation": 147
+  },
+  {
+    "code": "JUG-026",
+    "name": "Estrella Renegona",
+    "category": "JUGUETES",
+    "stock": 5,
+    "available": true,
+    "price": 11,
+    "liquidation": 10
+  },
+  {
+    "code": "JUG-027",
+    "name": "Juguete con Luz",
+    "category": "JUGUETES",
+    "stock": 0,
+    "available": false,
+    "price": 1,
+    "liquidation": 1
+  },
+  {
+    "code": "JUG-028",
+    "name": "Carro Conejo Bateria",
+    "category": "JUGUETES",
+    "stock": 1,
+    "available": true,
+    "price": 260,
+    "liquidation": 225
+  },
+  {
+    "code": "JUG-029",
+    "name": "Scooter Balance",
+    "category": "JUGUETES",
+    "stock": 0,
+    "available": false,
+    "price": 339,
+    "liquidation": 294
+  },
+  {
+    "code": "JUG-030",
+    "name": "Swing Dragon",
+    "category": "JUGUETES",
+    "stock": 6,
+    "available": true,
+    "price": 24,
+    "liquidation": 21
+  },
+  {
+    "code": "JUG-031",
+    "name": "Robot X 3 Blister",
+    "category": "JUGUETES",
+    "stock": 0,
+    "available": false,
+    "price": 5,
+    "liquidation": 4
+  },
+  {
+    "code": "JUG-032",
+    "name": "Pistola Bolita Gun",
+    "category": "JUGUETES",
+    "stock": 0,
+    "available": false,
+    "price": 5,
+    "liquidation": 4
+  },
+  {
+    "code": "JUG-033",
+    "name": "Ametralladora Blister Chico",
+    "category": "JUGUETES",
+    "stock": 0,
+    "available": false,
+    "price": 5,
+    "liquidation": 4
+  },
+  {
+    "code": "JUG-034",
+    "name": "Super Police Set Dardo",
+    "category": "JUGUETES",
+    "stock": 0,
+    "available": false,
+    "price": 4,
+    "liquidation": 4
+  },
+  {
+    "code": "JUG-035",
+    "name": "Set Militar Blister",
+    "category": "JUGUETES",
+    "stock": 0,
+    "available": false,
+    "price": 5,
+    "liquidation": 5
+  },
+  {
+    "code": "JUG-036",
+    "name": "Carro de Carrera x 2 Blister",
+    "category": "JUGUETES",
+    "stock": 0,
+    "available": false,
+    "price": 4,
+    "liquidation": 4
+  },
+  {
+    "code": "JUG-037",
+    "name": "Astronauta y Cohete",
+    "category": "JUGUETES",
+    "stock": 0,
+    "available": false,
+    "price": 5,
+    "liquidation": 4
+  },
+  {
+    "code": "JUG-038",
+    "name": "Avión Planet",
+    "category": "JUGUETES",
+    "stock": 0,
+    "available": false,
+    "price": 5,
+    "liquidation": 4
+  },
+  {
+    "code": "JUG-039",
+    "name": "Set de Ping Pong Cuerda",
+    "category": "JUGUETES",
+    "stock": 0,
+    "available": false,
+    "price": 6,
+    "liquidation": 5
+  },
+  {
+    "code": "JUG-040",
+    "name": "Moto Dinosaurio",
+    "category": "JUGUETES",
+    "stock": 2,
+    "available": true,
+    "price": 342,
+    "liquidation": 297
+  },
+  {
+    "code": "LIM-001",
+    "name": "Cepillos x 3 unidades",
+    "category": "LIMPIEZA",
+    "stock": 0,
+    "available": false,
+    "price": 3,
+    "liquidation": 2
+  },
+  {
+    "code": "LIM-002",
+    "name": "Colgadores de Ropa",
+    "category": "LIMPIEZA",
+    "stock": 0,
+    "available": false,
+    "price": 6,
+    "liquidation": 5
+  },
+  {
+    "code": "LIM-003",
+    "name": "Dispensador de ayudin liquido",
+    "category": "LIMPIEZA",
+    "stock": 0,
+    "available": false,
+    "price": 8,
+    "liquidation": 7
+  },
+  {
+    "code": "LIM-004",
+    "name": "Esponjas de lavar platos",
+    "category": "LIMPIEZA",
+    "stock": 0,
+    "available": false,
+    "price": 5,
+    "liquidation": 4
+  },
+  {
+    "code": "LIM-005",
+    "name": "Guantes de limpieza",
+    "category": "LIMPIEZA",
+    "stock": 0,
+    "available": false,
+    "price": 3,
+    "liquidation": 3
+  },
+  {
+    "code": "LIM-006",
+    "name": "Jabon Bolivar",
+    "category": "LIMPIEZA",
+    "stock": 0,
+    "available": false,
+    "price": 4,
+    "liquidation": 3
+  },
+  {
+    "code": "LIM-007",
+    "name": "Limpieza de Lavadora",
+    "category": "LIMPIEZA",
+    "stock": 0,
+    "available": false,
+    "price": 14,
+    "liquidation": 12
+  },
+  {
+    "code": "LIM-008",
+    "name": "Quitagrasa Oven cleaner",
+    "category": "LIMPIEZA",
+    "stock": 0,
+    "available": false,
+    "price": 12,
+    "liquidation": 10
+  },
+  {
+    "code": "LIM-009",
+    "name": "Suavizante de ropa de 1lt",
+    "category": "LIMPIEZA",
+    "stock": 0,
+    "available": false,
+    "price": 8,
+    "liquidation": 7
+  },
+  {
+    "code": "LIM-010",
+    "name": "Trapeador Magico",
+    "category": "LIMPIEZA",
+    "stock": 0,
+    "available": false,
+    "price": 6,
+    "liquidation": 5
+  },
+  {
+    "code": "LIM-011",
+    "name": "Trapeador spray",
+    "category": "LIMPIEZA",
+    "stock": 0,
+    "available": false,
+    "price": 17,
+    "liquidation": 15
+  },
+  {
+    "code": "LIM-012",
+    "name": "Trapeadores",
+    "category": "LIMPIEZA",
+    "stock": 24,
+    "available": true,
+    "price": 27,
+    "liquidation": 23
+  },
+  {
+    "code": "LIM-013",
+    "name": "Set de limpieza manopla + cepillo+mallas",
+    "category": "LIMPIEZA",
+    "stock": 2,
+    "available": true,
+    "price": 6,
+    "liquidation": 5
+  },
+  {
+    "code": "LIM-014",
+    "name": "Detergente en Capsula ",
+    "category": "LIMPIEZA",
+    "stock": 10,
+    "available": true,
+    "price": 6,
+    "liquidation": 6
+  },
+  {
+    "code": "LIM-015",
+    "name": "Set de Esponja de Ollas x 12",
+    "category": "LIMPIEZA",
+    "stock": 0,
+    "available": false,
+    "price": 11,
+    "liquidation": 9
+  },
+  {
+    "code": "LIM-016",
+    "name": "Colgador en Pulpo",
+    "category": "LIMPIEZA",
+    "stock": 9,
+    "available": true,
+    "price": 4,
+    "liquidation": 4
+  },
+  {
+    "code": "LIM-017",
+    "name": "Detergente Marca HELLO KITTY X 1KG",
+    "category": "LIMPIEZA",
+    "stock": 0,
+    "available": false,
+    "price": 6,
+    "liquidation": 5
+  },
+  {
+    "code": "LIM-018",
+    "name": "Detergente Marca HELLO KITTY X 2LITROS",
+    "category": "LIMPIEZA",
+    "stock": 0,
+    "available": false,
+    "price": 12,
+    "liquidation": 10
+  },
+  {
+    "code": "NAV-001",
+    "name": "Set de tarros Hermeticos Navideño",
+    "category": "NAVIDAD",
+    "stock": 6,
+    "available": true,
+    "price": 13,
+    "liquidation": 12
+  },
+  {
+    "code": "NAV-002",
+    "name": "Set de taper navideño x 5 unidades redondo",
+    "category": "NAVIDAD",
+    "stock": 6,
+    "available": true,
+    "price": 13,
+    "liquidation": 12
+  },
+  {
+    "code": "NAV-003",
+    "name": "Set de tapers tarro navideños transparente",
+    "category": "NAVIDAD",
+    "stock": 6,
+    "available": true,
+    "price": 14,
+    "liquidation": 12
+  },
+  {
+    "code": "NAV-004",
+    "name": "Funda de Puertas Navideño",
+    "category": "NAVIDAD",
+    "stock": 5,
+    "available": true,
+    "price": 15,
+    "liquidation": 13
+  },
+  {
+    "code": "NAV-005",
+    "name": "Proyector Navideño",
+    "category": "NAVIDAD",
+    "stock": 3,
+    "available": true,
+    "price": 21,
+    "liquidation": 18
+  },
+  {
+    "code": "NAV-006",
+    "name": "Luces Navideñas - 856",
+    "category": "NAVIDAD",
+    "stock": 0,
+    "available": false,
+    "price": 21,
+    "liquidation": 19
+  },
+  {
+    "code": "NAV-007",
+    "name": "Luces Navideñas - 934",
+    "category": "NAVIDAD",
+    "stock": 0,
+    "available": false,
+    "price": 21,
+    "liquidation": 19
+  },
+  {
+    "code": "NAV-008",
+    "name": "Luces Navideñas - 932",
+    "category": "NAVIDAD",
+    "stock": 2,
+    "available": true,
+    "price": 21,
+    "liquidation": 19
+  },
+  {
+    "code": "NAV-009",
+    "name": "Luces Navideñas - 859",
+    "category": "NAVIDAD",
+    "stock": 1,
+    "available": true,
+    "price": 21,
+    "liquidation": 19
+  },
+  {
+    "code": "NAV-010",
+    "name": "Luces Navideñas - 931",
+    "category": "NAVIDAD",
+    "stock": 1,
+    "available": true,
+    "price": 21,
+    "liquidation": 19
+  },
+  {
+    "code": "NAV-011",
+    "name": "Luces Navideñas - 857",
+    "category": "NAVIDAD",
+    "stock": 1,
+    "available": true,
+    "price": 21,
+    "liquidation": 19
+  },
+  {
+    "code": "NAV-012",
+    "name": "Pisos de Cocina Navideño x2",
+    "category": "NAVIDAD",
+    "stock": 13,
+    "available": true,
+    "price": 11,
+    "liquidation": 9
+  },
+  {
+    "code": "NAV-013",
+    "name": "Set de Baño Navidño x 3",
+    "category": "NAVIDAD",
+    "stock": 14,
+    "available": true,
+    "price": 14,
+    "liquidation": 12
+  },
+  {
+    "code": "NAV-014",
+    "name": "Cortina Navideña",
+    "category": "NAVIDAD",
+    "stock": 0,
+    "available": false,
+    "price": 57,
+    "liquidation": 50
+  },
+  {
+    "code": "NAV-015",
+    "name": "Fondo de Pared Navideño de 2 x 3mt",
+    "category": "NAVIDAD",
+    "stock": 0,
+    "available": false,
+    "price": 42,
+    "liquidation": 37
+  },
+  {
+    "code": "NAV-016",
+    "name": "Bombillas Esferas Brillosas Navideño",
+    "category": "NAVIDAD",
+    "stock": 42,
+    "available": true,
+    "price": 4,
+    "liquidation": 3
+  },
+  {
+    "code": "NAV-017",
+    "name": "Funda de Muebles Navideño",
+    "category": "NAVIDAD",
+    "stock": 0,
+    "available": false,
+    "price": 117,
+    "liquidation": 102
+  },
+  {
+    "code": "NAV-018",
+    "name": "Gorro Navideño con Luces",
+    "category": "NAVIDAD",
+    "stock": 24,
+    "available": true,
+    "price": 3,
+    "liquidation": 3
+  },
+  {
+    "code": "NAV-019",
+    "name": "Funda de Silla Navideño x 6",
+    "category": "NAVIDAD",
+    "stock": 2,
+    "available": true,
+    "price": 44,
+    "liquidation": 38
+  },
+  {
+    "code": "NAV-020",
+    "name": "Pisos de arbol Navideño",
+    "category": "NAVIDAD",
+    "stock": 4,
+    "available": true,
+    "price": 9,
+    "liquidation": 8
+  },
+  {
+    "code": "NAV-021",
+    "name": "Caminos de mesa Navideño tela ",
+    "category": "NAVIDAD",
+    "stock": 1,
+    "available": true,
+    "price": 8,
+    "liquidation": 7
+  },
+  {
+    "code": "NAV-022",
+    "name": "Camino de mesa Navideño tejidos",
+    "category": "NAVIDAD",
+    "stock": 0,
+    "available": false,
+    "price": 11,
+    "liquidation": 10
+  },
+  {
+    "code": "NAV-023",
+    "name": "Luces Navideño Multicolor 45mts con panel",
+    "category": "NAVIDAD",
+    "stock": 1,
+    "available": true,
+    "price": 51,
+    "liquidation": 45
+  },
+  {
+    "code": "NAV-024",
+    "name": "Luces Navidad Multicolor 18mts con panel",
+    "category": "NAVIDAD",
+    "stock": 11,
+    "available": true,
+    "price": 22,
+    "liquidation": 19
+  },
+  {
+    "code": "NAV-025",
+    "name": "Adorno Malla de Arbol",
+    "category": "NAVIDAD",
+    "stock": 12,
+    "available": true,
+    "price": 6,
+    "liquidation": 6
+  },
+  {
+    "code": "NAV-026",
+    "name": "Bastones Led Navideños con Panel Solar",
+    "category": "NAVIDAD",
+    "stock": 2,
+    "available": true,
+    "price": 29,
+    "liquidation": 25
+  },
+  {
+    "code": "NAV-027",
+    "name": "Luces Lluvia con Panel Solar Ambar",
+    "category": "NAVIDAD",
+    "stock": 0,
+    "available": false,
+    "price": 30,
+    "liquidation": 26
+  },
+  {
+    "code": "NAV-028",
+    "name": "Luces Navidad Multicolor 35 mts con Enchufe",
+    "category": "NAVIDAD",
+    "stock": 2,
+    "available": true,
+    "price": 23,
+    "liquidation": 20
+  },
+  {
+    "code": "NAV-029",
+    "name": "Diamante con Luz",
+    "category": "NAVIDAD",
+    "stock": 6,
+    "available": true,
+    "price": 11,
+    "liquidation": 10
+  },
+  {
+    "code": "ROP-001",
+    "name": "Bividi de hombre talla L",
+    "category": "ROPA",
+    "stock": 0,
+    "available": false,
+    "price": 11,
+    "liquidation": 10
+  },
+  {
+    "code": "ROP-002",
+    "name": "Boxer de hombre talla S M y L ",
+    "category": "ROPA",
+    "stock": 0,
+    "available": false,
+    "price": 6,
+    "liquidation": 5
+  },
+  {
+    "code": "ROP-003",
+    "name": "Boxer Talla 16 de Hombre",
+    "category": "ROPA",
+    "stock": 0,
+    "available": false,
+    "price": 5,
+    "liquidation": 4
+  },
+  {
+    "code": "ROP-004",
+    "name": "Brazier Push",
+    "category": "ROPA",
+    "stock": 0,
+    "available": false,
+    "price": 13,
+    "liquidation": 12
+  },
+  {
+    "code": "ROP-005",
+    "name": "Bufandas Kawai",
+    "category": "ROPA",
+    "stock": 0,
+    "available": false,
+    "price": 5,
+    "liquidation": 4
+  },
+  {
+    "code": "ROP-006",
+    "name": "Busos Color entero",
+    "category": "ROPA",
+    "stock": 0,
+    "available": false,
+    "price": 42,
+    "liquidation": 37
+  },
+  {
+    "code": "ROP-007",
+    "name": "Capa Dakota",
+    "category": "ROPA",
+    "stock": 0,
+    "available": false,
+    "price": 20,
+    "liquidation": 17
+  },
+  {
+    "code": "ROP-008",
+    "name": "Colchas Polar",
+    "category": "ROPA",
+    "stock": 0,
+    "available": false,
+    "price": 45,
+    "liquidation": 39
+  },
+  {
+    "code": "ROP-009",
+    "name": "Conjunto de Pijamas 2 en 1",
+    "category": "ROPA",
+    "stock": 0,
+    "available": false,
+    "price": 11,
+    "liquidation": 10
+  },
+  {
+    "code": "ROP-010",
+    "name": "Conjuntos deportivos",
+    "category": "ROPA",
+    "stock": 1,
+    "available": true,
+    "price": 21,
+    "liquidation": 18
+  },
+  {
+    "code": "ROP-011",
+    "name": "Gorro con cuellera",
+    "category": "ROPA",
+    "stock": 0,
+    "available": false,
+    "price": 6,
+    "liquidation": 6
+  },
+  {
+    "code": "ROP-012",
+    "name": "Gorros Dino",
+    "category": "ROPA",
+    "stock": 0,
+    "available": false,
+    "price": 10,
+    "liquidation": 9
+  },
+  {
+    "code": "ROP-013",
+    "name": "Gorros ositos",
+    "category": "ROPA",
+    "stock": 11,
+    "available": true,
+    "price": 7,
+    "liquidation": 6
+  },
+  {
+    "code": "ROP-014",
+    "name": "Hilos de colores",
+    "category": "ROPA",
+    "stock": 0,
+    "available": false,
+    "price": 2,
+    "liquidation": 2
+  },
+  {
+    "code": "ROP-015",
+    "name": "Interior de algodón con encaje",
+    "category": "ROPA",
+    "stock": 0,
+    "available": false,
+    "price": 2,
+    "liquidation": 2
+  },
+  {
+    "code": "ROP-016",
+    "name": "Manta Trenzada con Carnero",
+    "category": "ROPA",
+    "stock": 0,
+    "available": false,
+    "price": 42,
+    "liquidation": 37
+  },
+  {
+    "code": "ROP-017",
+    "name": "Mantas Capibara",
+    "category": "ROPA",
+    "stock": 0,
+    "available": false,
+    "price": 18,
+    "liquidation": 16
+  },
+  {
+    "code": "ROP-018",
+    "name": "Medias Calentadoras Niña",
+    "category": "ROPA",
+    "stock": 0,
+    "available": false,
+    "price": 7,
+    "liquidation": 6
+  },
+  {
+    "code": "ROP-019",
+    "name": "Pack de Almohas Bambu",
+    "category": "ROPA",
+    "stock": 0,
+    "available": false,
+    "price": 39,
+    "liquidation": 34
+  },
+  {
+    "code": "ROP-020",
+    "name": "Pack de Toallas",
+    "category": "ROPA",
+    "stock": 0,
+    "available": false,
+    "price": 10,
+    "liquidation": 9
+  },
+  {
+    "code": "ROP-021",
+    "name": "Pantufla conejito",
+    "category": "ROPA",
+    "stock": 0,
+    "available": false,
+    "price": 19,
+    "liquidation": 17
+  },
+  {
+    "code": "ROP-022",
+    "name": "Pantuflas",
+    "category": "ROPA",
+    "stock": 0,
+    "available": false,
+    "price": 8,
+    "liquidation": 7
+  },
+  {
+    "code": "ROP-023",
+    "name": "Pantuflas para hombre",
+    "category": "ROPA",
+    "stock": 0,
+    "available": false,
+    "price": 21,
+    "liquidation": 19
+  },
+  {
+    "code": "ROP-024",
+    "name": "Paquete de Medias kawai",
+    "category": "ROPA",
+    "stock": 0,
+    "available": false,
+    "price": 9,
+    "liquidation": 8
+  },
+  {
+    "code": "ROP-025",
+    "name": "Paquete de Medias Osito",
+    "category": "ROPA",
+    "stock": 0,
+    "available": false,
+    "price": 9,
+    "liquidation": 8
+  },
+  {
+    "code": "ROP-026",
+    "name": "Pijama Kawai",
+    "category": "ROPA",
+    "stock": 0,
+    "available": false,
+    "price": 24,
+    "liquidation": 21
+  },
+  {
+    "code": "ROP-027",
+    "name": "Pijamas baby ref short y top",
+    "category": "ROPA",
+    "stock": 0,
+    "available": false,
+    "price": 14,
+    "liquidation": 12
+  },
+  {
+    "code": "ROP-028",
+    "name": "Pijamas de Satin short y top",
+    "category": "ROPA",
+    "stock": 0,
+    "available": false,
+    "price": 26,
+    "liquidation": 23
+  },
+  {
+    "code": "ROP-029",
+    "name": "Ropa Interior Biquine Fajero",
+    "category": "ROPA",
+    "stock": 0,
+    "available": false,
+    "price": 3,
+    "liquidation": 2
+  },
+  {
+    "code": "ROP-030",
+    "name": "Ropa Interior cachetero sin pretina",
+    "category": "ROPA",
+    "stock": 0,
+    "available": false,
+    "price": 4,
+    "liquidation": 4
+  },
+  {
+    "code": "ROP-031",
+    "name": "Ropa Interior cacheteros con Pretina",
+    "category": "ROPA",
+    "stock": 0,
+    "available": false,
+    "price": 6,
+    "liquidation": 5
+  },
+  {
+    "code": "ROP-032",
+    "name": "Ropa Interior de encaje",
+    "category": "ROPA",
+    "stock": 0,
+    "available": false,
+    "price": 4,
+    "liquidation": 4
+  },
+  {
+    "code": "ROP-033",
+    "name": "Ropa Interior de niña",
+    "category": "ROPA",
+    "stock": 0,
+    "available": false,
+    "price": 2,
+    "liquidation": 2
+  },
+  {
+    "code": "ROP-034",
+    "name": "Sabanas Nancy 2 Plazas Delgada",
+    "category": "ROPA",
+    "stock": 0,
+    "available": false,
+    "price": 15,
+    "liquidation": 13
+  },
+  {
+    "code": "ROP-035",
+    "name": "Sabanas Nancy 2 Plazas Gruesa",
+    "category": "ROPA",
+    "stock": 0,
+    "available": false,
+    "price": 36,
+    "liquidation": 31
+  },
+  {
+    "code": "ROP-036",
+    "name": "Vestidos de pijama baby ref",
+    "category": "ROPA",
+    "stock": 0,
+    "available": false,
+    "price": 14,
+    "liquidation": 12
+  },
+  {
+    "code": "ROP-037",
+    "name": "Medias Deportivas Futsaleras Altas",
+    "category": "ROPA",
+    "stock": 6,
+    "available": true,
+    "price": 8,
+    "liquidation": 7
+  },
+  {
+    "code": "ROP-038",
+    "name": "Chullo Cute",
+    "category": "ROPA",
+    "stock": 4,
+    "available": true,
+    "price": 10,
+    "liquidation": 9
+  },
+  {
+    "code": "ROP-039",
+    "name": "Ropa Intetrior algodón pima a rayas",
+    "category": "ROPA",
+    "stock": 0,
+    "available": false,
+    "price": 3,
+    "liquidation": 2
+  },
+  {
+    "code": "ROP-040",
+    "name": "Ropa Interior Cacheteros color entero",
+    "category": "ROPA",
+    "stock": 0,
+    "available": false,
+    "price": 4,
+    "liquidation": 4
+  },
+  {
+    "code": "ROP-041",
+    "name": "Interior de algodón con laterales de encaje",
+    "category": "ROPA",
+    "stock": 0,
+    "available": false,
+    "price": 3,
+    "liquidation": 2
+  },
+  {
+    "code": "ROP-042",
+    "name": "Medias Efecto Piel",
+    "category": "ROPA",
+    "stock": 0,
+    "available": false,
+    "price": 16,
+    "liquidation": 14
+  },
+  {
+    "code": "ROP-043",
+    "name": "Casaca Impermeable",
+    "category": "ROPA",
+    "stock": 0,
+    "available": false,
+    "price": 48,
+    "liquidation": 42
+  },
+  {
+    "code": "ROP-044",
+    "name": "Medias Calentadoras con Push",
+    "category": "ROPA",
+    "stock": 0,
+    "available": false,
+    "price": 19,
+    "liquidation": 17
+  },
+  {
+    "code": "ROP-045",
+    "name": "Chalina Calefactor",
+    "category": "ROPA",
+    "stock": 3,
+    "available": true,
+    "price": 10,
+    "liquidation": 9
+  },
+  {
+    "code": "ROP-046",
+    "name": "Medias Eco. Por paquete ADULTO Y NIÑO",
+    "category": "ROPA",
+    "stock": 0,
+    "available": false,
+    "price": 18,
+    "liquidation": 16
+  },
+  {
+    "code": "ROP-047",
+    "name": "Poleras con Capucha y carnerito",
+    "category": "ROPA",
+    "stock": 2,
+    "available": true,
+    "price": 45,
+    "liquidation": 39
+  },
+  {
+    "code": "ROP-048",
+    "name": "Guantes para Dama sin dedos",
+    "category": "ROPA",
+    "stock": 3,
+    "available": true,
+    "price": 5,
+    "liquidation": 4
+  },
+  {
+    "code": "ROP-049",
+    "name": "Polos manga larga tallas variadas",
+    "category": "ROPA",
+    "stock": 0,
+    "available": false,
+    "price": 11,
+    "liquidation": 10
+  },
+  {
+    "code": "ROP-050",
+    "name": "Guantes calentadores Unisex",
+    "category": "ROPA",
+    "stock": 6,
+    "available": true,
+    "price": 9,
+    "liquidation": 8
+  },
+  {
+    "code": "ROP-051",
+    "name": "Chaleco para niños",
+    "category": "ROPA",
+    "stock": 0,
+    "available": false,
+    "price": 12,
+    "liquidation": 11
+  },
+  {
+    "code": "ROP-052",
+    "name": "Casaca de Niña tallas 130 - 140",
+    "category": "ROPA",
+    "stock": 0,
+    "available": false,
+    "price": 38,
+    "liquidation": 33
+  },
+  {
+    "code": "ROP-053",
+    "name": "Conjuntos Celestes con polar ",
+    "category": "ROPA",
+    "stock": 0,
+    "available": false,
+    "price": 48,
+    "liquidation": 42
+  },
+  {
+    "code": "ROP-054",
+    "name": "Balerinas lila talla 37",
+    "category": "ROPA",
+    "stock": 0,
+    "available": false,
+    "price": 5,
+    "liquidation": 4
+  },
+  {
+    "code": "ROP-055",
+    "name": "Pijamas de 2 piezas short y top",
+    "category": "ROPA",
+    "stock": 0,
+    "available": false,
+    "price": 12,
+    "liquidation": 10
+  },
+  {
+    "code": "ROP-056",
+    "name": "Falda de baño tipo vestido y lazo",
+    "category": "ROPA",
+    "stock": 1,
+    "available": true,
+    "price": 12,
+    "liquidation": 10
+  },
+  {
+    "code": "ROP-057",
+    "name": "Toalla de Baño con diseño de vestido",
+    "category": "ROPA",
+    "stock": 0,
+    "available": false,
+    "price": 12,
+    "liquidation": 10
+  },
+  {
+    "code": "ROP-059",
+    "name": "Medias Kawaii con antideslizante",
+    "category": "ROPA",
+    "stock": 23,
+    "available": true,
+    "price": 5,
+    "liquidation": 4
+  },
+  {
+    "code": "ROP-060",
+    "name": "Zapatillas Tigre",
+    "category": "ROPA",
+    "stock": 21,
+    "available": true,
+    "price": 8,
+    "liquidation": 7
+  },
+  {
+    "code": "ROP-058",
+    "name": "Chullo con chalina y manoplas",
+    "category": "ROPA",
+    "stock": 12,
+    "available": true,
+    "price": 4,
+    "liquidation": 4
+  },
+  {
+    "code": "ROP-061",
+    "name": "Medias Color Entero",
+    "category": "ROPA",
+    "stock": 13,
+    "available": true,
+    "price": 2,
+    "liquidation": 2
+  },
+  {
+    "code": "ROP-062",
+    "name": "Toalla de Cabeza",
+    "category": "ROPA",
+    "stock": 12,
+    "available": true,
+    "price": 4,
+    "liquidation": 3
+  },
+  {
+    "code": "ROP-063",
+    "name": "Fajas para Dama",
+    "category": "ROPA",
+    "stock": 3,
+    "available": true,
+    "price": 9,
+    "liquidation": 8
+  },
+  {
+    "code": "SAL-001",
+    "name": "Bases Ecorincias",
+    "category": "SALUD Y BELLEZA",
+    "stock": 0,
+    "available": false,
+    "price": 6,
+    "liquidation": 5
+  },
+  {
+    "code": "SAL-002",
+    "name": "Body luxuries spray  250 ml",
+    "category": "SALUD Y BELLEZA",
+    "stock": 0,
+    "available": false,
+    "price": 18,
+    "liquidation": 16
+  },
+  {
+    "code": "SAL-003",
+    "name": "Botox Capilar",
+    "category": "SALUD Y BELLEZA",
+    "stock": 0,
+    "available": false,
+    "price": 15,
+    "liquidation": 13
+  },
+  {
+    "code": "SAL-004",
+    "name": "Cepillos de niña con licencia",
+    "category": "SALUD Y BELLEZA",
+    "stock": 0,
+    "available": false,
+    "price": 11,
+    "liquidation": 9
+  },
+  {
+    "code": "SAL-005",
+    "name": "Ceras de Cabello",
+    "category": "SALUD Y BELLEZA",
+    "stock": 1,
+    "available": true,
+    "price": 12,
+    "liquidation": 10
+  },
+  {
+    "code": "SAL-006",
+    "name": "CH TACON",
+    "category": "SALUD Y BELLEZA",
+    "stock": 0,
+    "available": false,
+    "price": 36,
+    "liquidation": 32
+  },
+  {
+    "code": "SAL-007",
+    "name": "Cinta Kinesiologa",
+    "category": "SALUD Y BELLEZA",
+    "stock": 2,
+    "available": true,
+    "price": 7,
+    "liquidation": 6
+  },
+  {
+    "code": "SAL-008",
+    "name": "Colet de Trenzas",
+    "category": "SALUD Y BELLEZA",
+    "stock": 1,
+    "available": true,
+    "price": 4,
+    "liquidation": 4
+  },
+  {
+    "code": "SAL-009",
+    "name": "Crema Blueberry",
+    "category": "SALUD Y BELLEZA",
+    "stock": 0,
+    "available": false,
+    "price": 13,
+    "liquidation": 12
+  },
+  {
+    "code": "SAL-010",
+    "name": "Crema Corporal Flower Secret 500 ml",
+    "category": "SALUD Y BELLEZA",
+    "stock": 0,
+    "available": false,
+    "price": 12,
+    "liquidation": 10
+  },
+  {
+    "code": "SAL-011",
+    "name": "Crema Karssell",
+    "category": "SALUD Y BELLEZA",
+    "stock": 0,
+    "available": false,
+    "price": 23,
+    "liquidation": 20
+  },
+  {
+    "code": "SAL-012",
+    "name": "Crema SKALA",
+    "category": "SALUD Y BELLEZA",
+    "stock": 0,
+    "available": false,
+    "price": 23,
+    "liquidation": 20
+  },
+  {
+    "code": "SAL-013",
+    "name": "Desodorante de Alumbres",
+    "category": "SALUD Y BELLEZA",
+    "stock": 0,
+    "available": false,
+    "price": 20,
+    "liquidation": 17
+  },
+  {
+    "code": "SAL-014",
+    "name": "Dispensador de perfume",
+    "category": "SALUD Y BELLEZA",
+    "stock": 12,
+    "available": true,
+    "price": 3,
+    "liquidation": 3
+  },
+  {
+    "code": "SAL-015",
+    "name": "Ferula Antironquidos",
+    "category": "SALUD Y BELLEZA",
+    "stock": 1,
+    "available": true,
+    "price": 6,
+    "liquidation": 5
+  },
+  {
+    "code": "SAL-016",
+    "name": "Ganchos para TERMINACION DE Trenzas",
+    "category": "SALUD Y BELLEZA",
+    "stock": 4,
+    "available": true,
+    "price": 2,
+    "liquidation": 2
+  },
+  {
+    "code": "SAL-017",
+    "name": "Gel de baño",
+    "category": "SALUD Y BELLEZA",
+    "stock": 0,
+    "available": false,
+    "price": 10,
+    "liquidation": 9
+  },
+  {
+    "code": "SAL-018",
+    "name": "Gomitas Vitaminas",
+    "category": "SALUD Y BELLEZA",
+    "stock": 0,
+    "available": false,
+    "price": 30,
+    "liquidation": 26
+  },
+  {
+    "code": "SAL-019",
+    "name": "Hilo Dental pqt",
+    "category": "SALUD Y BELLEZA",
+    "stock": 0,
+    "available": false,
+    "price": 2,
+    "liquidation": 2
+  },
+  {
+    "code": "SAL-020",
+    "name": "Jabones artesanales",
+    "category": "SALUD Y BELLEZA",
+    "stock": 19,
+    "available": true,
+    "price": 4,
+    "liquidation": 4
+  },
+  {
+    "code": "SAL-021",
+    "name": "Joyero acrilico Redondo",
+    "category": "SALUD Y BELLEZA",
+    "stock": 0,
+    "available": false,
+    "price": 10,
+    "liquidation": 9
+  },
+  {
+    "code": "SAL-022",
+    "name": "Labial para canas",
+    "category": "SALUD Y BELLEZA",
+    "stock": 0,
+    "available": false,
+    "price": 8,
+    "liquidation": 7
+  },
+  {
+    "code": "SAL-023",
+    "name": "Lente Hd",
+    "category": "SALUD Y BELLEZA",
+    "stock": 0,
+    "available": false,
+    "price": 9,
+    "liquidation": 8
+  },
+  {
+    "code": "SAL-024",
+    "name": "Levantamiento de Arrugas",
+    "category": "SALUD Y BELLEZA",
+    "stock": 1,
+    "available": true,
+    "price": 7,
+    "liquidation": 6
+  },
+  {
+    "code": "SAL-025",
+    "name": "Limpiador de oidos",
+    "category": "SALUD Y BELLEZA",
+    "stock": 1,
+    "available": true,
+    "price": 2,
+    "liquidation": 2
+  },
+  {
+    "code": "SAL-026",
+    "name": "Lips Hidratantes",
+    "category": "SALUD Y BELLEZA",
+    "stock": 0,
+    "available": false,
+    "price": 7,
+    "liquidation": 6
+  },
+  {
+    "code": "SAL-027",
+    "name": "Llaveros Hidratantes",
+    "category": "SALUD Y BELLEZA",
+    "stock": 0,
+    "available": false,
+    "price": 15,
+    "liquidation": 13
+  },
+  {
+    "code": "SAL-028",
+    "name": "Pañitos por Caja",
+    "category": "SALUD Y BELLEZA",
+    "stock": 0,
+    "available": false,
+    "price": 52,
+    "liquidation": 45
+  },
+  {
+    "code": "SAL-029",
+    "name": "Pañitos por Unidad",
+    "category": "SALUD Y BELLEZA",
+    "stock": 0,
+    "available": false,
+    "price": 5,
+    "liquidation": 4
+  },
+  {
+    "code": "SAL-030",
+    "name": "Parche antiarrugas Frente",
+    "category": "SALUD Y BELLEZA",
+    "stock": 0,
+    "available": false,
+    "price": 3,
+    "liquidation": 3
+  },
+  {
+    "code": "SAL-031",
+    "name": "Parches Kinoki",
+    "category": "SALUD Y BELLEZA",
+    "stock": 7,
+    "available": true,
+    "price": 3,
+    "liquidation": 3
+  },
+  {
+    "code": "SAL-032",
+    "name": "Perfiladores de cejas",
+    "category": "SALUD Y BELLEZA",
+    "stock": 15,
+    "available": true,
+    "price": 2,
+    "liquidation": 2
+  },
+  {
+    "code": "SAL-033",
+    "name": "Perfume Daisi",
+    "category": "SALUD Y BELLEZA",
+    "stock": 0,
+    "available": false,
+    "price": 15,
+    "liquidation": 13
+  },
+  {
+    "code": "SAL-034",
+    "name": "Perfume de Shakira",
+    "category": "SALUD Y BELLEZA",
+    "stock": 0,
+    "available": false,
+    "price": 15,
+    "liquidation": 13
+  },
+  {
+    "code": "SAL-035",
+    "name": "Perfume Dior de Hombre",
+    "category": "SALUD Y BELLEZA",
+    "stock": 0,
+    "available": false,
+    "price": 19,
+    "liquidation": 17
+  },
+  {
+    "code": "SAL-036",
+    "name": "Perfume Duo Invictus",
+    "category": "SALUD Y BELLEZA",
+    "stock": 0,
+    "available": false,
+    "price": 24,
+    "liquidation": 21
+  },
+  {
+    "code": "SAL-037",
+    "name": "Perfume Duo Phanton",
+    "category": "SALUD Y BELLEZA",
+    "stock": 0,
+    "available": false,
+    "price": 24,
+    "liquidation": 21
+  },
+  {
+    "code": "SAL-038",
+    "name": "Perfume Indian PHL62 400 ml",
+    "category": "SALUD Y BELLEZA",
+    "stock": 0,
+    "available": false,
+    "price": 27,
+    "liquidation": 24
+  },
+  {
+    "code": "SAL-039",
+    "name": "Perfume Invictus",
+    "category": "SALUD Y BELLEZA",
+    "stock": 0,
+    "available": false,
+    "price": 18,
+    "liquidation": 15
+  },
+  {
+    "code": "SAL-040",
+    "name": "Perfume Miss Dior",
+    "category": "SALUD Y BELLEZA",
+    "stock": 0,
+    "available": false,
+    "price": 11,
+    "liquidation": 9
+  },
+  {
+    "code": "SAL-041",
+    "name": "Perfume Scandal ",
+    "category": "SALUD Y BELLEZA",
+    "stock": 0,
+    "available": false,
+    "price": 15,
+    "liquidation": 13
+  },
+  {
+    "code": "SAL-042",
+    "name": "Perfume Tentation",
+    "category": "SALUD Y BELLEZA",
+    "stock": 0,
+    "available": false,
+    "price": 38,
+    "liquidation": 33
+  },
+  {
+    "code": "SAL-043",
+    "name": "Perfume Versace",
+    "category": "SALUD Y BELLEZA",
+    "stock": 0,
+    "available": false,
+    "price": 19,
+    "liquidation": 17
+  },
+  {
+    "code": "SAL-044",
+    "name": "Perfumes de cartera 40 ml",
+    "category": "SALUD Y BELLEZA",
+    "stock": 0,
+    "available": false,
+    "price": 8,
+    "liquidation": 7
+  },
+  {
+    "code": "SAL-045",
+    "name": "Perfumes Indian de mujer",
+    "category": "SALUD Y BELLEZA",
+    "stock": 0,
+    "available": false,
+    "price": 23,
+    "liquidation": 20
+  },
+  {
+    "code": "SAL-046",
+    "name": "Serum Blueberry",
+    "category": "SALUD Y BELLEZA",
+    "stock": 0,
+    "available": false,
+    "price": 8,
+    "liquidation": 7
+  },
+  {
+    "code": "SAL-047",
+    "name": "Shampoo de Romero",
+    "category": "SALUD Y BELLEZA",
+    "stock": 0,
+    "available": false,
+    "price": 21,
+    "liquidation": 19
+  },
+  {
+    "code": "SAL-048",
+    "name": "Shampoo Tinte negro",
+    "category": "SALUD Y BELLEZA",
+    "stock": 30,
+    "available": true,
+    "price": 2,
+    "liquidation": 1
+  },
+  {
+    "code": "SAL-049",
+    "name": "Tinte Shampoo Dexe",
+    "category": "SALUD Y BELLEZA",
+    "stock": 0,
+    "available": false,
+    "price": 15,
+    "liquidation": 13
+  },
+  {
+    "code": "SAL-050",
+    "name": "Urinario ",
+    "category": "SALUD Y BELLEZA",
+    "stock": 0,
+    "available": false,
+    "price": 9,
+    "liquidation": 8
+  },
+  {
+    "code": "SAL-051",
+    "name": "Vick Vaporud",
+    "category": "SALUD Y BELLEZA",
+    "stock": 52,
+    "available": true,
+    "price": 3,
+    "liquidation": 3
+  },
+  {
+    "code": "SAL-052",
+    "name": "Vincha con ganchos",
+    "category": "SALUD Y BELLEZA",
+    "stock": 1,
+    "available": true,
+    "price": 3,
+    "liquidation": 3
+  },
+  {
+    "code": "TEC-019",
+    "name": "Masajeador de Pies con electrodos",
+    "category": "SALUD Y BELLEZA",
+    "stock": 1,
+    "available": true,
+    "price": 6,
+    "liquidation": 6
+  },
+  {
+    "code": "SAL-053",
+    "name": "Feromonas",
+    "category": "SALUD Y BELLEZA",
+    "stock": 0,
+    "available": false,
+    "price": 6,
+    "liquidation": 5
+  },
+  {
+    "code": "SAL-054",
+    "name": "Labial 5 en 1",
+    "category": "SALUD Y BELLEZA",
+    "stock": 0,
+    "available": false,
+    "price": 8,
+    "liquidation": 7
+  },
+  {
+    "code": "SAL-055",
+    "name": "Perfume Hugo Boss Indian",
+    "category": "SALUD Y BELLEZA",
+    "stock": 0,
+    "available": false,
+    "price": 19,
+    "liquidation": 17
+  },
+  {
+    "code": "SAL-056",
+    "name": "Parches Acne",
+    "category": "SALUD Y BELLEZA",
+    "stock": 5,
+    "available": true,
+    "price": 6,
+    "liquidation": 5
+  },
+  {
+    "code": "SAL-057",
+    "name": "Espejos Nubes",
+    "category": "SALUD Y BELLEZA",
+    "stock": 5,
+    "available": true,
+    "price": 6,
+    "liquidation": 6
+  },
+  {
+    "code": "SAL-058",
+    "name": "Masajeador Mariposa",
+    "category": "SALUD Y BELLEZA",
+    "stock": 0,
+    "available": false,
+    "price": 7,
+    "liquidation": 6
+  },
+  {
+    "code": "SAL-059",
+    "name": "Masajeador rodillo de cuello",
+    "category": "SALUD Y BELLEZA",
+    "stock": 1,
+    "available": true,
+    "price": 10,
+    "liquidation": 9
+  },
+  {
+    "code": "SAL-060",
+    "name": "Colageno Antiedad",
+    "category": "SALUD Y BELLEZA",
+    "stock": 0,
+    "available": false,
+    "price": 14,
+    "liquidation": 12
+  },
+  {
+    "code": "SAL-061",
+    "name": "Shampoo H&s",
+    "category": "SALUD Y BELLEZA",
+    "stock": 0,
+    "available": false,
+    "price": 101,
+    "liquidation": 88
+  },
+  {
+    "code": "SAL-062",
+    "name": "Rovoflex X (Rueda abdominal)",
+    "category": "SALUD Y BELLEZA",
+    "stock": 0,
+    "available": false,
+    "price": 24,
+    "liquidation": 21
+  },
+  {
+    "code": "SAL-063",
+    "name": "Uro Vaginal Probioticos",
+    "category": "SALUD Y BELLEZA",
+    "stock": 0,
+    "available": false,
+    "price": 26,
+    "liquidation": 23
+  },
+  {
+    "code": "SAL-064",
+    "name": "Crema de Peinar",
+    "category": "SALUD Y BELLEZA",
+    "stock": 2,
+    "available": true,
+    "price": 9,
+    "liquidation": 8
+  },
+  {
+    "code": "SAL-065",
+    "name": "Depilador de cejas electrico",
+    "category": "SALUD Y BELLEZA",
+    "stock": 3,
+    "available": true,
+    "price": 9,
+    "liquidation": 8
+  },
+  {
+    "code": "SAL-066",
+    "name": "Deos Desodorante Interno",
+    "category": "SALUD Y BELLEZA",
+    "stock": 2,
+    "available": true,
+    "price": 20,
+    "liquidation": 17
+  },
+  {
+    "code": "SAL-067",
+    "name": "Aguaje en capsulas",
+    "category": "SALUD Y BELLEZA",
+    "stock": 0,
+    "available": false,
+    "price": 10,
+    "liquidation": 9
+  },
+  {
+    "code": "SAL-068",
+    "name": "Jabon de tocador",
+    "category": "SALUD Y BELLEZA",
+    "stock": 0,
+    "available": false,
+    "price": 2,
+    "liquidation": 2
+  },
+  {
+    "code": "SAL-069",
+    "name": "Parches Slim",
+    "category": "SALUD Y BELLEZA",
+    "stock": 1,
+    "available": true,
+    "price": 3,
+    "liquidation": 3
+  },
+  {
+    "code": "SAL-070",
+    "name": "Alcohol Pad",
+    "category": "SALUD Y BELLEZA",
+    "stock": 0,
+    "available": false,
+    "price": 2,
+    "liquidation": 2
+  },
+  {
+    "code": "SAL-071",
+    "name": "Cepillo de dientes",
+    "category": "SALUD Y BELLEZA",
+    "stock": 44,
+    "available": true,
+    "price": 2,
+    "liquidation": 2
+  },
+  {
+    "code": "SAL-072",
+    "name": "Pelota de Yoga de 75 cm",
+    "category": "SALUD Y BELLEZA",
+    "stock": 2,
+    "available": true,
+    "price": 24,
+    "liquidation": 21
+  },
+  {
+    "code": "SAL-073",
+    "name": "Limpiador de Brochas",
+    "category": "SALUD Y BELLEZA",
+    "stock": 1,
+    "available": true,
+    "price": 14,
+    "liquidation": 12
+  },
+  {
+    "code": "SAL-074",
+    "name": "Mini Bolsas Para Agua Caliente",
+    "category": "SALUD Y BELLEZA",
+    "stock": 0,
+    "available": false,
+    "price": 2,
+    "liquidation": 2
+  },
+  {
+    "code": "SAL-075",
+    "name": "Suplemento Calcio",
+    "category": "SALUD Y BELLEZA",
+    "stock": 0,
+    "available": false,
+    "price": 38,
+    "liquidation": 33
+  },
+  {
+    "code": "SAL-076",
+    "name": " Blister de Cepillos de Adultos x 12 unidades",
+    "category": "SALUD Y BELLEZA",
+    "stock": 0,
+    "available": false,
+    "price": 6,
+    "liquidation": 5
+  },
+  {
+    "code": "SAL-077",
+    "name": " Blister de Cepillos de niños x 12 unidades",
+    "category": "SALUD Y BELLEZA",
+    "stock": 0,
+    "available": false,
+    "price": 9,
+    "liquidation": 8
+  },
+  {
+    "code": "SAL-078",
+    "name": "Rasurador Wettel x 3 piezas",
+    "category": "SALUD Y BELLEZA",
+    "stock": 0,
+    "available": false,
+    "price": 6,
+    "liquidation": 5
+  },
+  {
+    "code": "SAL-079",
+    "name": "Horquillas para cabello",
+    "category": "SALUD Y BELLEZA",
+    "stock": 61,
+    "available": true,
+    "price": 1,
+    "liquidation": 1
+  },
+  {
+    "code": "SAL-080",
+    "name": "kits de pestañas",
+    "category": "SALUD Y BELLEZA",
+    "stock": 1,
+    "available": true,
+    "price": 12,
+    "liquidation": 11
+  },
+  {
+    "code": "SAL-081",
+    "name": "Depilador en Spray",
+    "category": "SALUD Y BELLEZA",
+    "stock": 3,
+    "available": true,
+    "price": 15,
+    "liquidation": 13
+  },
+  {
+    "code": "SAL-082",
+    "name": "Crema de manos y cuerpo",
+    "category": "SALUD Y BELLEZA",
+    "stock": 2,
+    "available": true,
+    "price": 9,
+    "liquidation": 8
+  },
+  {
+    "code": "SAL-083",
+    "name": "Set de esponjas para maquillaje X 7 unidades",
+    "category": "SALUD Y BELLEZA",
+    "stock": 5,
+    "available": true,
+    "price": 6,
+    "liquidation": 5
+  },
+  {
+    "code": "SAL-084",
+    "name": "Esponja de maquillaje por unidad",
+    "category": "SALUD Y BELLEZA",
+    "stock": 23,
+    "available": true,
+    "price": 1,
+    "liquidation": 1
+  },
+  {
+    "code": "SAL-085",
+    "name": "Rasurador Wettel x 3 piezas mujer",
+    "category": "SALUD Y BELLEZA",
+    "stock": 1,
+    "available": true,
+    "price": 4,
+    "liquidation": 3
+  },
+  {
+    "code": "SAL-086",
+    "name": "Set de dispensador viajero pack por 5 envases",
+    "category": "SALUD Y BELLEZA",
+    "stock": 8,
+    "available": true,
+    "price": 6,
+    "liquidation": 6
+  },
+  {
+    "code": "SAL-087",
+    "name": "Set de brochas x 5 unidades",
+    "category": "SALUD Y BELLEZA",
+    "stock": 10,
+    "available": true,
+    "price": 3,
+    "liquidation": 3
+  },
+  {
+    "code": "SAL-088",
+    "name": "Rizador Recargable",
+    "category": "SALUD Y BELLEZA",
+    "stock": 2,
+    "available": true,
+    "price": 8,
+    "liquidation": 7
+  },
+  {
+    "code": "SAL-089",
+    "name": "Uñas Acrilicas",
+    "category": "SALUD Y BELLEZA",
+    "stock": 11,
+    "available": true,
+    "price": 4,
+    "liquidation": 4
+  },
+  {
+    "code": "SAL-090",
+    "name": "Peine Seldon",
+    "category": "SALUD Y BELLEZA",
+    "stock": 0,
+    "available": false,
+    "price": 7,
+    "liquidation": 6
+  },
+  {
+    "code": "SAL-091",
+    "name": "Cortauñas Kawaii",
+    "category": "SALUD Y BELLEZA",
+    "stock": 20,
+    "available": true,
+    "price": 1,
+    "liquidation": 1
+  },
+  {
+    "code": "SAL-092",
+    "name": "Colonia +jabon en barra Disney",
+    "category": "SALUD Y BELLEZA",
+    "stock": 0,
+    "available": false,
+    "price": 10,
+    "liquidation": 9
+  },
+  {
+    "code": "SAL-093",
+    "name": "Estimulador Muscular",
+    "category": "SALUD Y BELLEZA",
+    "stock": 1,
+    "available": true,
+    "price": 29,
+    "liquidation": 25
+  },
+  {
+    "code": "SAL-094",
+    "name": "Labial Mate ",
+    "category": "SALUD Y BELLEZA",
+    "stock": 16,
+    "available": true,
+    "price": 3,
+    "liquidation": 3
+  },
+  {
+    "code": "SAL-095",
+    "name": "Labial Nude",
+    "category": "SALUD Y BELLEZA",
+    "stock": 9,
+    "available": true,
+    "price": 3,
+    "liquidation": 3
+  },
+  {
+    "code": "SAL-096",
+    "name": "Joyero acrilico Largo",
+    "category": "SALUD Y BELLEZA",
+    "stock": 3,
+    "available": true,
+    "price": 4,
+    "liquidation": 4
+  },
+  {
+    "code": "SAL-097",
+    "name": "Afeitadora Wettel Mujer",
+    "category": "SALUD Y BELLEZA",
+    "stock": 10,
+    "available": true,
+    "price": 5,
+    "liquidation": 4
+  },
+  {
+    "code": "SAL-098",
+    "name": "Afeitadora Wettel Hombre",
+    "category": "SALUD Y BELLEZA",
+    "stock": 13,
+    "available": true,
+    "price": 5,
+    "liquidation": 4
+  },
+  {
+    "code": "SAL-099",
+    "name": "Espejo Rabit ",
+    "category": "SALUD Y BELLEZA",
+    "stock": 66,
+    "available": true,
+    "price": 2,
+    "liquidation": 2
+  },
+  {
+    "code": "SAL-100",
+    "name": "Kit Manicure ",
+    "category": "SALUD Y BELLEZA",
+    "stock": 11,
+    "available": true,
+    "price": 3,
+    "liquidation": 3
+  },
+  {
+    "code": "SAL-101",
+    "name": "Set de Ligas",
+    "category": "SALUD Y BELLEZA",
+    "stock": 24,
+    "available": true,
+    "price": 2,
+    "liquidation": 1
+  },
+  {
+    "code": "SAL-102",
+    "name": "Delineador sticker x 12 ",
+    "category": "SALUD Y BELLEZA",
+    "stock": 120,
+    "available": true,
+    "price": 1,
+    "liquidation": 1
+  },
+  {
+    "code": "SAL-103",
+    "name": "Labial en Paleta ESIKA",
+    "category": "SALUD Y BELLEZA",
+    "stock": 21,
+    "available": true,
+    "price": 8,
+    "liquidation": 7
+  },
+  {
+    "code": "SAL-104",
+    "name": "Perfume + Crema ",
+    "category": "SALUD Y BELLEZA",
+    "stock": 5,
+    "available": true,
+    "price": 8,
+    "liquidation": 7
+  },
+  {
+    "code": "SAL-105",
+    "name": "Peine One Step",
+    "category": "SALUD Y BELLEZA",
+    "stock": 3,
+    "available": true,
+    "price": 30,
+    "liquidation": 26
+  },
+  {
+    "code": "SAL-106",
+    "name": "Set de Esponjas de Maquillaje x 4 Taper",
+    "category": "SALUD Y BELLEZA",
+    "stock": 1,
+    "available": true,
+    "price": 5,
+    "liquidation": 5
+  },
+  {
+    "code": "SAL-107",
+    "name": "Delineador en Gel CYZONE",
+    "category": "SALUD Y BELLEZA",
+    "stock": 6,
+    "available": true,
+    "price": 9,
+    "liquidation": 8
+  },
+  {
+    "code": "SAL-108",
+    "name": "Dekineador Grueso CYZONE",
+    "category": "SALUD Y BELLEZA",
+    "stock": 1,
+    "available": true,
+    "price": 8,
+    "liquidation": 7
+  },
+  {
+    "code": "TEC-001",
+    "name": "Antena Digital",
+    "category": "TECNOLOGIA",
+    "stock": 6,
+    "available": true,
+    "price": 11,
+    "liquidation": 10
+  },
+  {
+    "code": "TEC-002",
+    "name": "Audifono Air 39",
+    "category": "TECNOLOGIA",
+    "stock": 0,
+    "available": false,
+    "price": 11,
+    "liquidation": 10
+  },
+  {
+    "code": "TEC-003",
+    "name": "Audifono M25",
+    "category": "TECNOLOGIA",
+    "stock": 0,
+    "available": false,
+    "price": 16,
+    "liquidation": 14
+  },
+  {
+    "code": "TEC-004",
+    "name": "Audifono M88",
+    "category": "TECNOLOGIA",
+    "stock": 0,
+    "available": false,
+    "price": 16,
+    "liquidation": 14
+  },
+  {
+    "code": "TEC-005",
+    "name": "Audifonos Pro 6",
+    "category": "TECNOLOGIA",
+    "stock": 0,
+    "available": false,
+    "price": 15,
+    "liquidation": 13
+  },
+  {
+    "code": "TEC-006",
+    "name": "Barra de Sonido Bluetooth  A500",
+    "category": "TECNOLOGIA",
+    "stock": 0,
+    "available": false,
+    "price": 21,
+    "liquidation": 18
+  },
+  {
+    "code": "TEC-007",
+    "name": "Barra Ritmica",
+    "category": "TECNOLOGIA",
+    "stock": 1,
+    "available": true,
+    "price": 17,
+    "liquidation": 15
+  },
+  {
+    "code": "TEC-008",
+    "name": "Barras de emergencia LED",
+    "category": "TECNOLOGIA",
+    "stock": 0,
+    "available": false,
+    "price": 8,
+    "liquidation": 7
+  },
+  {
+    "code": "TEC-009",
+    "name": "Camaras con Pantalla Monitor",
+    "category": "TECNOLOGIA",
+    "stock": 1,
+    "available": true,
+    "price": 65,
+    "liquidation": 56
+  },
+  {
+    "code": "TEC-010",
+    "name": "Cargador Portatil  Inalambrico 80,000",
+    "category": "TECNOLOGIA",
+    "stock": 0,
+    "available": false,
+    "price": 38,
+    "liquidation": 33
+  },
+  {
+    "code": "TEC-011",
+    "name": "Cargador portatil digital de 50,000",
+    "category": "TECNOLOGIA",
+    "stock": 7,
+    "available": true,
+    "price": 11,
+    "liquidation": 9
+  },
+  {
+    "code": "TEC-012",
+    "name": "Cargador Portatil Kawaii 80,000",
+    "category": "TECNOLOGIA",
+    "stock": 0,
+    "available": false,
+    "price": 22,
+    "liquidation": 19
+  },
+  {
+    "code": "TEC-013",
+    "name": "Cigarreras de 10 unidades",
+    "category": "TECNOLOGIA",
+    "stock": 0,
+    "available": false,
+    "price": 9,
+    "liquidation": 8
+  },
+  {
+    "code": "TEC-014",
+    "name": "Cigarreras de 20 unidades",
+    "category": "TECNOLOGIA",
+    "stock": 5,
+    "available": true,
+    "price": 10,
+    "liquidation": 9
+  },
+  {
+    "code": "TEC-015",
+    "name": "Drone K13 max",
+    "category": "TECNOLOGIA",
+    "stock": 0,
+    "available": false,
+    "price": 49,
+    "liquidation": 43
+  },
+  {
+    "code": "TEC-016",
+    "name": "Foco Recargable Solar",
+    "category": "TECNOLOGIA",
+    "stock": 1,
+    "available": true,
+    "price": 10,
+    "liquidation": 9
+  },
+  {
+    "code": "TEC-017",
+    "name": "Humidifer de Chimenea",
+    "category": "TECNOLOGIA",
+    "stock": 0,
+    "available": false,
+    "price": 17,
+    "liquidation": 15
+  },
+  {
+    "code": "TEC-018",
+    "name": "Impresoras kawai",
+    "category": "TECNOLOGIA",
+    "stock": 2,
+    "available": true,
+    "price": 47,
+    "liquidation": 41
+  },
+  {
+    "code": "TEC-020",
+    "name": "Mini teclado ",
+    "category": "TECNOLOGIA",
+    "stock": 3,
+    "available": true,
+    "price": 12,
+    "liquidation": 11
+  },
+  {
+    "code": "TEC-021",
+    "name": "Parlante tipo Alexa",
+    "category": "TECNOLOGIA",
+    "stock": 0,
+    "available": false,
+    "price": 34,
+    "liquidation": 30
+  },
+  {
+    "code": "TEC-022",
+    "name": "Parlante Touch lampara",
+    "category": "TECNOLOGIA",
+    "stock": 0,
+    "available": false,
+    "price": 14,
+    "liquidation": 12
+  },
+  {
+    "code": "TEC-023",
+    "name": "Pelotas voladora",
+    "category": "TECNOLOGIA",
+    "stock": 0,
+    "available": false,
+    "price": 10,
+    "liquidation": 9
+  },
+  {
+    "code": "TEC-024",
+    "name": "Radio",
+    "category": "TECNOLOGIA",
+    "stock": 0,
+    "available": false,
+    "price": 48,
+    "liquidation": 42
+  },
+  {
+    "code": "TEC-025",
+    "name": "Skin para Laptop",
+    "category": "TECNOLOGIA",
+    "stock": 8,
+    "available": true,
+    "price": 2,
+    "liquidation": 1
+  },
+  {
+    "code": "TEC-026",
+    "name": "Soporte Plegable para Laptop",
+    "category": "TECNOLOGIA",
+    "stock": 0,
+    "available": false,
+    "price": 10,
+    "liquidation": 9
+  },
+  {
+    "code": "TEC-027",
+    "name": "Tachos de Luces Led",
+    "category": "TECNOLOGIA",
+    "stock": 3,
+    "available": true,
+    "price": 15,
+    "liquidation": 13
+  },
+  {
+    "code": "TEC-028",
+    "name": "Teclados con Mouse Inalambrico teclas multicolor",
+    "category": "TECNOLOGIA",
+    "stock": 0,
+    "available": false,
+    "price": 45,
+    "liquidation": 39
+  },
+  {
+    "code": "TEC-029",
+    "name": "Timbres Inalambricos",
+    "category": "TECNOLOGIA",
+    "stock": 0,
+    "available": false,
+    "price": 17,
+    "liquidation": 15
+  },
+  {
+    "code": "TEC-030",
+    "name": "Ultrasonidos",
+    "category": "TECNOLOGIA",
+    "stock": 0,
+    "available": false,
+    "price": 6,
+    "liquidation": 6
+  },
+  {
+    "code": "TEC-031",
+    "name": "Audifono OWS PRO",
+    "category": "TECNOLOGIA",
+    "stock": 0,
+    "available": false,
+    "price": 11,
+    "liquidation": 10
+  },
+  {
+    "code": "TEC-032",
+    "name": "Teclados con Mouse Inalambrico",
+    "category": "TECNOLOGIA",
+    "stock": 8,
+    "available": true,
+    "price": 28,
+    "liquidation": 25
+  },
+  {
+    "code": "TEC-033",
+    "name": "Microfono Inalambrico con Bluetooth",
+    "category": "TECNOLOGIA",
+    "stock": 0,
+    "available": false,
+    "price": 14,
+    "liquidation": 12
+  },
+  {
+    "code": "TEC-034",
+    "name": "Smart Ultra 9",
+    "category": "TECNOLOGIA",
+    "stock": 2,
+    "available": true,
+    "price": 50,
+    "liquidation": 43
+  },
+  {
+    "code": "TEC-035",
+    "name": "Parlante X",
+    "category": "TECNOLOGIA",
+    "stock": 2,
+    "available": true,
+    "price": 12,
+    "liquidation": 10
+  },
+  {
+    "code": "TEC-036",
+    "name": "Parlante Kimiso",
+    "category": "TECNOLOGIA",
+    "stock": 1,
+    "available": true,
+    "price": 60,
+    "liquidation": 52
+  },
+  {
+    "code": "TEC-037",
+    "name": "Consola de Video Juegos",
+    "category": "TECNOLOGIA",
+    "stock": 1,
+    "available": true,
+    "price": 78,
+    "liquidation": 68
+  },
+  {
+    "code": "TEC-038",
+    "name": "Audifono Grafiti",
+    "category": "TECNOLOGIA",
+    "stock": 0,
+    "available": false,
+    "price": 28,
+    "liquidation": 25
+  },
+  {
+    "code": "TEC-039",
+    "name": "Taladro electrico con 2 baterias",
+    "category": "TECNOLOGIA",
+    "stock": 0,
+    "available": false,
+    "price": 102,
+    "liquidation": 89
+  },
+  {
+    "code": "TEC-040",
+    "name": "Linterna de cabeza",
+    "category": "TECNOLOGIA",
+    "stock": 41,
+    "available": true,
+    "price": 8,
+    "liquidation": 7
+  },
+  {
+    "code": "TEC-041",
+    "name": "Audifono P47",
+    "category": "TECNOLOGIA",
+    "stock": 6,
+    "available": true,
+    "price": 13,
+    "liquidation": 11
+  },
+  {
+    "code": "TEC-042",
+    "name": "Mini Camaras",
+    "category": "TECNOLOGIA",
+    "stock": 3,
+    "available": true,
+    "price": 18,
+    "liquidation": 16
+  },
+  {
+    "code": "TEC-043",
+    "name": "Ventilador Solar 6 en 1",
+    "category": "TECNOLOGIA",
+    "stock": 4,
+    "available": true,
+    "price": 75,
+    "liquidation": 65
+  },
+  {
+    "code": "TEC-044",
+    "name": "Luz Solar SUNSKY",
+    "category": "TECNOLOGIA",
+    "stock": 2,
+    "available": true,
+    "price": 12,
+    "liquidation": 10
+  },
+  {
+    "code": "TEC-045",
+    "name": "Reflector con Panel Solar + focos + linterna+ power bank",
+    "category": "TECNOLOGIA",
+    "stock": 0,
+    "available": false,
+    "price": 38,
+    "liquidation": 33
+  },
+  {
+    "code": "TEC-046",
+    "name": "Audifono Pro 5 s",
+    "category": "TECNOLOGIA",
+    "stock": 0,
+    "available": false,
+    "price": 18,
+    "liquidation": 16
+  },
+  {
+    "code": "TEC-047",
+    "name": "Mini Reflector con panel Solar",
+    "category": "TECNOLOGIA",
+    "stock": 2,
+    "available": true,
+    "price": 21,
+    "liquidation": 18
+  },
+  {
+    "code": "TEC-048",
+    "name": "Audifonos M10",
+    "category": "TECNOLOGIA",
+    "stock": 1,
+    "available": true,
+    "price": 13,
+    "liquidation": 12
+  },
+  {
+    "code": "TEC-049",
+    "name": "Reflector con Panel Solar y Control",
+    "category": "TECNOLOGIA",
+    "stock": 5,
+    "available": true,
+    "price": 20,
+    "liquidation": 17
+  },
+  {
+    "code": "TEC-050",
+    "name": "Mini Proyector",
+    "category": "TECNOLOGIA",
+    "stock": 3,
+    "available": true,
+    "price": 74,
+    "liquidation": 64
+  },
+  {
+    "code": "TEC-051",
+    "name": "Audifono Capibara",
+    "category": "TECNOLOGIA",
+    "stock": 0,
+    "available": false,
+    "price": 21,
+    "liquidation": 19
+  },
+  {
+    "code": "TEC-052",
+    "name": "Ventilador de Pedestal con Panel Solar",
+    "category": "TECNOLOGIA",
+    "stock": 4,
+    "available": true,
+    "price": 83,
+    "liquidation": 72
+  },
+  {
+    "code": "TEC-053",
+    "name": "Linterna con panel Solar, Power bank, reflector y foco en 5w",
+    "category": "TECNOLOGIA",
+    "stock": 6,
+    "available": true,
+    "price": 22,
+    "liquidation": 19
+  },
+  {
+    "code": "TEC-054",
+    "name": "Parche Led",
+    "category": "TECNOLOGIA",
+    "stock": 9,
+    "available": true,
+    "price": 6,
+    "liquidation": 6
+  },
+  {
+    "code": "TEC-055",
+    "name": "Humidificador con luces",
+    "category": "TECNOLOGIA",
+    "stock": 3,
+    "available": true,
+    "price": 38,
+    "liquidation": 33
+  },
+  {
+    "code": "TEC-056",
+    "name": "Lampara con reloj de arena",
+    "category": "TECNOLOGIA",
+    "stock": 3,
+    "available": true,
+    "price": 15,
+    "liquidation": 13
+  },
+  {
+    "code": "TEC-057",
+    "name": "Luces Led para Moto, carro o casco",
+    "category": "TECNOLOGIA",
+    "stock": 9,
+    "available": true,
+    "price": 6,
+    "liquidation": 5
+  },
+  {
+    "code": "TEC-058",
+    "name": "Audifonos punta con cable variados",
+    "category": "TECNOLOGIA",
+    "stock": 8,
+    "available": true,
+    "price": 5,
+    "liquidation": 4
+  },
+  {
+    "code": "TEC-059",
+    "name": "Raquetas Mata Insectos con Luz Led",
+    "category": "TECNOLOGIA",
+    "stock": 4,
+    "available": true,
+    "price": 20,
+    "liquidation": 17
+  },
+  {
+    "code": "TEC-060",
+    "name": "Cargador Godzilla de 100w",
+    "category": "TECNOLOGIA",
+    "stock": 0,
+    "available": false,
+    "price": 38,
+    "liquidation": 33
+  },
+  {
+    "code": "TEC-061",
+    "name": "Sensor de Movimiento",
+    "category": "TECNOLOGIA",
+    "stock": 26,
+    "available": true,
+    "price": 10,
+    "liquidation": 9
+  },
+  {
+    "code": "TEC-062",
+    "name": "Linterna Solar con Sujetador",
+    "category": "TECNOLOGIA",
+    "stock": 7,
+    "available": true,
+    "price": 9,
+    "liquidation": 8
+  },
+  {
+    "code": "TEC-063",
+    "name": "Lampara Proyector",
+    "category": "TECNOLOGIA",
+    "stock": 6,
+    "available": true,
+    "price": 9,
+    "liquidation": 8
+  },
+  {
+    "code": "TEC-064",
+    "name": "Ventilador con Humidifer de Mesa",
+    "category": "TECNOLOGIA",
+    "stock": 3,
+    "available": true,
+    "price": 25,
+    "liquidation": 22
+  },
+  {
+    "code": "TEC-065",
+    "name": "Camara de Seguridad",
+    "category": "TECNOLOGIA",
+    "stock": 0,
+    "available": false,
+    "price": 263,
+    "liquidation": 228
+  },
+  {
+    "code": "ESC-001",
+    "name": "kits de Lapices",
+    "category": "UTILES DE ESCRITORIO",
+    "stock": 0,
+    "available": false,
+    "price": 2,
+    "liquidation": 2
+  },
+  {
+    "code": "ESC-002",
+    "name": "Lapiceros Borrables",
+    "category": "UTILES DE ESCRITORIO",
+    "stock": 17,
+    "available": true,
+    "price": 2,
+    "liquidation": 1
+  },
+  {
+    "code": "ESC-003",
+    "name": "Lapiceros Transformers",
+    "category": "UTILES DE ESCRITORIO",
+    "stock": 8,
+    "available": true,
+    "price": 2,
+    "liquidation": 2
+  },
+  {
+    "code": "ESC-004",
+    "name": "Pack de Borradores ",
+    "category": "UTILES DE ESCRITORIO",
+    "stock": 0,
+    "available": false,
+    "price": 6,
+    "liquidation": 6
+  },
+  {
+    "code": "ESC-005",
+    "name": "Portafolio Para Documentos",
+    "category": "UTILES DE ESCRITORIO",
+    "stock": 5,
+    "available": true,
+    "price": 11,
+    "liquidation": 10
+  },
+  {
+    "code": "ESC-006",
+    "name": "Plumones Acrilicos x 24",
+    "category": "UTILES DE ESCRITORIO",
+    "stock": 0,
+    "available": false,
+    "price": 10,
+    "liquidation": 9
+  },
+  {
+    "code": "ESC-007",
+    "name": "Plumones Acrilicos x 12",
+    "category": "UTILES DE ESCRITORIO",
+    "stock": 0,
+    "available": false,
+    "price": 6,
+    "liquidation": 6
+  },
+  {
+    "code": "ESC-008",
+    "name": "Pack de tajadores",
+    "category": "UTILES DE ESCRITORIO",
+    "stock": 0,
+    "available": false,
+    "price": 2,
+    "liquidation": 2
+  },
+  {
+    "code": "ESC-009",
+    "name": "Plumon Touch de 24 unidades",
+    "category": "UTILES DE ESCRITORIO",
+    "stock": 0,
+    "available": false,
+    "price": 10,
+    "liquidation": 9
+  },
+  {
+    "code": "ESC-010",
+    "name": "Papel de regalo",
+    "category": "UTILES DE ESCRITORIO",
+    "stock": 41,
+    "available": true,
+    "price": 1,
+    "liquidation": 1
+  },
+  {
+    "code": "ESC-011",
+    "name": "Plumon x 3 de pizarra + mota",
+    "category": "UTILES DE ESCRITORIO",
+    "stock": 0,
+    "available": false,
+    "price": 4,
+    "liquidation": 4
+  },
+  {
+    "code": "ESC-012",
+    "name": "Organizador de Oficina",
+    "category": "UTILES DE ESCRITORIO",
+    "stock": 2,
+    "available": true,
+    "price": 9,
+    "liquidation": 8
+  },
+  {
+    "code": "ESC-013",
+    "name": "Plumones Touch de 60 unidades",
+    "category": "UTILES DE ESCRITORIO",
+    "stock": 0,
+    "available": false,
+    "price": 15,
+    "liquidation": 13
+  },
+  {
+    "code": "ESC-014",
+    "name": "Plumones Touch de 80 unidades",
+    "category": "UTILES DE ESCRITORIO",
+    "stock": 0,
+    "available": false,
+    "price": 21,
+    "liquidation": 19
+  },
+  {
+    "code": "ESC-015",
+    "name": "Plumones Touch de 120 unidades",
+    "category": "UTILES DE ESCRITORIO",
+    "stock": 3,
+    "available": true,
+    "price": 33,
+    "liquidation": 29
+  },
+  {
+    "code": "ESC-016",
+    "name": "Plumones Touch de 168 unidades",
+    "category": "UTILES DE ESCRITORIO",
+    "stock": 1,
+    "available": true,
+    "price": 47,
+    "liquidation": 41
+  },
+  {
+    "code": "ESC-017",
+    "name": "Microporoso",
+    "category": "UTILES DE ESCRITORIO",
+    "stock": 20,
+    "available": true,
+    "price": 2,
+    "liquidation": 2
+  },
+  {
+    "code": "ESC-018",
+    "name": "Lapiz wubwa x 12unidades",
+    "category": "UTILES DE ESCRITORIO",
+    "stock": 48,
+    "available": true,
+    "price": 3,
+    "liquidation": 3
+  },
+  {
+    "code": "ESC-019",
+    "name": "Tajador con recipiente 104",
+    "category": "UTILES DE ESCRITORIO",
+    "stock": 0,
+    "available": false,
+    "price": 2,
+    "liquidation": 2
+  },
+  {
+    "code": "ESC-020",
+    "name": "Tajador con recipiente 609",
+    "category": "UTILES DE ESCRITORIO",
+    "stock": 0,
+    "available": false,
+    "price": 2,
+    "liquidation": 2
+  },
+  {
+    "code": "ESC-021",
+    "name": "Tajador con recipiente 9328",
+    "category": "UTILES DE ESCRITORIO",
+    "stock": 0,
+    "available": false,
+    "price": 2,
+    "liquidation": 2
+  },
+  {
+    "code": "ESC-022",
+    "name": "Set de Pegamentos x 12",
+    "category": "UTILES DE ESCRITORIO",
+    "stock": 0,
+    "available": false,
+    "price": 5,
+    "liquidation": 5
+  },
+  {
+    "code": "ESC-023",
+    "name": "Lapiceros Capibara Antiestres",
+    "category": "UTILES DE ESCRITORIO",
+    "stock": 0,
+    "available": false,
+    "price": 2,
+    "liquidation": 2
+  },
+  {
+    "code": "ESC-024",
+    "name": "Hojas Arcolor x 100 Und",
+    "category": "UTILES DE ESCRITORIO",
+    "stock": 5,
+    "available": true,
+    "price": 5,
+    "liquidation": 5
+  },
+  {
+    "code": "ESC-025",
+    "name": "Microporoso A4 X 10",
+    "category": "UTILES DE ESCRITORIO",
+    "stock": 12,
+    "available": true,
+    "price": 6,
+    "liquidation": 5
+  },
+  {
+    "code": "ESC-026",
+    "name": "Plumones Dobles",
+    "category": "UTILES DE ESCRITORIO",
+    "stock": 25,
+    "available": true,
+    "price": 2,
+    "liquidation": 2
+  },
+  {
+    "code": "ESC-027",
+    "name": "Escritorios de Licencia",
+    "category": "UTILES DE ESCRITORIO",
+    "stock": 2,
+    "available": true,
+    "price": 129,
+    "liquidation": 112
+  },
+  {
+    "code": "ESC-028",
+    "name": "Set de Arte x 168 pz",
+    "category": "UTILES DE ESCRITORIO",
+    "stock": 5,
+    "available": true,
+    "price": 17,
+    "liquidation": 15
+  },
+  {
+    "code": "ESC-029",
+    "name": "Colores Largos x 36 unidades",
+    "category": "UTILES DE ESCRITORIO",
+    "stock": 6,
+    "available": true,
+    "price": 12,
+    "liquidation": 10
+  },
+  {
+    "code": "ESC-030",
+    "name": "Escritorios de Licencia Metalico",
+    "category": "UTILES DE ESCRITORIO",
+    "stock": 2,
+    "available": true,
+    "price": 102,
+    "liquidation": 89
+  },
+  {
+    "code": "ESC-031",
+    "name": "Plumones para Papel  x 24 unidades",
+    "category": "UTILES DE ESCRITORIO",
+    "stock": 5,
+    "available": true,
+    "price": 8,
+    "liquidation": 7
+  },
+  {
+    "code": "ESC-032",
+    "name": "Papel Bond Alpha",
+    "category": "UTILES DE ESCRITORIO",
+    "stock": 1,
+    "available": true,
+    "price": 19,
+    "liquidation": 16
+  },
+  {
+    "code": "ESC-033",
+    "name": "Plumones Carita x 12 delgados",
+    "category": "UTILES DE ESCRITORIO",
+    "stock": 13,
+    "available": true,
+    "price": 3,
+    "liquidation": 3
+  },
+  {
+    "code": "ESC-034",
+    "name": "Mesa Porta Laptop",
+    "category": "UTILES DE ESCRITORIO",
+    "stock": 2,
+    "available": true,
+    "price": 21,
+    "liquidation": 18
+  },
+  {
+    "code": "ESC-035",
+    "name": "Dino Tajador",
+    "category": "UTILES DE ESCRITORIO",
+    "stock": 8,
+    "available": true,
+    "price": 14,
+    "liquidation": 12
+  },
+  {
+    "code": "ESC-036",
+    "name": "Set Blister Escolar Kawai x 5Pz",
+    "category": "UTILES DE ESCRITORIO",
+    "stock": 51,
+    "available": true,
+    "price": 3,
+    "liquidation": 2
+  },
+  {
+    "code": "ESC-037",
+    "name": "Crayolas Delgadas x 24 Und",
+    "category": "UTILES DE ESCRITORIO",
+    "stock": 24,
+    "available": true,
+    "price": 4,
+    "liquidation": 3
+  },
+  {
+    "code": "ESC-038",
+    "name": "Cartucheras Plastico",
+    "category": "UTILES DE ESCRITORIO",
+    "stock": 0,
+    "available": false,
+    "price": 4,
+    "liquidation": 4
+  },
+  {
+    "code": "ESC-039",
+    "name": "Cartuchera Transparente Capibara",
+    "category": "UTILES DE ESCRITORIO",
+    "stock": 0,
+    "available": false,
+    "price": 2,
+    "liquidation": 2
+  },
+  {
+    "code": "ESC-040",
+    "name": "Lapices Disney x 12 colores",
+    "category": "UTILES DE ESCRITORIO",
+    "stock": 0,
+    "available": false,
+    "price": 9,
+    "liquidation": 8
+  },
+  {
+    "code": "ESC-041",
+    "name": "Set de Lapices + Cartuchera Disney",
+    "category": "UTILES DE ESCRITORIO",
+    "stock": 0,
+    "available": false,
+    "price": 12,
+    "liquidation": 11
+  },
+  {
+    "code": "ESC-042",
+    "name": "Set de Goma Surtido Disney",
+    "category": "UTILES DE ESCRITORIO",
+    "stock": 0,
+    "available": false,
+    "price": 6,
+    "liquidation": 6
+  },
+  {
+    "code": "ESC-043",
+    "name": "Tablero Kawai",
+    "category": "UTILES DE ESCRITORIO",
+    "stock": 6,
+    "available": true,
+    "price": 5,
+    "liquidation": 4
+  },
+  {
+    "code": "ESC-044",
+    "name": "Boligrafo Semi Gel",
+    "category": "UTILES DE ESCRITORIO",
+    "stock": 50,
+    "available": true,
+    "price": 1,
+    "liquidation": 1
+  },
+  {
+    "code": "ESC-045",
+    "name": "Plumones x 12 colores Pasteles",
+    "category": "UTILES DE ESCRITORIO",
+    "stock": 6,
+    "available": true,
+    "price": 6,
+    "liquidation": 6
+  },
+  {
+    "code": "ESC-046",
+    "name": "Tijera Warner",
+    "category": "UTILES DE ESCRITORIO",
+    "stock": 6,
+    "available": true,
+    "price": 4,
+    "liquidation": 4
+  },
+  {
+    "code": "ESC-047",
+    "name": "Cartuchera Metal Disney",
+    "category": "UTILES DE ESCRITORIO",
+    "stock": 12,
+    "available": true,
+    "price": 5,
+    "liquidation": 4
+  },
+  {
+    "code": "ESC-048",
+    "name": "Lapicero Escarchado x 48 und",
+    "category": "UTILES DE ESCRITORIO",
+    "stock": 3,
+    "available": true,
+    "price": 21,
+    "liquidation": 19
+  },
+  {
+    "code": "ESC-049",
+    "name": "Set de Arte x 54 Pcs",
+    "category": "UTILES DE ESCRITORIO",
+    "stock": 6,
+    "available": true,
+    "price": 17,
+    "liquidation": 15
+  },
+  {
+    "code": "ESC-050",
+    "name": "Lapices Disney x 24 colores",
+    "category": "UTILES DE ESCRITORIO",
+    "stock": 6,
+    "available": true,
+    "price": 12,
+    "liquidation": 11
+  },
+  {
+    "code": "ESC-051",
+    "name": "Lapiceros Kpop x 10 colores",
+    "category": "UTILES DE ESCRITORIO",
+    "stock": 36,
+    "available": true,
+    "price": 3,
+    "liquidation": 2
+  },
+  {
+    "code": "ESC-052",
+    "name": "Tajador Hexagonal",
+    "category": "UTILES DE ESCRITORIO",
+    "stock": 219,
+    "available": true,
+    "price": 1,
+    "liquidation": 1
+  },
+  {
+    "code": "ESC-053",
+    "name": "Lapiceros de colores x 10 unidades",
+    "category": "UTILES DE ESCRITORIO",
+    "stock": 6,
+    "available": true,
+    "price": 5,
+    "liquidation": 4
+  },
+  {
+    "code": "ESC-054",
+    "name": "Colores x 10 alpha",
+    "category": "UTILES DE ESCRITORIO",
+    "stock": 3,
+    "available": true,
+    "price": 9,
+    "liquidation": 8
+  },
+  {
+    "code": "ESC-055",
+    "name": "Crayolas Delgadas x 12 Und",
+    "category": "UTILES DE ESCRITORIO",
+    "stock": 12,
+    "available": true,
+    "price": 3,
+    "liquidation": 2
+  },
+  {
+    "code": "ESC-056",
+    "name": "Sellos x 12 und",
+    "category": "UTILES DE ESCRITORIO",
+    "stock": 6,
+    "available": true,
+    "price": 6,
+    "liquidation": 5
+  },
+  {
+    "code": "ESC-057",
+    "name": "Masita para Moldear",
+    "category": "UTILES DE ESCRITORIO",
+    "stock": 6,
+    "available": true,
+    "price": 4,
+    "liquidation": 4
+  },
+  {
+    "code": "ESC-058",
+    "name": "Goma Escarchada Tapa Negra",
+    "category": "UTILES DE ESCRITORIO",
+    "stock": 12,
+    "available": true,
+    "price": 3,
+    "liquidation": 2
+  },
+  {
+    "code": "ESC-059",
+    "name": "Porta Lapiceros",
+    "category": "UTILES DE ESCRITORIO",
+    "stock": 12,
+    "available": true,
+    "price": 4,
+    "liquidation": 4
+  },
+  {
+    "code": "ESC-060",
+    "name": "Set para Manualidades Disney",
+    "category": "UTILES DE ESCRITORIO",
+    "stock": 6,
+    "available": true,
+    "price": 9,
+    "liquidation": 8
+  },
+  {
+    "code": "ESC-061",
+    "name": "Set de Lapices + Cartuchera Metalica Disney",
+    "category": "UTILES DE ESCRITORIO",
+    "stock": 8,
+    "available": true,
+    "price": 9,
+    "liquidation": 8
+  },
+  {
+    "code": "ESC-062",
+    "name": "Goma Escarchada 100 ml",
+    "category": "UTILES DE ESCRITORIO",
+    "stock": 12,
+    "available": true,
+    "price": 3,
+    "liquidation": 2
+  },
+  {
+    "code": "ESC-063",
+    "name": "Borrador Helado",
+    "category": "UTILES DE ESCRITORIO",
+    "stock": 12,
+    "available": true,
+    "price": 3,
+    "liquidation": 3
+  },
+  {
+    "code": "ESC-064",
+    "name": "Kit Escolar Disney",
+    "category": "UTILES DE ESCRITORIO",
+    "stock": 6,
+    "available": true,
+    "price": 18,
+    "liquidation": 16
+  },
+  {
+    "code": "VAR-001",
+    "name": "Bomba de succion",
+    "category": "VARIOS",
+    "stock": 0,
+    "available": false,
+    "price": 6,
+    "liquidation": 5
+  },
+  {
+    "code": "VAR-002",
+    "name": "Cierres",
+    "category": "VARIOS",
+    "stock": 19,
+    "available": true,
+    "price": 3,
+    "liquidation": 2
+  },
+  {
+    "code": "VAR-003",
+    "name": "Collar Antipulgas",
+    "category": "VARIOS",
+    "stock": 0,
+    "available": false,
+    "price": 3,
+    "liquidation": 3
+  },
+  {
+    "code": "VAR-004",
+    "name": "Desarmador Inalambrico",
+    "category": "FERRETERIA",
+    "stock": 0,
+    "available": false,
+    "price": 26,
+    "liquidation": 23
+  },
+  {
+    "code": "VAR-005",
+    "name": "Destapador Cajas de Cerveza",
+    "category": "VARIOS",
+    "stock": 4,
+    "available": true,
+    "price": 3,
+    "liquidation": 3
+  },
+  {
+    "code": "VAR-006",
+    "name": "Extensor de caño",
+    "category": "FERRETERIA",
+    "stock": 0,
+    "available": false,
+    "price": 8,
+    "liquidation": 7
+  },
+  {
+    "code": "VAR-007",
+    "name": "Kits de Infladores",
+    "category": "VARIOS",
+    "stock": 0,
+    "available": false,
+    "price": 2,
+    "liquidation": 2
+  },
+  {
+    "code": "VAR-008",
+    "name": "Perchero transparente",
+    "category": "VARIOS",
+    "stock": 9,
+    "available": true,
+    "price": 2,
+    "liquidation": 2
+  },
+  {
+    "code": "VAR-009",
+    "name": "Pegatinas Hembra y Macho",
+    "category": "VARIOS",
+    "stock": 0,
+    "available": false,
+    "price": 2,
+    "liquidation": 2
+  },
+  {
+    "code": "VAR-010",
+    "name": "Maquina de cortar Pelo de Mascotas",
+    "category": "VARIOS",
+    "stock": 0,
+    "available": false,
+    "price": 27,
+    "liquidation": 24
+  },
+  {
+    "code": "VAR-011",
+    "name": "Organizador de asiento trasero",
+    "category": "VARIOS",
+    "stock": 1,
+    "available": true,
+    "price": 7,
+    "liquidation": 6
+  },
+  {
+    "code": "VAR-012",
+    "name": "Porta Vasos para Carros",
+    "category": "VARIOS",
+    "stock": 7,
+    "available": true,
+    "price": 3,
+    "liquidation": 3
+  },
+  {
+    "code": "VAR-013",
+    "name": "Exhibidor de ropa Palmera",
+    "category": "VARIOS",
+    "stock": 0,
+    "available": false,
+    "price": 68,
+    "liquidation": 59
+  },
+  {
+    "code": "VAR-014",
+    "name": "Cinta doble contacto",
+    "category": "VARIOS",
+    "stock": 0,
+    "available": false,
+    "price": 2,
+    "liquidation": 2
+  },
+  {
+    "code": "VAR-015",
+    "name": "Stretch fill de 12 pulgadas",
+    "category": "VARIOS",
+    "stock": 0,
+    "available": false,
+    "price": 19,
+    "liquidation": 17
+  },
+  {
+    "code": "VAR-016",
+    "name": "Linternas por unidad modelos varios",
+    "category": "VARIOS",
+    "stock": 0,
+    "available": false,
+    "price": 3,
+    "liquidation": 3
+  },
+  {
+    "code": "VAR-017",
+    "name": "Set de 12 Hilos",
+    "category": "VARIOS",
+    "stock": 0,
+    "available": false,
+    "price": 7,
+    "liquidation": 6
+  },
+  {
+    "code": "VAR-018",
+    "name": "Perchero Dorado",
+    "category": "VARIOS",
+    "stock": 14,
+    "available": true,
+    "price": 3,
+    "liquidation": 2
+  },
+  {
+    "code": "VAR-019",
+    "name": "Set de Tijeras x 4",
+    "category": "VARIOS",
+    "stock": 5,
+    "available": true,
+    "price": 8,
+    "liquidation": 7
+  },
+  {
+    "code": "VAR-020",
+    "name": "Set de Tijeras x 3",
+    "category": "VARIOS",
+    "stock": 6,
+    "available": true,
+    "price": 6,
+    "liquidation": 6
+  },
+  {
+    "code": "VAR-021",
+    "name": "Tapa Sol de Carro",
+    "category": "VARIOS",
+    "stock": 6,
+    "available": true,
+    "price": 11,
+    "liquidation": 9
+  },
+  {
+    "code": "VAR-022",
+    "name": "Rack de 32\" a 55\"",
+    "category": "VARIOS",
+    "stock": 4,
+    "available": true,
+    "price": 25,
+    "liquidation": 22
+  },
+  {
+    "code": "VAR-023",
+    "name": "Delantal de Letras",
+    "category": "VARIOS",
+    "stock": 11,
+    "available": true,
+    "price": 2,
+    "liquidation": 2
+  },
+  {
+    "code": "VAR-024",
+    "name": "Toldos 3 x 3",
+    "category": "VARIOS",
+    "stock": 3,
+    "available": true,
+    "price": 153,
+    "liquidation": 133
+  },
+  {
+    "code": "VAR-025",
+    "name": "Cinta doble contacto x 2un",
+    "category": "VARIOS",
+    "stock": 5,
+    "available": true,
+    "price": 2,
+    "liquidation": 2
+  },
+  {
+    "code": "VAR-029",
+    "name": "Holder para Auto 2317",
+    "category": "VARIOS",
+    "stock": 3,
+    "available": true,
+    "price": 6,
+    "liquidation": 5
+  },
+  {
+    "code": "VAR-030",
+    "name": "Holder para Auto 2423",
+    "category": "VARIOS",
+    "stock": 2,
+    "available": true,
+    "price": 6,
+    "liquidation": 5
+  },
+  {
+    "code": "VAR-031",
+    "name": "Holder para Auto 202",
+    "category": "VARIOS",
+    "stock": 3,
+    "available": true,
+    "price": 6,
+    "liquidation": 5
+  },
+  {
+    "code": "VAR-032",
+    "name": "Holder para Auto 2339",
+    "category": "VARIOS",
+    "stock": 3,
+    "available": true,
+    "price": 6,
+    "liquidation": 5
+  },
+  {
+    "code": "VAR-033",
+    "name": "Holder para Auto 2159",
+    "category": "VARIOS",
+    "stock": 2,
+    "available": true,
+    "price": 6,
+    "liquidation": 5
+  },
+  {
+    "code": "VAR-034",
+    "name": "Holder para Auto 2296",
+    "category": "VARIOS",
+    "stock": 3,
+    "available": true,
+    "price": 6,
+    "liquidation": 5
+  },
+  {
+    "code": "VAR-035",
+    "name": "Holder para Moto 2131",
+    "category": "VARIOS",
+    "stock": 2,
+    "available": true,
+    "price": 6,
+    "liquidation": 5
+  },
+  {
+    "code": "VAR-036",
+    "name": "Inflador de Globos",
+    "category": "VARIOS",
+    "stock": 10,
+    "available": true,
+    "price": 2,
+    "liquidation": 2
+  },
+  {
+    "code": "VAR-038",
+    "name": "Puntero de Mano",
+    "category": "VARIOS",
+    "stock": 2,
+    "available": true,
+    "price": 2,
+    "liquidation": 1
+  },
+  {
+    "code": "VAR-039",
+    "name": "Tomacorriente de Carro",
+    "category": "VARIOS",
+    "stock": 1,
+    "available": true,
+    "price": 30,
+    "liquidation": 26
+  },
+  {
+    "code": "VAR-040",
+    "name": "Nano Gel Pad",
+    "category": "VARIOS",
+    "stock": 24,
+    "available": true,
+    "price": 2,
+    "liquidation": 1
+  },
+  {
+    "code": "AÑO-001",
+    "name": "Vincha Año Nuevo",
+    "category": "AÑO NUEVO",
+    "stock": 72,
+    "available": true,
+    "price": 1,
+    "liquidation": 1
+  },
+  {
+    "code": "FER-001",
+    "name": "Cinta Aislante x 10 Und",
+    "category": "FERRETERIA",
+    "stock": 0,
+    "available": false,
+    "price": 2,
+    "liquidation": 2
+  },
+  {
+    "code": "FER-002",
+    "name": "Focos de 12w Dicroico",
+    "category": "FERRETERIA",
+    "stock": 0,
+    "available": false,
+    "price": 6,
+    "liquidation": 6
+  },
+  {
+    "code": "FER-003",
+    "name": "focos de 7w Dicroico",
+    "category": "FERRETERIA",
+    "stock": 0,
+    "available": false,
+    "price": 4,
+    "liquidation": 4
+  },
+  {
+    "code": "FER-004",
+    "name": "Parche para llantas",
+    "category": "FERRETERIA",
+    "stock": 11,
+    "available": true,
+    "price": 7,
+    "liquidation": 6
+  },
+  {
+    "code": "FER-005",
+    "name": "Covertor de Moto Talla L",
+    "category": "FERRETERIA",
+    "stock": 1,
+    "available": true,
+    "price": 12,
+    "liquidation": 10
+  },
+  {
+    "code": "FER-006",
+    "name": "Covertor de Moto Talla XL",
+    "category": "FERRETERIA",
+    "stock": 4,
+    "available": true,
+    "price": 12,
+    "liquidation": 11
+  },
+  {
+    "code": "FER-007",
+    "name": "Tacho con Pedestal 100 Lt Basa",
+    "category": "FERRETERIA",
+    "stock": 1,
+    "available": true,
+    "price": 78,
+    "liquidation": 68
+  },
+  {
+    "code": "FER-008",
+    "name": "Cable #12 THW90  Indeco",
+    "category": "FERRETERIA",
+    "stock": 0,
+    "available": false,
+    "price": 145,
+    "liquidation": 126
+  },
+  {
+    "code": "FER-009",
+    "name": "Focos de 100W",
+    "category": "FERRETERIA",
+    "stock": 0,
+    "available": false,
+    "price": 28,
+    "liquidation": 25
+  },
+  {
+    "code": "FER-010",
+    "name": "Socates",
+    "category": "FERRETERIA",
+    "stock": 0,
+    "available": false,
+    "price": 9,
+    "liquidation": 8
+  },
+  {
+    "code": "FER-011",
+    "name": "Interruptor",
+    "category": "FERRETERIA",
+    "stock": 0,
+    "available": false,
+    "price": 6,
+    "liquidation": 6
+  },
+  {
+    "code": "FER-012",
+    "name": "Manguera Expandible 22.5 Mts ",
+    "category": "FERRETERIA",
+    "stock": 6,
+    "available": true,
+    "price": 21,
+    "liquidation": 18
+  },
+  {
+    "code": "FER-013",
+    "name": "Cordel Grueso de 20 Mts",
+    "category": "FERRETERIA",
+    "stock": 10,
+    "available": true,
+    "price": 4,
+    "liquidation": 3
+  },
+  {
+    "code": "FER-014",
+    "name": "Cinta Manguera Multicolor 20 Mts",
+    "category": "FERRETERIA",
+    "stock": 3,
+    "available": true,
+    "price": 18,
+    "liquidation": 15
+  },
+  {
+    "code": "FER-015",
+    "name": "Pestillos y Candado",
+    "category": "FERRETERIA",
+    "stock": 10,
+    "available": true,
+    "price": 5,
+    "liquidation": 4
+  },
+  {
+    "code": "FER-016",
+    "name": "Burlete de Puerta",
+    "category": "FERRETERIA",
+    "stock": 10,
+    "available": true,
+    "price": 3,
+    "liquidation": 3
+  }
+];
 const WHATSAPP_NUMBER = "51945725360"; // WhatsApp PJG IMPORTS (Perú).
 const cart = {};
 const money = n => "S/ " + Number(n).toFixed(2);
