@@ -1,9 +1,20 @@
-PJG IMPORTS - CATÁLOGO ESTÁTICO
+PJG IMPORTS — CARGA DE IMÁGENES BAÑO
 
-Abrir index.html en un navegador.
-Incluye la categoría Accesorios personales y los artículos recibidos para AÑO NUEVO y BAÑO: AÑO-001, BAN-001, BAN-004, BAN-005 y BAN-006.
-Los precios de estos artículos se tomaron de la hoja “Catalogo actualizado” del Excel compartido; los importes de esa hoja ya están redondeados al sol superior.
-Existencias según la columna “Existencia Unidades”. No se muestra la cantidad exacta al público.
-Las fotografías y el video enviados se copiaron sin editar a assets.
-Pedidos por WhatsApp: 51945725360.
-Esta versión todavía no está publicada en Internet.
+Contenido:
+- portada-bano.jpg: portada de la categoría BAÑO.
+- Fotografías y videos originales enviados en esta conversación, conservados con sus nombres originales.
+
+CÓMO SUBIR:
+1. Abre https://github.com/pjg-web/pjg-imports
+2. Entra a la pestaña Code.
+3. Abre Add file > Upload files.
+4. Descomprime este ZIP en tu teléfono o computadora y selecciona TODOS los archivos de esta carpeta.
+5. Súbelos a la carpeta raíz del repositorio (la misma donde está index.html).
+6. Pulsa Commit changes.
+
+IMPORTANTE:
+- No cambies los nombres de los archivos.
+- No subas el ZIP como un solo archivo: primero descomprímelo y selecciona los archivos que contiene.
+- Esta carga incorpora los archivos de imagen/video al repositorio, pero no modifica index.html.
+- Después de subirlos, avísame para preparar la actualización de index.html que muestra la portada y enlaza las imágenes a cada código de producto.
+- No se deben inventar asociaciones dudosas entre fotos y productos; confirmar antes de publicar si alguna no queda clara.
