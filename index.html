@@ -48,7 +48,7 @@ footer{background:var(--brown);color:#fff;text-align:center;padding:28px 18px;fo
 </head>
 <body>
 <header><div class="brand"><img class="brand-logo" src="logo-pjg.jpg" alt="Logotipo original PJG IMPORTS"><div><div class="slogan">IMPORTAMOS CALIDAD, ENTREGAMOS CONFIANZA.</div></div><button class="cart-btn" onclick="openCart()">🛒 Carrito (<span id="cartCount">0</span>)</button></div></header>
-<section class="hero"><img id="cover-accessories" class="category-cover" src="portada-accesorios.jpg" alt="" onerror="this.style.display='none'"><img id="cover-foods" class="category-cover" src="portada-alimentos-alta-calidad.jpg?v=1" alt="Portada de Alimentos" onerror="this.style.display='none'"><img id="cover-newyear" class="category-cover" src="portada-ano-nuevo.png?v=1" alt="Portada de Año Nuevo" onerror="this.style.display='none'"></section>
+<section class="hero"><img id="cover-accessories" class="category-cover" src="portada-accesorios.jpg" alt="" onerror="this.style.display='none'"><img id="cover-foods" class="category-cover" src="portada-alimentos-alta-calidad.jpg?v=1" alt="Portada de Alimentos" onerror="this.style.display='none'"><img id="cover-bath" class="category-cover" src="portada-bano.jpg" alt="Portada de Accesorios para el baño" onerror="this.style.display='none'"><img id="cover-newyear" class="category-cover" src="portada-ano-nuevo.png?v=1" alt="Portada de Año Nuevo" onerror="this.style.display='none'"></section>
 <section class="controls"><input id="search" class="search" type="search" placeholder="Buscar por nombre o código..." aria-label="Buscar productos"><select id="category" class="filter"><option value="all">Todas las categorías</option><option value="ACCESORIOS PERSONALES">Accesorios personales</option><option value="ALIMENTOS">Alimentos</option><option value="BAÑO">Baño</option><option value="AÑO NUEVO">Año Nuevo</option></select><select id="availability" class="filter"><option value="all">Todos los productos</option><option value="available">Disponibles</option><option value="sold">Agotados</option></select></section>
 <div class="count" id="count"></div><main class="grid" id="products"></main>
 <footer><div class="gold">PJG IMPORTS</div><p>IMPORTAMOS CALIDAD, ENTREGAMOS CONFIANZA.</p></footer>
@@ -376,6 +376,170 @@ const PRODUCTS = [
     ]
   },
   {
+    "code": "BAN-007-PJG",
+    "name": "Esquineros de ducha",
+    "category": "BAÑO",
+    "stock": 4,
+    "available": true,
+    "price": 36,
+    "liquidation": 31,
+    "image": "91773.jpg",
+    "gallery": [
+      "91654.jpg",
+      "92010.jpg"
+    ]
+  },
+  {
+    "code": "BAN-009-PJG",
+    "name": "Jaboneras Patito",
+    "category": "BAÑO",
+    "stock": 3,
+    "available": true,
+    "price": 3,
+    "liquidation": 3,
+    "image": "91689.jpg",
+    "gallery": [
+      "91751.jpg",
+      "91813.jpg",
+      "91906.jpg",
+      "92126.jpg"
+    ]
+  },
+  {
+    "code": "BAN-010-PJG",
+    "name": "Porta Cepillo con UV",
+    "category": "BAÑO",
+    "stock": 4,
+    "available": true,
+    "price": 16,
+    "liquidation": 14,
+    "image": "92262.jpg",
+    "gallery": [
+      "91726.jpg",
+      "91827.jpg",
+      "91938.jpg",
+      "92287.jpg"
+    ]
+  },
+  {
+    "code": "BAN-011-PJG",
+    "name": "Porta Cepillos básico",
+    "category": "BAÑO",
+    "stock": 1,
+    "available": true,
+    "price": 6,
+    "liquidation": 5,
+    "image": "92202.jpg",
+    "gallery": [
+      "92287.jpg"
+    ]
+  },
+  {
+    "code": "BAN-012-PJG",
+    "name": "Dispensador de Papel Higiénico",
+    "category": "BAÑO",
+    "stock": 3,
+    "available": true,
+    "price": 14,
+    "liquidation": 13,
+    "image": "92113.jpg",
+    "gallery": [
+      "91848.jpg",
+      "92024.jpg",
+      "92151.jpg"
+    ]
+  },
+  {
+    "code": "BAN-014-PJG",
+    "name": "Organizadores de baño",
+    "category": "BAÑO",
+    "stock": 3,
+    "available": true,
+    "price": 41,
+    "liquidation": 36,
+    "image": "91903.jpg",
+    "gallery": [
+      "91763.jpg",
+      "91838.jpg",
+      "91957.jpg",
+      "92032.jpg",
+      "92233.jpg"
+    ]
+  },
+  {
+    "code": "BAN-015-PJG",
+    "name": "Organizadores de baño Modernos",
+    "category": "BAÑO",
+    "stock": 1,
+    "available": true,
+    "price": 32,
+    "liquidation": 28,
+    "image": "91971.jpg",
+    "gallery": [
+      "91670.jpg",
+      "91898.jpg"
+    ]
+  },
+  {
+    "code": "BAN-017-PJG",
+    "name": "Set porta cepillos y dispensador de jabón líquido",
+    "category": "BAÑO",
+    "stock": 1,
+    "available": true,
+    "price": 8,
+    "liquidation": 7,
+    "image": "91675.jpg",
+    "gallery": [
+      "92245.jpg",
+      "92192.jpg",
+      "92246.jpg"
+    ]
+  },
+  {
+    "code": "BAN-018-PJG",
+    "name": "Alfombra de 3 piezas para baño",
+    "category": "BAÑO",
+    "stock": 3,
+    "available": true,
+    "price": 15,
+    "liquidation": 13,
+    "image": "91814.jpg",
+    "gallery": [
+      "92015.jpg",
+      "92149.jpg"
+    ]
+  },
+  {
+    "code": "BAN-021-PJG",
+    "name": "Alfombra de Baño",
+    "category": "BAÑO",
+    "stock": 2,
+    "available": true,
+    "price": 5,
+    "liquidation": 4,
+    "image": "92215.jpg",
+    "gallery": [
+      "91745.jpg",
+      "91793.jpg",
+      "91849.jpg",
+      "92087.jpg",
+      "92037.jpg"
+    ]
+  },
+  {
+    "code": "BAN-022-PJG",
+    "name": "Set para ducha",
+    "category": "BAÑO",
+    "stock": 3,
+    "available": true,
+    "price": 3,
+    "liquidation": 2,
+    "image": "91907.jpg",
+    "gallery": [
+      "92015.jpg"
+    ]
+  },
+  {
     "code": "BAN-006-PJG",
     "name": "Esponjas exfoliantes (quita mugre)",
     "category": "BAÑO",
@@ -411,11 +575,13 @@ function render(){
  const coverAccessories=document.getElementById('cover-accessories');
  const coverFoods=document.getElementById('cover-foods');
  const coverNewyear=document.getElementById('cover-newyear');
+ const coverBath=document.getElementById('cover-bath');
  const hero=document.querySelector('.hero');
- if(hero) hero.style.display=(c==='ACCESORIOS PERSONALES'||c==='ALIMENTOS'||c==='AÑO NUEVO')?'block':'none';
+ if(hero) hero.style.display=(c==='ACCESORIOS PERSONALES'||c==='ALIMENTOS'||c==='AÑO NUEVO'||c==='BAÑO')?'block':'none';
  if(coverAccessories) coverAccessories.style.display=(c==='ACCESORIOS PERSONALES')?'block':'none';
  if(coverFoods) coverFoods.style.display=(c==='ALIMENTOS')?'block':'none';
  if(coverNewyear) coverNewyear.style.display=(c==='AÑO NUEVO')?'block':'none';
+ if(coverBath) coverBath.style.display=(c==='BAÑO')?'block':'none';
 
  const filtered=PRODUCTS.filter(p=>(p.name.toLowerCase().includes(q)||p.code.toLowerCase().includes(q))&&(c==='all'||p.category===c)&&(f==='all'||(f==='available'&&p.available)||(f==='sold'&&!p.available))).sort((a,b)=>a.category.localeCompare(b.category)||Number(b.available)-Number(a.available));
  document.getElementById('count').textContent=filtered.length+" productos";
