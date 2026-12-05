@@ -8408,8 +8408,9 @@ function render(){
  const coverCocina=document.getElementById('cover-cocina');
  const coverElectro=document.getElementById('cover-electro');
  const coverEnvase=document.getElementById('cover-envase');
+ const coverEquipaje=document.getElementById('cover-equipaje');
  const hero=document.querySelector('.hero');
- if(hero) hero.style.display=(c==='ACCESORIOS PERSONALES'||c==='ALIMENTOS'||c==='AÑO NUEVO'||c==='BAÑO'||c==='BEBÉ'||c==='COCINA'||c==='ELECTRODOMESTICOS'||c==='ENVASE PARA BEBIDAS')?'block':'none';
+ if(hero) hero.style.display=(c==='ACCESORIOS PERSONALES'||c==='ALIMENTOS'||c==='AÑO NUEVO'||c==='BAÑO'||c==='BEBÉ'||c==='COCINA'||c==='ELECTRODOMESTICOS'||c==='ENVASE PARA BEBIDAS'||c==='EQUIPAJE Y BOLSOS')?'block':'none';
  if(coverAccessories) coverAccessories.style.display=(c==='ACCESORIOS PERSONALES')?'block':'none';
  if(coverFoods) coverFoods.style.display=(c==='ALIMENTOS')?'block':'none';
  if(coverNewyear) coverNewyear.style.display=(c==='AÑO NUEVO')?'block':'none';
@@ -8418,6 +8419,7 @@ function render(){
  if(coverCocina) coverCocina.style.display=(c==='COCINA')?'block':'none';
  if(coverElectro) coverElectro.style.display=(c==='ELECTRODOMESTICOS')?'block':'none';
  if(coverEnvase) coverEnvase.style.display=(c==='ENVASE PARA BEBIDAS')?'block':'none';
+ if(coverEquipaje) coverEquipaje.style.display=(c==='EQUIPAJE Y BOLSOS')?'block':'none';
 
  const filtered=PRODUCTS.filter(p=>(p.name.toLowerCase().includes(q)||p.code.toLowerCase().includes(q))&&(c==='all'||p.category===c)&&(f==='all'||(f==='available'&&p.available)||(f==='sold'&&!p.available))).sort((a,b)=>a.category.localeCompare(b.category)||Number(b.available)-Number(a.available)||a.code.localeCompare(b.code,undefined,{numeric:true,sensitivity:'base'}));
  document.getElementById('count').textContent=filtered.length+" productos";
