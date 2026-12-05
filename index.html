@@ -7709,3 +7709,4 @@ document.addEventListener('click',e=>{const im=e.target.closest('.photo img,.gal
 document.addEventListener('keydown',e=>{if(document.getElementById('photoViewer').style.display!=='flex')return;if(e.key==='Escape')closePhotoViewer();if(e.key==='ArrowRight')movePhoto(1);if(e.key==='ArrowLeft')movePhoto(-1);});
 let startX=0;document.getElementById('photoViewer').addEventListener('touchstart',e=>{startX=e.changedTouches[0].screenX},{passive:true});document.getElementById('photoViewer').addEventListener('touchend',e=>{const dx=e.changedTouches[0].screenX-startX;if(Math.abs(dx)>45)movePhoto(dx<0?1:-1)},{passive:true});
 </script></body></html>
+<!-- Actualización de catálogo PJG IMPORTS: imágenes COC-007 incluidas -->
