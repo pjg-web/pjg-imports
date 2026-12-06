@@ -1,13 +1,6 @@
 <!doctype html>
 <html lang="es">
 <head>
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-NVJJ26P5B7"></script>
-<script>
-window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-gtag('config', 'G-NVJJ26P5B7');
-</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#12C8C5">
@@ -9081,6 +9074,20 @@ const PRODUCTS = [
 const WHATSAPP_NUMBER = "51945725360"; // WhatsApp PJG IMPORTS (Perú).
 const cart = {};
 const money = n => "S/ " + Number(n).toFixed(2);
+
+// Eventos de comercio electrónico para Google Analytics 4.
+function trackGA4(eventName, params={}) {
+ if(typeof window.gtag==='function') window.gtag('event',eventName,params);
+}
+function analyticsItem(p,quantity=1) {
+ return {item_id:p.code,item_name:p.name,item_category:p.category,price:Number(p.liquidation),quantity};
+}
+function analyticsCartItems() {
+ return Object.entries(cart).map(([code,quantity])=>{const p=PRODUCTS.find(x=>x.code===code);return p?analyticsItem(p,quantity):null;}).filter(Boolean);
+}
+function analyticsCartValue() {
+ return Object.entries(cart).reduce((sum,[code,quantity])=>{const p=PRODUCTS.find(x=>x.code===code);return sum+(p?Number(p.liquidation)*quantity:0);},0);
+}
 // Regla de portada para todo el catálogo:
 // 1) p.image debe ser la imagen promocional con logotipo cuando exista.
 // 2) Si no existe, p.image debe ser la mejor fotografía original.
@@ -9131,7 +9138,7 @@ function render(){
  <div class="prices"><div><div class="price-label">Precio</div><div class="price ${p.available?'regular-crossed':''}">${money(p.price)}</div></div>${p.available?`<div><div class="liquidation-label">PRECIO LIQUIDACIÓN</div><div class="liquidation">${money(p.liquidation)}</div></div>`:""}</div>
  <button class="add" ${p.available?'':'disabled'} onclick="addToCart('${p.code}')">${p.available?'Agregar al carrito':'No disponible'}</button></div></article>`).join(''):'<div class="empty">No encontramos productos con esa búsqueda.</div>';
 }
-function addToCart(code){const p=PRODUCTS.find(x=>x.code===code);if(!p||!p.available)return;cart[code]=(cart[code]||0)+1;updateCart()}
+function addToCart(code){const p=PRODUCTS.find(x=>x.code===code);if(!p||!p.available)return;cart[code]=(cart[code]||0)+1;updateCart();trackGA4('add_to_cart',{currency:'PEN',value:Number(p.liquidation),items:[analyticsItem(p,1)]});}
 function updateCart(){
  const count=Object.values(cart).reduce((a,b)=>a+b,0);document.getElementById('cartCount').textContent=count;
  const rows=Object.entries(cart).map(([code,qty])=>{const p=PRODUCTS.find(x=>x.code===code);return `<div class="cart-row"><div><b>${p.name}</b><br>${money(p.liquidation)} c/u</div><div class="qty"><button onclick="changeQty('${code}',-1)">−</button>${qty}<button onclick="changeQty('${code}',1)">+</button></div></div>`});
@@ -9139,7 +9146,7 @@ function updateCart(){
  const total=Object.entries(cart).reduce((s,[code,q])=>s+PRODUCTS.find(p=>p.code===code).liquidation*q,0);document.getElementById('cartTotal').textContent=money(total);
 }
 function changeQty(code,d){cart[code]=(cart[code]||0)+d;if(cart[code]<=0)delete cart[code];updateCart()}
-function openCart(){document.getElementById('cartOverlay').classList.add('open');updateCart()}
+function openCart(){document.getElementById('cartOverlay').classList.add('open');updateCart();trackGA4('view_cart',{currency:'PEN',value:analyticsCartValue(),items:analyticsCartItems()});}
 function closeCart(){document.getElementById('cartOverlay').classList.remove('open')}
 function checkout(){
  if(!Object.keys(cart).length){alert('Agrega productos disponibles al carrito.');return}
@@ -9147,11 +9154,13 @@ function checkout(){
  const lines=Object.entries(cart).map(([code,q])=>{const p=PRODUCTS.find(x=>x.code===code);return `• ${p.name} (${code}) x ${q} = ${money(p.liquidation*q)}`});
  const total=Object.entries(cart).reduce((s,[code,q])=>s+PRODUCTS.find(p=>p.code===code).liquidation*q,0);
  const msg=`Hola, deseo realizar este pedido en PJG IMPORTS:\n${lines.join('\n')}\nTotal: ${money(total)}`;
+ trackGA4('begin_checkout',{currency:'PEN',value:total,items:analyticsCartItems()});
+ trackGA4('whatsapp_order_click',{currency:'PEN',value:total,items:analyticsCartItems()});
  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`,'_blank');
 }
 document.getElementById('search').addEventListener('input',render);
 document.getElementById('availability').addEventListener('change',render);
-document.getElementById('category').addEventListener('change',render);
+document.getElementById('category').addEventListener('change',e=>{render();const category=e.target.value;const items=PRODUCTS.filter(p=>category==='all'||p.category===category);trackGA4('view_item_list',{item_list_name:category==='all'?'Todas las categorías':category,items:items.slice(0,200).map(p=>analyticsItem(p,1))});});
 render();updateCart();
 </script>
 <div id="photoViewer" style="display:none;position:fixed;inset:0;background:#050914f5;z-index:99;align-items:center;justify-content:center;padding:55px 12px 65px">
@@ -9166,7 +9175,7 @@ function openPhoto(code,index){const p=PRODUCTS.find(x=>x.code===code);if(!p)ret
 function showPhoto(){document.getElementById('largePhoto').src=photoSet[photoPosition];document.getElementById('photoNumber').textContent=(photoPosition+1)+' de '+photoSet.length;const v=document.getElementById('photoViewer');v.style.display='flex';document.body.style.overflow='hidden';}
 function movePhoto(n){photoPosition=(photoPosition+n+photoSet.length)%photoSet.length;showPhoto();}
 function closePhotoViewer(){document.getElementById('photoViewer').style.display='none';document.body.style.overflow='';}
-document.addEventListener('click',e=>{const im=e.target.closest('.photo img,.gallery img');if(!im)return;const card=im.closest('.card');const code=card.querySelector('.code').textContent;const p=PRODUCTS.find(x=>x.code===code);const all=[p.image,...(p.gallery||[])];const idx=all.indexOf(im.getAttribute('src'));openPhoto(code,Math.max(0,idx));});
+document.addEventListener('click',e=>{const im=e.target.closest('.photo img,.gallery img');if(!im)return;const card=im.closest('.card');const code=card.querySelector('.code').textContent;const p=PRODUCTS.find(x=>x.code===code);if(!p)return;trackGA4('select_item',{item_list_name:p.category,items:[analyticsItem(p,1)]});const all=[p.image,...(p.gallery||[])];const idx=all.indexOf(im.getAttribute('src'));openPhoto(code,Math.max(0,idx));});
 document.addEventListener('keydown',e=>{if(document.getElementById('photoViewer').style.display!=='flex')return;if(e.key==='Escape')closePhotoViewer();if(e.key==='ArrowRight')movePhoto(1);if(e.key==='ArrowLeft')movePhoto(-1);});
 let startX=0;document.getElementById('photoViewer').addEventListener('touchstart',e=>{startX=e.changedTouches[0].screenX},{passive:true});document.getElementById('photoViewer').addEventListener('touchend',e=>{const dx=e.changedTouches[0].screenX-startX;if(Math.abs(dx)>45)movePhoto(dx<0?1:-1)},{passive:true});
 </script></body></html>
