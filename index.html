@@ -63,7 +63,6 @@ footer{background:var(--brown);color:#fff;text-align:center;padding:28px 18px;fo
 <div class="overlay" id="cartOverlay" onclick="if(event.target===this)closeCart()"><div class="modal"><div class="modal-head"><h3>Tu carrito</h3><button class="close" onclick="closeCart()">×</button></div><div class="cart-list" id="cartList"></div><div class="total"><span>Total</span><span id="cartTotal">S/ 0</span></div><button class="checkout" onclick="checkout()">Realizar pedido por WhatsApp</button><p class="note" id="waNote">Los pedidos se enviarán al WhatsApp de PJG IMPORTS: 945 725 360.</p></div></div>
 <script>
 const PRODUCTS = [
-
   {
     "code": "PER-001-PJG",
     "name": "Aretes de cereza",
@@ -8147,7 +8146,14 @@ const PRODUCTS = [
     "stock": 1,
     "available": true,
     "price": 17,
-    "liquidation": 15
+    "liquidation": 15,
+    "image": "assets/tecnologia/IMG-20261209-WA0245.jpg",
+    "gallery": [
+      "assets/tecnologia/IMG-20261209-WA0246.jpg",
+      "assets/tecnologia/IMG-20261209-WA0247.jpg",
+      "assets/tecnologia/IMG-20261209-WA0249.jpg"
+    ],
+    "videos": []
   },
   {
     "code": "TEC-008",
@@ -8156,7 +8162,16 @@ const PRODUCTS = [
     "stock": 0,
     "available": false,
     "price": 8,
-    "liquidation": 7
+    "liquidation": 7,
+    "image": "assets/tecnologia/IMG-20261209-WA0251.jpg",
+    "gallery": [
+      "assets/tecnologia/IMG-20261209-WA0252.jpg",
+      "assets/tecnologia/IMG-20261209-WA0254.jpg",
+      "assets/tecnologia/IMG-20261209-WA0257.jpg"
+    ],
+    "videos": [
+      "assets/tecnologia/VID-20261209-WA0253.mp4"
+    ]
   },
   {
     "code": "TEC-009",
@@ -8165,7 +8180,17 @@ const PRODUCTS = [
     "stock": 1,
     "available": true,
     "price": 65,
-    "liquidation": 56
+    "liquidation": 56,
+    "image": "assets/tecnologia/IMG-20261209-WA0259.jpg",
+    "gallery": [
+      "assets/tecnologia/IMG-20261209-WA0260.jpg",
+      "assets/tecnologia/IMG-20261209-WA0261.jpg",
+      "assets/tecnologia/IMG-20261209-WA0263.jpg",
+      "assets/tecnologia/IMG-20261209-WA0264.jpg"
+    ],
+    "videos": [
+      "assets/tecnologia/VID-20261209-WA0262.mp4"
+    ]
   },
   {
     "code": "TEC-010",
@@ -8174,7 +8199,13 @@ const PRODUCTS = [
     "stock": 0,
     "available": false,
     "price": 38,
-    "liquidation": 33
+    "liquidation": 33,
+    "image": "assets/tecnologia/IMG-20261209-WA0267.jpg",
+    "gallery": [
+      "assets/tecnologia/IMG-20261209-WA0268.jpg",
+      "assets/tecnologia/IMG-20261209-WA0269.jpg"
+    ],
+    "videos": []
   },
   {
     "code": "TEC-011",
@@ -9984,8 +10015,6 @@ const PRODUCTS = [
     ],
     "image": "assets/navidad/IMG-20251130-WA0181.jpg"
   }
-
-
 ];
 const WHATSAPP_NUMBER = "51945725360"; // WhatsApp PJG IMPORTS (Perú).
 const cart = {};
