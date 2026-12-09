@@ -63,6 +63,7 @@ footer{background:var(--brown);color:#fff;text-align:center;padding:28px 18px;fo
 <div class="overlay" id="cartOverlay" onclick="if(event.target===this)closeCart()"><div class="modal"><div class="modal-head"><h3>Tu carrito</h3><button class="close" onclick="closeCart()">×</button></div><div class="cart-list" id="cartList"></div><div class="total"><span>Total</span><span id="cartTotal">S/ 0</span></div><button class="checkout" onclick="checkout()">Realizar pedido por WhatsApp</button><p class="note" id="waNote">Los pedidos se enviarán al WhatsApp de PJG IMPORTS: 945 725 360.</p></div></div>
 <script>
 const PRODUCTS = [
+
   {
     "code": "PER-001-PJG",
     "name": "Aretes de cereza",
@@ -8012,7 +8013,13 @@ const PRODUCTS = [
     "stock": 1,
     "available": true,
     "price": 5,
-    "liquidation": 5
+    "liquidation": 5,
+    "image": "assets/IMG_20260412_195559.jpg",
+    "gallery": [
+      "assets/IMG_20260412_195604.jpg",
+      "assets/IMG_20260412_195621.jpg",
+      "assets/IMG_20260412_195623.jpg"
+    ]
   },
   {
     "code": "SAL-107",
@@ -9930,6 +9937,8 @@ const PRODUCTS = [
     ],
     "image": "assets/navidad/IMG-20251130-WA0181.jpg"
   }
+
+
 ];
 const WHATSAPP_NUMBER = "51945725360"; // WhatsApp PJG IMPORTS (Perú).
 const cart = {};
