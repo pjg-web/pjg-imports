@@ -75,6 +75,18 @@ footer{background:var(--brown);color:#fff;text-align:center;padding:28px 18px;fo
 
 @media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.photo{height:240px}}
 @media(max-width:560px){.gallery img{height:58px}.gallery{gap:4px;padding:0 7px 8px}header{padding:18px 16px}.brand h1{font-size:23px}.hero{padding:27px 16px 12px}.controls{padding:14px 16px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0 12px 40px}.photo{height:175px;padding:7px}.info{padding:11px}.name{font-size:13px;min-height:54px;letter-spacing:.25px}.prices{display:block}.price{font-size:12px}.liquidation{font-size:19px;margin-top:4px}.add{padding:10px 6px;font-size:12px}.code{font-size:10px}.sold-ribbon{font-size:14px}}
+
+/* Categorías visuales inspiradas en la navegación de grandes tiendas */
+.category-tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.category-tile{appearance:none;border:1px solid #e7edf1;background:#fff;border-radius:15px;padding:0;overflow:hidden;cursor:pointer;text-align:center;color:#26384a;box-shadow:0 3px 13px #19364a0c;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.category-tile:hover,.category-tile:focus-visible{transform:translateY(-4px);box-shadow:0 9px 22px #19364a1a;border-color:#12aeb7;outline:none}
+.category-tile-photo{display:flex;align-items:center;justify-content:center;aspect-ratio:1.35/1;background:linear-gradient(145deg,#e8fbfa,#f6f9fc);overflow:hidden}
+.category-tile-photo img{width:100%;height:100%;object-fit:cover;transition:transform .3s ease}
+.category-tile:hover .category-tile-photo img{transform:scale(1.045)}
+.category-tile-name{display:flex;align-items:center;justify-content:center;min-height:46px;padding:9px 6px;font-size:13px;font-weight:800;line-height:1.2;text-transform:uppercase;letter-spacing:.2px}
+.category-view-all{display:flex;align-items:center;justify-content:center;gap:9px;margin:16px auto 0;padding:12px 20px;border-color:#12aeb7;color:#087f89;font-weight:800}
+@media(max-width:850px){.category-tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}}
+@media(max-width:560px){.category-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.category-tile{border-radius:12px}.category-tile-photo{aspect-ratio:1.45/1}.category-tile-name{font-size:11px;min-height:40px;padding:8px 5px}.category-view-all{width:100%}}
 </style>
 <!-- Google Analytics 4 - PJG IMPORTS -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-NVJJ26P5B7"></script>
@@ -108,19 +120,30 @@ footer{background:var(--brown);color:#fff;text-align:center;padding:28px 18px;fo
  </div>
 </section>
 <section class="quick-categories" id="quickCategories">
- <div class="quick-heading"><h3>Explora nuestras categorías</h3><span>Encuentra algo que te guste</span></div>
- <div class="category-shortcuts">
-  <button class="category-chip" data-category="all">Ver todo</button>
-  <button class="category-chip" data-category="HOGAR">🏡 Hogar</button>
-  <button class="category-chip" data-category="COCINA">🍳 Cocina</button>
-  <button class="category-chip" data-category="TECNOLOGIA">📱 Tecnología</button>
-  <button class="category-chip" data-category="SALUD Y BELLEZA">✨ Salud y belleza</button>
-  <button class="category-chip" data-category="JUGUETES">🧸 Juguetes</button>
-  <button class="category-chip" data-category="ROPA">👚 Ropa</button>
-  <button class="category-chip" data-category="BEBÉ">🍼 Bebé</button>
-  <button class="category-chip" data-category="ACCESORIOS PERSONALES">💍 Accesorios</button>
-  <button class="category-chip" data-category="VARIOS">🎁 Varios</button>
+ <div class="quick-heading"><h3>Compra por categoría</h3><span>Explora todo lo que tenemos para ti</span></div>
+ <div class="category-tiles">
+  <button class="category-tile" data-category="ACCESORIOS PERSONALES" aria-label="Ver productos de Accesorios personales"><span class="category-tile-photo"><img src="portada-accesorios.jpg" alt="Accesorios personales" loading="lazy" onerror="this.style.display='none'"></span><span class="category-tile-name">Accesorios personales</span></button>
+  <button class="category-tile" data-category="ALIMENTOS" aria-label="Ver productos de Alimentos"><span class="category-tile-photo"><img src="portada-alimentos-alta-calidad.jpg?v=1" alt="Alimentos" loading="lazy" onerror="this.style.display='none'"></span><span class="category-tile-name">Alimentos</span></button>
+  <button class="category-tile" data-category="AÑO NUEVO" aria-label="Ver productos de Año Nuevo"><span class="category-tile-photo"><img src="Gemini_Generated_Image_lz9psqlz9psqlz9p.png?v=1" alt="Año Nuevo" loading="lazy" onerror="this.style.display='none'"></span><span class="category-tile-name">Año Nuevo</span></button>
+  <button class="category-tile" data-category="BAÑO" aria-label="Ver productos de Baño"><span class="category-tile-photo"><img src="portada-bano.jpg" alt="Baño" loading="lazy" onerror="this.style.display='none'"></span><span class="category-tile-name">Baño</span></button>
+  <button class="category-tile" data-category="BEBÉ" aria-label="Ver productos de Bebé"><span class="category-tile-photo"><img src="assets/bebe/IMG-20260615-WA0102.jpg" alt="Bebé" loading="lazy" onerror="this.style.display='none'"></span><span class="category-tile-name">Bebé</span></button>
+  <button class="category-tile" data-category="COCINA" aria-label="Ver productos de Cocina"><span class="category-tile-photo"><img src="assets/cocina/IMG-20260615-WA0196.jpg" alt="Cocina" loading="lazy" onerror="this.style.display='none'"></span><span class="category-tile-name">Cocina</span></button>
+  <button class="category-tile" data-category="ELECTRODOMESTICOS" aria-label="Ver productos de Electrodomésticos"><span class="category-tile-photo"><img src="assets/electrodomesticos/IMG-20260627-WA0000.jpg" alt="Electrodomésticos" loading="lazy" onerror="this.style.display='none'"></span><span class="category-tile-name">Electrodomésticos</span></button>
+  <button class="category-tile" data-category="ENVASE PARA BEBIDAS" aria-label="Ver productos de Envases para bebidas"><span class="category-tile-photo"><img src="assets/envase-para-bebidas/IMG-20261205-WA0067.jpg" alt="Envases para bebidas" loading="lazy" onerror="this.style.display='none'"></span><span class="category-tile-name">Envases para bebidas</span></button>
+  <button class="category-tile" data-category="EQUIPAJE Y BOLSOS" aria-label="Ver productos de Equipaje y bolsos"><span class="category-tile-photo"><img src="assets/equipaje-y-bolsos/Gemini_Generated_Image_evsvjoevsvjoevsv.png" alt="Equipaje y bolsos" loading="lazy" onerror="this.style.display='none'"></span><span class="category-tile-name">Equipaje y bolsos</span></button>
+  <button class="category-tile" data-category="FERRETERIA" aria-label="Ver productos de Ferretería"><span class="category-tile-photo"><img src="assets/ferreteria/Gemini_Generated_Image_mcwwq0mcwwq0mcww.png" alt="Ferretería" loading="lazy" onerror="this.style.display='none'"></span><span class="category-tile-name">Ferretería</span></button>
+  <button class="category-tile" data-category="HALLOWEEN" aria-label="Ver productos de Halloween"><span class="category-tile-photo"><img src="assets/halloween/Gemini_Generated_Image_g8lio6g8lio6g8li.png" alt="Halloween" loading="lazy" onerror="this.style.display='none'"></span><span class="category-tile-name">Halloween</span></button>
+  <button class="category-tile" data-category="HOGAR" aria-label="Ver productos de Hogar"><span class="category-tile-photo"><img src="assets/hogar/Gemini_Generated_Image_r5ajv1r5ajv1r5aj.png" alt="Hogar" loading="lazy" onerror="this.style.display='none'"></span><span class="category-tile-name">Hogar</span></button>
+  <button class="category-tile" data-category="JUGUETES" aria-label="Ver productos de Juguetes"><span class="category-tile-photo"><img src="assets/juguetes/Gemini_Generated_Image_9m4byk9m4byk9m4b.png" alt="Juguetes" loading="lazy" onerror="this.style.display='none'"></span><span class="category-tile-name">Juguetes</span></button>
+  <button class="category-tile" data-category="LIMPIEZA" aria-label="Ver productos de Limpieza"><span class="category-tile-photo"><img src="assets/limpieza/Gemini_Generated_Image_5fn1905fn1905fn1.png" alt="Limpieza" loading="lazy" onerror="this.style.display='none'"></span><span class="category-tile-name">Limpieza</span></button>
+  <button class="category-tile" data-category="NAVIDAD" aria-label="Ver productos de Navidad"><span class="category-tile-photo"><img src="assets/navidad/Gemini_Generated_Image_m4lovem4lovem4lo.png" alt="Navidad" loading="lazy" onerror="this.style.display='none'"></span><span class="category-tile-name">Navidad</span></button>
+  <button class="category-tile" data-category="ROPA" aria-label="Ver productos de Ropa"><span class="category-tile-photo"><img src="assets/ropa/Gemini_Generated_Image_ozhm4uozhm4uozhm.png" alt="Ropa" loading="lazy" onerror="this.style.display='none'"></span><span class="category-tile-name">Ropa</span></button>
+  <button class="category-tile" data-category="SALUD Y BELLEZA" aria-label="Ver productos de Salud y belleza"><span class="category-tile-photo"><img src="assets/salud-y-belleza/Gemini_Generated_Image_jky5zajky5zajky5.png" alt="Salud y belleza" loading="lazy" onerror="this.style.display='none'"></span><span class="category-tile-name">Salud y belleza</span></button>
+  <button class="category-tile" data-category="TECNOLOGIA" aria-label="Ver productos de Tecnología"><span class="category-tile-photo"><img src="assets/tecnologia/Gemini_Generated_Image_j594lrj594lrj594.png" alt="Tecnología" loading="lazy" onerror="this.style.display='none'"></span><span class="category-tile-name">Tecnología</span></button>
+  <button class="category-tile" data-category="UTILES DE ESCRITORIO" aria-label="Ver productos de Útiles de escritorio"><span class="category-tile-photo"><img src="assets/utiles-de-escritorio/Gemini_Generated_Image_gpzsjugpzsjugpzs.png" alt="Útiles de escritorio" loading="lazy" onerror="this.style.display='none'"></span><span class="category-tile-name">Útiles de escritorio</span></button>
+  <button class="category-tile" data-category="VARIOS" aria-label="Ver productos de Varios"><span class="category-tile-photo"><img src="assets/varios/Gemini_Generated_Image_immz2ximmz2ximmz.png" alt="Varios" loading="lazy" onerror="this.style.display='none'"></span><span class="category-tile-name">Varios</span></button>
  </div>
+ <button class="category-view-all category-tile" data-category="all">Ver todos los productos <span aria-hidden="true">→</span></button>
 </section>
 <section class="trust-strip" aria-label="Ventajas de comprar en PJG IMPORTS">
  <div class="trust-item"><b>📦</b> Variedad de productos</div>
@@ -11055,7 +11078,7 @@ function checkout(){
  trackGA4('whatsapp_order_click',{currency:'PEN',value:total,items:analyticsCartItems()});
  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`,'_blank');
 }
-document.querySelectorAll('.category-chip').forEach(btn=>btn.addEventListener('click',()=>{document.getElementById('category').value=btn.dataset.category;document.getElementById('search').value='';document.getElementById('availability').value='all';render();document.getElementById('products').scrollIntoView({behavior:'smooth',block:'start'});trackGA4('view_item_list',{item_list_name:btn.dataset.category==='all'?'Todas las categorías':btn.dataset.category});}));
+document.querySelectorAll('.category-chip,.category-tile').forEach(btn=>btn.addEventListener('click',()=>{document.getElementById('category').value=btn.dataset.category;document.getElementById('search').value='';document.getElementById('availability').value='all';render();document.getElementById('products').scrollIntoView({behavior:'smooth',block:'start'});trackGA4('view_item_list',{item_list_name:btn.dataset.category==='all'?'Todas las categorías':btn.dataset.category});}));
 document.getElementById('search').addEventListener('input',render);
 document.getElementById('availability').addEventListener('change',render);
 document.getElementById('category').addEventListener('change',e=>{render();const category=e.target.value;const items=PRODUCTS.filter(p=>category==='all'||p.category===category);trackGA4('view_item_list',{item_list_name:category==='all'?'Todas las categorías':category,items:items.slice(0,200).map(p=>analyticsItem(p,1))});});
