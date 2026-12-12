@@ -39,7 +39,7 @@ header{position:relative;background:linear-gradient(105deg,#12C8C5 0%,#258FE8 48
 footer{background:var(--brown);color:#fff;text-align:center;padding:28px 18px;font-size:12px;letter-spacing:.4px}.gold{color:#12C8C5}
 .overlay{display:none;position:fixed;inset:0;background:#0b1526a6;z-index:10;align-items:center;justify-content:center;padding:16px}.overlay.open{display:flex}
 .modal{background:white;border-radius:18px;width:min(540px,100%);max-height:85vh;overflow:auto;padding:22px}.modal-head{display:flex;justify-content:space-between;align-items:center}.modal h3{margin:0;color:var(--navy)}.close{border:0;background:#eef1f5;border-radius:50%;width:34px;height:34px;font-size:20px;cursor:pointer}
-.cart-list{margin:16px 0}.cart-row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:11px 0;font-size:14px}.qty{display:flex;align-items:center;gap:8px}.qty button{border:1px solid var(--line);background:white;border-radius:6px;padding:3px 8px;cursor:pointer}
+.cart-list{margin:16px 0}.cart-row{display:grid;grid-template-columns:76px minmax(0,1fr) auto;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:13px 0;font-size:14px}.cart-product-photo{width:76px;height:76px;display:flex;align-items:center;justify-content:center;background:#f6f8fa;border:1px solid #e9edf3;border-radius:12px;overflow:hidden;color:var(--muted);font-size:10px}.cart-product-photo img{width:100%;height:100%;object-fit:contain}.cart-product-info{min-width:0;display:flex;flex-direction:column;gap:4px}.cart-product-info b{font-size:13px;line-height:1.3;color:var(--ink)}.cart-code,.cart-unit,.cart-stock{font-size:11px;color:var(--muted)}.cart-subtotal{font-size:13px;color:var(--pink)}.cart-actions{display:flex;flex-direction:column;align-items:center;gap:8px}.qty{display:flex;align-items:center;gap:8px}.qty span{min-width:16px;text-align:center;font-weight:800}.qty button{width:29px;height:29px;border:1px solid var(--line);background:white;border-radius:7px;cursor:pointer;font-size:17px}.qty button:disabled{opacity:.35;cursor:not-allowed}.remove-item{border:0;background:transparent;color:#b42335;font-size:11px;font-weight:700;cursor:pointer;text-decoration:underline}.cart-subtitle{margin:5px 0 0;font-size:12px;color:var(--muted);font-weight:400}.cart-summary{border-top:1px solid var(--line);padding-top:5px}.cart-empty{display:flex;flex-direction:column;align-items:center;gap:8px;padding:32px 12px;color:var(--muted);text-align:center;font-size:13px}.cart-empty b{color:var(--ink);font-size:16px}.cart-empty-icon{font-size:30px}.cart-modal{width:min(620px,100%)}.checkout:disabled{opacity:.45;cursor:not-allowed}@media(max-width:480px){.cart-row{grid-template-columns:58px minmax(0,1fr) auto;gap:8px}.cart-product-photo{width:58px;height:58px}.cart-product-info b{font-size:12px}.cart-actions{gap:5px}.qty{gap:4px}.qty button{width:26px;height:26px}.remove-item{font-size:10px}.modal{padding:16px}}
 .total{display:flex;justify-content:space-between;font-size:18px;font-weight:800;padding:15px 0}.checkout{width:100%;border:0;border-radius:10px;background:#16834b;color:white;padding:14px;font-weight:800;font-size:15px;cursor:pointer}
 .note{font-size:12px;color:var(--muted);line-height:1.45;margin-top:12px}
 
@@ -197,7 +197,7 @@ footer{background:var(--brown);color:#fff;text-align:center;padding:28px 18px;fo
 <section class="controls"><input id="search" class="search" type="search" placeholder="Buscar por nombre o código..." aria-label="Buscar productos"><select id="category" class="filter"><option value="all">Todas las categorías</option><option value="ACCESORIOS PERSONALES">Accesorios Personales</option><option value="ALIMENTOS">Alimentos</option><option value="AÑO NUEVO">Año Nuevo</option><option value="BAÑO">Baño</option><option value="BEBÉ">Bebé</option><option value="COCINA">Cocina</option><option value="ELECTRODOMESTICOS">Electrodomesticos</option><option value="ENVASE PARA BEBIDAS">Envase Para Bebidas</option><option value="EQUIPAJE Y BOLSOS">Equipaje Y Bolsos</option><option value="FERRETERIA">Ferreteria</option><option value="HALLOWEEN">Halloween</option><option value="HOGAR">Hogar</option><option value="JUGUETES">Juguetes</option><option value="LIMPIEZA">Limpieza</option><option value="NAVIDAD">Navidad</option><option value="ROPA">Ropa</option><option value="SALUD Y BELLEZA">Salud Y Belleza</option><option value="TECNOLOGIA">Tecnologia</option><option value="UTILES DE ESCRITORIO">Utiles De Escritorio</option><option value="VARIOS">Varios</option></select><select id="availability" class="filter"><option value="all">Todos los productos</option><option value="available">Disponibles</option><option value="sold">Agotados</option></select></section>
 <div class="count" id="count"></div><main class="grid" id="products"></main>
 <footer><div class="gold">PJG IMPORTS</div><p>IMPORTAMOS CALIDAD, ENTREGAMOS CONFIANZA.</p></footer>
-<div class="overlay" id="cartOverlay" onclick="if(event.target===this)closeCart()"><div class="modal"><div class="modal-head"><h3>Tu carrito</h3><button class="close" onclick="closeCart()">×</button></div><div class="cart-list" id="cartList"></div><div class="total"><span>Total</span><span id="cartTotal">S/ 0</span></div><button class="checkout" onclick="checkout()">Realizar pedido por WhatsApp</button><p class="note" id="waNote">Los pedidos se enviarán al WhatsApp de PJG IMPORTS: 945 725 360.</p></div></div>
+<div class="overlay" id="cartOverlay" onclick="if(event.target===this)closeCart()"><div class="modal cart-modal" role="dialog" aria-modal="true" aria-labelledby="cartTitle"><div class="modal-head"><div><h3 id="cartTitle">Tu carrito</h3><p class="cart-subtitle">Revisa tus productos antes de realizar el pedido.</p></div><button class="close" aria-label="Cerrar carrito" onclick="closeCart()">×</button></div><div class="cart-list" id="cartList"></div><div class="cart-summary"><div class="total"><span>Total del pedido</span><span id="cartTotal">S/ 0.00</span></div><button class="checkout" id="checkoutButton" onclick="checkout()" disabled>Realizar pedido por WhatsApp</button></div><p class="note" id="waNote">El pedido se enviará al WhatsApp de PJG IMPORTS: 945 725 360. El envío se coordina por separado.</p></div></div>
 <script>
 const PRODUCTS = [
   {
@@ -11104,22 +11104,49 @@ function render(){
  <div class="prices"><div><div class="price-label">Precio</div><div class="price ${p.available?'regular-crossed':''}">${money(p.price)}</div></div>${p.available?`<div><div class="liquidation-label">PRECIO LIQUIDACIÓN</div><div class="liquidation">${money(p.liquidation)}</div></div>`:""}</div>
  <button class="add" ${p.available?'':'disabled'} onclick="addToCart('${p.code}')">${p.available?'Agregar al carrito':'No disponible'}</button></div></article>`).join(''):'<div class="empty">No encontramos productos con esa búsqueda.</div>';
 }
-function addToCart(code){const p=PRODUCTS.find(x=>x.code===code);if(!p||!p.available)return;cart[code]=(cart[code]||0)+1;updateCart();trackGA4('add_to_cart',{currency:'PEN',value:Number(p.liquidation),items:[analyticsItem(p,1)]});}
-function updateCart(){
- const count=Object.values(cart).reduce((a,b)=>a+b,0);document.getElementById('cartCount').textContent=count;
- const rows=Object.entries(cart).map(([code,qty])=>{const p=PRODUCTS.find(x=>x.code===code);return `<div class="cart-row"><div><b>${p.name}</b><br>${money(p.liquidation)} c/u</div><div class="qty"><button onclick="changeQty('${code}',-1)">−</button>${qty}<button onclick="changeQty('${code}',1)">+</button></div></div>`});
- document.getElementById('cartList').innerHTML=rows.length?rows.join(''):'<p>Tu carrito está vacío.</p>';
- const total=Object.entries(cart).reduce((s,[code,q])=>s+PRODUCTS.find(p=>p.code===code).liquidation*q,0);document.getElementById('cartTotal').textContent=money(total);
+function productStock(p){return Math.max(0,Number(p&&p.stock)||0);}
+function addToCart(code){
+ const p=PRODUCTS.find(x=>x.code===code);
+ if(!p||!p.available)return;
+ const current=cart[code]||0, stock=productStock(p);
+ if(current>=stock){alert('Solo tenemos '+stock+' unidad(es) disponible(s) de '+p.name+'.');return;}
+ cart[code]=current+1;updateCart();
+ trackGA4('add_to_cart',{currency:'PEN',value:Number(p.liquidation),items:[analyticsItem(p,1)]});
 }
-function changeQty(code,d){cart[code]=(cart[code]||0)+d;if(cart[code]<=0)delete cart[code];updateCart()}
+function updateCart(){
+ Object.keys(cart).forEach(code=>{
+  const p=PRODUCTS.find(x=>x.code===code);
+  if(!p||!p.available||productStock(p)<=0)delete cart[code];
+  else cart[code]=Math.min(Math.max(1,Number(cart[code])||1),productStock(p));
+ });
+ const count=Object.values(cart).reduce((a,b)=>a+b,0);
+ document.getElementById('cartCount').textContent=count;
+ const rows=Object.entries(cart).map(([code,qty])=>{
+  const p=PRODUCTS.find(x=>x.code===code),stock=productStock(p),subtotal=Number(p.liquidation)*qty,photo=p.image||'';
+  return `<article class="cart-row"><div class="cart-product-photo">${photo?`<img src="${photo}" alt="${p.name}" loading="lazy">`:'<span>Sin foto</span>'}</div><div class="cart-product-info"><b>${p.name}</b><span class="cart-code">${code}</span><span class="cart-unit">${money(p.liquidation)} por unidad</span><strong class="cart-subtotal">Subtotal: ${money(subtotal)}</strong><small class="cart-stock">Stock disponible: ${stock}</small></div><div class="cart-actions"><div class="qty"><button aria-label="Disminuir ${p.name}" onclick="changeQty('${code}',-1)">−</button><span>${qty}</span><button aria-label="Aumentar ${p.name}" onclick="changeQty('${code}',1)" ${qty>=stock?'disabled':''}>+</button></div><button class="remove-item" onclick="removeFromCart('${code}')">Eliminar</button></div></article>`;
+ });
+ document.getElementById('cartList').innerHTML=rows.length?rows.join(''):'<div class="cart-empty"><span class="cart-empty-icon">🛒</span><b>Tu carrito está vacío</b><span>Agrega productos disponibles para preparar tu pedido.</span></div>';
+ const total=Object.entries(cart).reduce((sum,[code,qty])=>{const p=PRODUCTS.find(x=>x.code===code);return sum+(p?Number(p.liquidation)*qty:0);},0);
+ document.getElementById('cartTotal').textContent=money(total);
+ document.getElementById('checkoutButton').disabled=count===0;
+}
+function changeQty(code,d){
+ const p=PRODUCTS.find(x=>x.code===code);if(!p||!p.available)return;
+ const next=(cart[code]||0)+d;
+ if(next<=0)delete cart[code];
+ else if(next<=productStock(p))cart[code]=next;
+ else alert('No hay más unidades disponibles de este producto.');
+ updateCart();
+}
+function removeFromCart(code){delete cart[code];updateCart();}
 function openCart(){document.getElementById('cartOverlay').classList.add('open');updateCart();trackGA4('view_cart',{currency:'PEN',value:analyticsCartValue(),items:analyticsCartItems()});}
 function closeCart(){document.getElementById('cartOverlay').classList.remove('open')}
 function checkout(){
- if(!Object.keys(cart).length){alert('Agrega productos disponibles al carrito.');return}
- if(!WHATSAPP_NUMBER){alert('No se pudo abrir WhatsApp. Inténtalo nuevamente.');return}
- const lines=Object.entries(cart).map(([code,q])=>{const p=PRODUCTS.find(x=>x.code===code);return `• ${p.name} (${code}) x ${q} = ${money(p.liquidation*q)}`});
- const total=Object.entries(cart).reduce((s,[code,q])=>s+PRODUCTS.find(p=>p.code===code).liquidation*q,0);
- const msg=`Hola, deseo realizar este pedido en PJG IMPORTS:\n${lines.join('\n')}\nTotal: ${money(total)}`;
+ if(!Object.keys(cart).length){alert('Agrega productos disponibles al carrito.');return;}
+ if(!WHATSAPP_NUMBER){alert('No se pudo abrir WhatsApp. Inténtalo nuevamente.');return;}
+ const lines=Object.entries(cart).map(([code,q])=>{const p=PRODUCTS.find(x=>x.code===code);return `• ${p.name} (${code}) x ${q} = ${money(p.liquidation*q)}`;});
+ const total=Object.entries(cart).reduce((sum,[code,q])=>{const p=PRODUCTS.find(x=>x.code===code);return sum+(p?Number(p.liquidation)*q:0);},0);
+ const msg=`Hola, deseo realizar este pedido en PJG IMPORTS:\n\n${lines.join('\n')}\n\nTotal del pedido: ${money(total)}\n\nPor favor, confirmen disponibilidad y costo de envío.`;
  trackGA4('begin_checkout',{currency:'PEN',value:total,items:analyticsCartItems()});
  trackGA4('whatsapp_order_click',{currency:'PEN',value:total,items:analyticsCartItems()});
  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`,'_blank');
