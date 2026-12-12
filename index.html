@@ -99,8 +99,13 @@ footer{background:var(--brown);color:#fff;text-align:center;padding:28px 18px;fo
 .category-tile{appearance:none;border:1px solid #e7edf1;background:#fff;border-radius:15px;padding:0;overflow:hidden;cursor:pointer;text-align:center;color:#26384a;box-shadow:0 3px 13px #19364a0c;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
 .category-tile:hover,.category-tile:focus-visible{transform:translateY(-4px);box-shadow:0 9px 22px #19364a1a;border-color:#12aeb7;outline:none}
 .category-tile-photo{display:flex;align-items:center;justify-content:center;aspect-ratio:1.35/1;background:linear-gradient(145deg,#e8fbfa,#f6f9fc);overflow:hidden}
-.category-tile-photo img{width:100%;height:100%;object-fit:cover;transition:transform .3s ease}
-.category-tile:hover .category-tile-photo img{transform:scale(1.045)}
+.category-tile-photo img{width:100%;height:100%;object-fit:cover;transition:transform .55s cubic-bezier(.2,.7,.2,1),filter .55s ease;animation:categoryImageDrift 7s ease-in-out infinite;transform-origin:center}
+.category-tile:nth-child(3n+2) .category-tile-photo img{animation-delay:-2.3s}
+.category-tile:nth-child(3n) .category-tile-photo img{animation-delay:-4.6s}
+.category-tile:hover .category-tile-photo img,.category-tile:focus-visible .category-tile-photo img{transform:scale(1.09);filter:saturate(1.08)}
+.category-tile:active{transform:scale(.975)}
+@keyframes categoryImageDrift{0%,100%{transform:scale(1) translateY(0)}50%{transform:scale(1.035) translateY(-2px)}}
+@media(prefers-reduced-motion:reduce){.category-tile,.category-tile-photo img{animation:none!important;transition:none!important}.category-tile:hover,.category-tile:focus-visible,.category-tile:active{transform:none}.category-tile:hover .category-tile-photo img,.category-tile:focus-visible .category-tile-photo img{transform:none;filter:none}}
 .category-tile-name{display:flex;align-items:center;justify-content:center;min-height:46px;padding:9px 6px;font-size:13px;font-weight:800;line-height:1.2;text-transform:uppercase;letter-spacing:.2px}
 .category-view-all{display:flex;align-items:center;justify-content:center;gap:9px;margin:16px auto 0;padding:12px 20px;border-color:#12aeb7;color:#087f89;font-weight:800}
 @media(max-width:850px){.category-tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}}
