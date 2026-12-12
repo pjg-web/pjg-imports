@@ -58,21 +58,26 @@ footer{background:var(--brown);color:#fff;text-align:center;padding:28px 18px;fo
 
 /* Portada de bienvenida y accesos rápidos */
 .welcome{max-width:1200px;margin:26px auto 10px;padding:0 20px}
-.welcome-panel{position:relative;overflow:hidden;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:22px;padding:clamp(24px,4vw,48px);border-radius:24px;background:linear-gradient(120deg,#142B4A 0%,#1d4268 68%,#126f7c 100%);color:#fff;box-shadow:0 16px 38px #142b4a22}
-.welcome-panel:after{content:"";position:absolute;width:290px;height:290px;border:1px solid #ffffff24;border-radius:50%;right:-80px;top:-115px;box-shadow:0 0 0 28px #ffffff09,0 0 0 58px #ffffff07}
+.welcome-panel{position:relative;overflow:hidden;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:22px;padding:clamp(24px,4vw,48px);border:1px solid #e6edf1;border-radius:24px;background:linear-gradient(120deg,#fffdf8 0%,#f2fbfa 58%,#f4f7ff 100%);color:#19334d;box-shadow:0 12px 30px #19364a12}
+.welcome-panel:after{content:"";position:absolute;width:290px;height:290px;border:1px solid #c9e4df;border-radius:50%;right:-80px;top:-115px;box-shadow:0 0 0 28px #d9eeea55,0 0 0 58px #e7f3f055}
 .welcome-copy,.welcome-side{position:relative;z-index:1}
-.welcome-kicker{display:inline-flex;align-items:center;gap:8px;padding:7px 11px;border:1px solid #ffffff42;border-radius:30px;color:#f8d98d;font-size:11px;font-weight:800;letter-spacing:1.1px;text-transform:uppercase}
-.welcome h2{font-size:clamp(27px,4.2vw,46px);line-height:1.08;letter-spacing:-.8px;margin:17px 0 12px;max-width:620px}
-.welcome h2 span{color:#f1cc79}
-.welcome-copy p{max-width:520px;color:#e1eaf3;font-size:15px;line-height:1.65;margin:0 0 22px}
+.welcome-kicker{display:inline-flex;align-items:center;gap:8px;padding:7px 11px;border:1px solid #d8e9e5;border-radius:30px;background:#eaf7f4;color:#176b70;font-size:11px;font-weight:800;letter-spacing:1.1px;text-transform:uppercase}
+.welcome h2{font-size:clamp(27px,4.2vw,46px);line-height:1.08;letter-spacing:-.8px;margin:17px 0 12px;max-width:620px;color:#19334d}
+.welcome h2 span{color:#b88732}
+.welcome-copy p{max-width:520px;color:#536779;font-size:15px;line-height:1.65;margin:0 0 22px}
 .welcome-actions{display:flex;gap:10px;flex-wrap:wrap}
-.welcome-cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 19px;border-radius:12px;text-decoration:none;font-size:14px;font-weight:800;cursor:pointer;border:1px solid transparent}
-.welcome-cta.primary{background:linear-gradient(135deg,#f2d28b,#d6a84f);color:#142B4A}
-.welcome-cta.secondary{background:#ffffff12;border-color:#ffffff70;color:#fff}
+.welcome-cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 19px;border-radius:12px;text-decoration:none;font-size:14px;font-weight:800;cursor:pointer;border:1px solid transparent;transition:transform .18s ease,box-shadow .18s ease}
+.welcome-cta:hover{transform:translateY(-2px);box-shadow:0 5px 14px #19364a18}
+.welcome-cta.primary{background:linear-gradient(135deg,#f4d995,#dfb65f);color:#19334d}
+.welcome-cta.secondary{background:#fff;border-color:#cbd9e2;color:#19334d}
 .welcome-side{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:370px;justify-self:end}
-.welcome-benefit{min-height:105px;padding:15px;border:1px solid #ffffff30;border-radius:16px;background:#ffffff12;backdrop-filter:blur(5px)}
-.welcome-benefit strong{display:block;font-size:14px;margin:8px 0 4px;color:#fff}
-.welcome-benefit small{display:block;color:#dce7ef;font-size:11px;line-height:1.4}
+.welcome-benefit{min-height:105px;padding:15px;border:1px solid #dfeae9;border-radius:16px;background:linear-gradient(145deg,#ffffff 0%,#f2faf8 100%);box-shadow:0 4px 13px #19364a0c;transition:transform .18s ease,box-shadow .18s ease}
+.welcome-benefit:nth-child(2){background:linear-gradient(145deg,#fff 0%,#fff8e9 100%);border-color:#f0e5ce}
+.welcome-benefit:nth-child(3){background:linear-gradient(145deg,#fff 0%,#f1f4ff 100%);border-color:#e0e5f5}
+.welcome-benefit:nth-child(4){background:linear-gradient(145deg,#fff 0%,#fff2f5 100%);border-color:#f1dfe6}
+.welcome-benefit:hover{transform:translateY(-2px);box-shadow:0 8px 18px #19364a14}
+.welcome-benefit strong{display:block;font-size:14px;margin:8px 0 4px;color:#19334d}
+.welcome-benefit small{display:block;color:#617486;font-size:11px;line-height:1.4}
 .welcome-benefit .benefit-icon{font-size:22px}
 .quick-categories{max-width:1200px;margin:20px auto 4px;padding:0 20px}
 .quick-heading{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:12px}
