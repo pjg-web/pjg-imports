@@ -42,6 +42,19 @@ footer{background:var(--brown);color:#fff;text-align:center;padding:28px 18px;fo
 .cart-list{margin:16px 0}.cart-row{display:grid;grid-template-columns:76px minmax(0,1fr) auto;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:13px 0;font-size:14px}.cart-product-photo{width:76px;height:76px;display:flex;align-items:center;justify-content:center;background:#f6f8fa;border:1px solid #e9edf3;border-radius:12px;overflow:hidden;color:var(--muted);font-size:10px}.cart-product-photo img{width:100%;height:100%;object-fit:contain}.cart-product-info{min-width:0;display:flex;flex-direction:column;gap:4px}.cart-product-info b{font-size:13px;line-height:1.3;color:var(--ink)}.cart-code,.cart-unit,.cart-stock{font-size:11px;color:var(--muted)}.cart-subtotal{font-size:13px;color:var(--pink)}.cart-actions{display:flex;flex-direction:column;align-items:center;gap:8px}.qty{display:flex;align-items:center;gap:8px}.qty span{min-width:16px;text-align:center;font-weight:800}.qty button{width:29px;height:29px;border:1px solid var(--line);background:white;border-radius:7px;cursor:pointer;font-size:17px}.qty button:disabled{opacity:.35;cursor:not-allowed}.remove-item{border:0;background:transparent;color:#b42335;font-size:11px;font-weight:700;cursor:pointer;text-decoration:underline}.cart-subtitle{margin:5px 0 0;font-size:12px;color:var(--muted);font-weight:400}.cart-summary{border-top:1px solid var(--line);padding-top:5px}.cart-empty{display:flex;flex-direction:column;align-items:center;gap:8px;padding:32px 12px;color:var(--muted);text-align:center;font-size:13px}.cart-empty b{color:var(--ink);font-size:16px}.cart-empty-icon{font-size:30px}.cart-modal{width:min(620px,100%)}.checkout:disabled{opacity:.45;cursor:not-allowed}@media(max-width:480px){.cart-row{grid-template-columns:58px minmax(0,1fr) auto;gap:8px}.cart-product-photo{width:58px;height:58px}.cart-product-info b{font-size:12px}.cart-actions{gap:5px}.qty{gap:4px}.qty button{width:26px;height:26px}.remove-item{font-size:10px}.modal{padding:16px}}
 .total{display:flex;justify-content:space-between;font-size:18px;font-weight:800;padding:15px 0}.checkout{width:100%;border:0;border-radius:10px;background:#16834b;color:white;padding:14px;font-weight:800;font-size:15px;cursor:pointer}
 .note{font-size:12px;color:var(--muted);line-height:1.45;margin-top:12px}
+.customer-form{border-top:1px solid var(--line);margin-top:16px;padding-top:18px;display:flex;flex-direction:column;gap:8px}
+.customer-form h4{margin:0;color:var(--navy);font-size:17px}
+.form-intro{margin:0 0 8px;color:var(--muted);font-size:12px;line-height:1.5}
+.customer-form label{font-size:12px;font-weight:750;color:var(--ink);margin-top:5px}
+.customer-form input,.customer-form textarea{width:100%;border:1px solid #d8dee8;border-radius:9px;padding:11px 12px;font:inherit;font-size:14px;color:var(--ink);background:#fff;outline-color:var(--turquoise)}
+.customer-form input:focus,.customer-form textarea:focus{border-color:var(--turquoise);box-shadow:0 0 0 3px #12c8c51c}
+.customer-form textarea{resize:vertical;min-height:64px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form-grid>div{display:flex;flex-direction:column;gap:8px}
+.send-order{margin-top:12px;background:#16834b}
+.back-to-cart{width:100%;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);padding:11px;font-weight:750;cursor:pointer}
+.privacy-note{font-size:11px;color:var(--muted);line-height:1.45;margin:4px 0 0}
+@media(max-width:480px){.form-grid{grid-template-columns:1fr;gap:2px}}
 
 /* Portada de bienvenida y accesos rápidos */
 .welcome{max-width:1200px;margin:26px auto 10px;padding:0 20px}
@@ -197,7 +210,7 @@ footer{background:var(--brown);color:#fff;text-align:center;padding:28px 18px;fo
 <section class="controls"><input id="search" class="search" type="search" placeholder="Buscar por nombre o código..." aria-label="Buscar productos"><select id="category" class="filter"><option value="all">Todas las categorías</option><option value="ACCESORIOS PERSONALES">Accesorios Personales</option><option value="ALIMENTOS">Alimentos</option><option value="AÑO NUEVO">Año Nuevo</option><option value="BAÑO">Baño</option><option value="BEBÉ">Bebé</option><option value="COCINA">Cocina</option><option value="ELECTRODOMESTICOS">Electrodomesticos</option><option value="ENVASE PARA BEBIDAS">Envase Para Bebidas</option><option value="EQUIPAJE Y BOLSOS">Equipaje Y Bolsos</option><option value="FERRETERIA">Ferreteria</option><option value="HALLOWEEN">Halloween</option><option value="HOGAR">Hogar</option><option value="JUGUETES">Juguetes</option><option value="LIMPIEZA">Limpieza</option><option value="NAVIDAD">Navidad</option><option value="ROPA">Ropa</option><option value="SALUD Y BELLEZA">Salud Y Belleza</option><option value="TECNOLOGIA">Tecnologia</option><option value="UTILES DE ESCRITORIO">Utiles De Escritorio</option><option value="VARIOS">Varios</option></select><select id="availability" class="filter"><option value="all">Todos los productos</option><option value="available">Disponibles</option><option value="sold">Agotados</option></select></section>
 <div class="count" id="count"></div><main class="grid" id="products"></main>
 <footer><div class="gold">PJG IMPORTS</div><p>IMPORTAMOS CALIDAD, ENTREGAMOS CONFIANZA.</p></footer>
-<div class="overlay" id="cartOverlay" onclick="if(event.target===this)closeCart()"><div class="modal cart-modal" role="dialog" aria-modal="true" aria-labelledby="cartTitle"><div class="modal-head"><div><h3 id="cartTitle">Tu carrito</h3><p class="cart-subtitle">Revisa tus productos antes de realizar el pedido.</p></div><button class="close" aria-label="Cerrar carrito" onclick="closeCart()">×</button></div><div class="cart-list" id="cartList"></div><div class="cart-summary"><div class="total"><span>Total del pedido</span><span id="cartTotal">S/ 0.00</span></div><button class="checkout" id="checkoutButton" onclick="checkout()" disabled>Realizar pedido por WhatsApp</button></div><p class="note" id="waNote">El pedido se enviará al WhatsApp de PJG IMPORTS: 945 725 360. El envío se coordina por separado.</p></div></div>
+<div class="overlay" id="cartOverlay" onclick="if(event.target===this)closeCart()"><div class="modal cart-modal" role="dialog" aria-modal="true" aria-labelledby="cartTitle"><div class="modal-head"><div><h3 id="cartTitle">Tu carrito</h3><p class="cart-subtitle">Revisa tus productos antes de realizar el pedido.</p></div><button class="close" aria-label="Cerrar carrito" onclick="closeCart()">×</button></div><div class="cart-list" id="cartList"></div><div class="cart-summary"><div class="total"><span>Total del pedido</span><span id="cartTotal">S/ 0.00</span></div><button class="checkout" id="checkoutButton" onclick="checkout()" disabled>Continuar con mis datos</button></div><form id="customerForm" class="customer-form" onsubmit="sendWhatsAppOrder(event)" style="display:none"><h4>Datos para coordinar tu pedido</h4><p class="form-intro">Completa tus datos de contacto y entrega. Revisaremos contigo la disponibilidad y el costo del envío por WhatsApp.</p><label for="customerName">Nombre y apellido *</label><input id="customerName" name="customerName" type="text" autocomplete="name" maxlength="100" required placeholder="Como podemos llamarte"><label for="customerPhone">Celular de contacto *</label><input id="customerPhone" name="customerPhone" type="tel" inputmode="numeric" autocomplete="tel-national" pattern="[0-9]{9}" maxlength="9" minlength="9" required placeholder="9 dígitos"><div class="form-grid"><div><label for="customerDepartment">Departamento *</label><input id="customerDepartment" name="customerDepartment" type="text" autocomplete="address-level1" maxlength="60" required placeholder="Ej. Lima"></div><div><label for="customerProvince">Provincia *</label><input id="customerProvince" name="customerProvince" type="text" autocomplete="address-level2" maxlength="60" required placeholder="Ej. Huaral"></div></div><label for="customerDistrict">Distrito *</label><input id="customerDistrict" name="customerDistrict" type="text" autocomplete="address-level3" maxlength="60" required placeholder="Tu distrito"><label for="customerAddress">Dirección de entrega *</label><textarea id="customerAddress" name="customerAddress" rows="2" maxlength="220" autocomplete="street-address" required placeholder="Avenida, calle, número, urbanización, etc."></textarea><label for="customerReference">Referencia (opcional)</label><input id="customerReference" name="customerReference" type="text" maxlength="160" placeholder="Cerca de..."><button class="checkout send-order" type="submit">Enviar pedido por WhatsApp</button><button class="back-to-cart" type="button" onclick="hideCheckoutForm()">Volver al carrito</button><p class="privacy-note">Tus datos se utilizarán únicamente para coordinar este pedido. No solicitamos claves ni datos de tarjetas.</p></form><p class="note" id="waNote">El pedido se enviará al WhatsApp de PJG IMPORTS: 945 725 360. El costo del envío se coordina por separado.</p></div></div>
 <script>
 const PRODUCTS = [
   {
@@ -11143,10 +11156,53 @@ function openCart(){document.getElementById('cartOverlay').classList.add('open')
 function closeCart(){document.getElementById('cartOverlay').classList.remove('open')}
 function checkout(){
  if(!Object.keys(cart).length){alert('Agrega productos disponibles al carrito.');return;}
+ const form=document.getElementById('customerForm');
+ form.style.display='flex';
+ document.getElementById('checkoutButton').style.display='none';
+ form.scrollIntoView({behavior:'smooth',block:'nearest'});
+ document.getElementById('customerName').focus({preventScroll:true});
+}
+function hideCheckoutForm(){
+ document.getElementById('customerForm').style.display='none';
+ document.getElementById('checkoutButton').style.display='block';
+ document.getElementById('checkoutButton').focus();
+}
+function sendWhatsAppOrder(event){
+ event.preventDefault();
+ const form=document.getElementById('customerForm');
+ if(!Object.keys(cart).length){alert('Tu carrito está vacío. Agrega productos disponibles.');return;}
+ if(!form.reportValidity())return;
  if(!WHATSAPP_NUMBER){alert('No se pudo abrir WhatsApp. Inténtalo nuevamente.');return;}
- const lines=Object.entries(cart).map(([code,q])=>{const p=PRODUCTS.find(x=>x.code===code);return `• ${p.name} (${code}) x ${q} = ${money(p.liquidation*q)}`;});
+ const data=new FormData(form);
+ const customer={
+  name:String(data.get('customerName')||'').trim(),
+  phone:String(data.get('customerPhone')||'').trim(),
+  department:String(data.get('customerDepartment')||'').trim(),
+  province:String(data.get('customerProvince')||'').trim(),
+  district:String(data.get('customerDistrict')||'').trim(),
+  address:String(data.get('customerAddress')||'').trim(),
+  reference:String(data.get('customerReference')||'').trim()
+ };
+ const lines=Object.entries(cart).map(([code,q])=>{const p=PRODUCTS.find(x=>x.code===code);return p?`• ${p.name} (${code}) x ${q} = ${money(p.liquidation*q)}`:null;}).filter(Boolean);
  const total=Object.entries(cart).reduce((sum,[code,q])=>{const p=PRODUCTS.find(x=>x.code===code);return sum+(p?Number(p.liquidation)*q:0);},0);
- const msg=`Hola, deseo realizar este pedido en PJG IMPORTS:\n\n${lines.join('\n')}\n\nTotal del pedido: ${money(total)}\n\nPor favor, confirmen disponibilidad y costo de envío.`;
+ const msg=`Hola, deseo realizar este pedido en PJG IMPORTS:
+
+DATOS DEL CLIENTE
+Nombre: ${customer.name}
+Celular: ${customer.phone}
+
+DIRECCIÓN DE ENTREGA
+Departamento: ${customer.department}
+Provincia: ${customer.province}
+Distrito: ${customer.district}
+Dirección: ${customer.address}${customer.reference?'\nReferencia: '+customer.reference:''}
+
+PRODUCTOS
+${lines.join('\n')}
+
+Total de productos: ${money(total)}
+
+Por favor, confirmen disponibilidad y costo del envío antes de coordinar el pago.`;
  trackGA4('begin_checkout',{currency:'PEN',value:total,items:analyticsCartItems()});
  trackGA4('whatsapp_order_click',{currency:'PEN',value:total,items:analyticsCartItems()});
  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`,'_blank');
