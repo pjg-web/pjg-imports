@@ -1,9 +1,11 @@
-const CACHE_VERSION = 'pjg-imports-v2';
+const CACHE_VERSION = 'pjg-imports-v3';
 const APP_SHELL = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './icon.svg'
+  './icon.svg',
+  './assets/icons/icon-192.png',
+  './assets/icons/icon-512.png'
 ];
 
 self.addEventListener('install', event => {
