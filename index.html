@@ -138,6 +138,13 @@ footer{background:var(--brown);color:#fff;text-align:center;padding:28px 18px;fo
 /* Porcentaje de ahorro calculado desde el precio normal y el precio de liquidación */
 .discount-badge{position:absolute;z-index:3;top:19px;left:-39px;width:148px;display:flex;align-items:center;justify-content:center;padding:8px 4px;transform:rotate(-45deg);transform-origin:center;background:#d41482;color:#fff;font-size:13px;font-weight:950;line-height:1;letter-spacing:.35px;text-align:center;white-space:nowrap;box-shadow:0 3px 10px #14243b45;border-top:1px solid #ffffffa8;border-bottom:1px solid #ffffffa8;text-shadow:0 1px 2px #6d0644}
 @media(max-width:560px){.discount-badge{top:17px;left:-42px;width:145px;padding:7px 3px;font-size:11px}}
+
+/* Carrito flotante: permanece visible durante toda la navegación */
+.cart-btn{position:fixed;top:auto;right:22px;bottom:24px;transform:none;width:62px;min-width:62px;height:62px;border:2px solid #fff;border-radius:50%;background:linear-gradient(145deg,#F7D98F 0%,#D6A84F 100%);box-shadow:0 5px 0 #9B7028,0 9px 22px rgba(20,43,74,.28);z-index:9}
+.cart-btn::before{font-size:30px}
+.cart-btn span{top:0;right:-3px;min-width:22px;height:22px;padding:0 5px;font-size:11px;box-shadow:0 2px 5px #142b4a35}
+.cart-btn:active{transform:translateY(3px);box-shadow:0 2px 0 #9B7028,0 4px 10px rgba(20,43,74,.2)}
+@media(max-width:560px){.cart-btn{top:auto;right:16px;bottom:20px;width:56px;min-width:56px;height:56px;border-radius:50%;box-shadow:0 4px 0 #9B7028,0 7px 16px rgba(20,43,74,.28)}.cart-btn::before{font-size:27px}.cart-btn span{top:0;right:-3px;min-width:20px;height:20px;font-size:10px}}
 </style>
 <!-- Google Analytics 4 - PJG IMPORTS -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-NVJJ26P5B7"></script>
