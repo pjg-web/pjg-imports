@@ -257,6 +257,21 @@ footer{background:var(--brown);color:#fff;text-align:center;padding:28px 18px;fo
  .welcome-panel{padding:16px 13px}
 }
 
+
+/* Invitación de instalación PJG IMPORTS */
+.install-overlay{position:fixed;inset:0;background:rgba(10,22,40,.62);z-index:120;display:none;align-items:center;justify-content:center;padding:18px}
+.install-overlay.show{display:flex}
+.install-card{width:min(100%,430px);background:#fff;border-radius:24px;padding:25px 22px 20px;text-align:center;box-shadow:0 18px 60px #07162955;position:relative}
+.install-close{position:absolute;right:13px;top:12px;width:34px;height:34px;border:0;border-radius:50%;background:#f0f3f7;color:#142B4A;font-size:23px;cursor:pointer}
+.install-mark{width:66px;height:66px;object-fit:contain;margin:2px auto 10px;display:block}
+.install-card h2{margin:5px 25px 9px;color:#142B4A;font-size:24px}
+.install-card p{color:#667085;font-size:15px;line-height:1.5;margin:0 0 18px}
+.install-primary{display:block;width:100%;border:0;border-radius:13px;background:linear-gradient(110deg,#142B4A,#1d426d);color:#fff;font-size:16px;font-weight:800;padding:15px 12px;cursor:pointer}
+.install-secondary{border:0;background:transparent;color:#667085;font-size:14px;font-weight:700;padding:13px 16px;cursor:pointer}
+.install-help{display:none;text-align:left;background:#f3f7fb;border-radius:12px;padding:12px 14px;margin-top:14px;color:#344054;font-size:13px;line-height:1.5}
+.install-help.show{display:block}
+@media(max-width:420px){.install-card{padding:22px 18px 16px}.install-card h2{font-size:21px}}
+
 </style>
 <!-- Google Analytics 4 - PJG IMPORTS -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-NVJJ26P5B7"></script>
@@ -11498,5 +11513,62 @@ if ('serviceWorker' in navigator) {
   });
 }
 </script>
+
+<div class="install-overlay" id="installOverlay" role="dialog" aria-modal="true" aria-labelledby="installTitle">
+ <div class="install-card">
+  <button class="install-close" id="installClose" type="button" aria-label="Cerrar">×</button>
+  <img class="install-mark" src="./assets/icons/icon-192.png" alt="PJG IMPORTS">
+  <h2 id="installTitle">¡Lleva PJG IMPORTS contigo!</h2>
+  <p>Instala nuestra aplicación en tu celular y disfruta de una experiencia de compra más rápida y cómoda.</p>
+  <button class="install-primary" id="installAction" type="button">INSTALAR APLICACIÓN</button>
+  <div class="install-help" id="installHelp"></div>
+  <button class="install-secondary" id="installLater" type="button">Ahora no, gracias</button>
+ </div>
+</div>
+<script>
+(()=>{
+ const overlay=document.getElementById('installOverlay');
+ if(!overlay)return;
+ const action=document.getElementById('installAction');
+ const help=document.getElementById('installHelp');
+ const close=()=>{overlay.classList.remove('show');try{localStorage.setItem('pjgInstallDismissedAt',String(Date.now()));}catch(e){}};
+ const isStandalone=()=>window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+ if(isStandalone())return;
+ let installPrompt=null;
+ let shown=false;
+ const show=()=>{
+  if(shown||isStandalone())return;
+  try{const dismissed=Number(localStorage.getItem('pjgInstallDismissedAt')||0);if(dismissed&&Date.now()-dismissed<7*24*60*60*1000)return;}catch(e){}
+  shown=true;overlay.classList.add('show');
+ };
+ window.addEventListener('beforeinstallprompt',event=>{
+  event.preventDefault();installPrompt=event;
+  action.textContent='INSTALAR APLICACIÓN';
+ });
+ window.addEventListener('appinstalled',()=>{overlay.classList.remove('show');installPrompt=null;});
+ action.addEventListener('click',async()=>{
+  if(installPrompt){
+   installPrompt.prompt();
+   const choice=await installPrompt.userChoice;
+   installPrompt=null;
+   if(choice&&choice.outcome==='accepted')overlay.classList.remove('show');
+   else close();
+   return;
+  }
+  const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  help.innerHTML=isIOS
+   ? 'Para instalarla en iPhone: toca <strong>Compartir</strong> en Safari y luego <strong>Añadir a pantalla de inicio</strong>.'
+   : 'Si tu navegador permite instalarla, abre el menú <strong>⋮</strong> de Chrome y selecciona <strong>Instalar aplicación</strong> o <strong>Añadir a pantalla de inicio</strong>.';
+  help.classList.add('show');
+  action.textContent='ENTENDIDO';
+  action.onclick=()=>{help.classList.remove('show');action.textContent='INSTALAR APLICACIÓN';action.onclick=null;};
+ });
+ document.getElementById('installClose').addEventListener('click',close);
+ document.getElementById('installLater').addEventListener('click',close);
+ overlay.addEventListener('click',e=>{if(e.target===overlay)close();});
+ window.addEventListener('load',()=>setTimeout(show,1600),{once:true});
+})();
+</script>
+
 </body></html>
 <!-- Actualización de catálogo PJG IMPORTS: imágenes COC-007 incluidas -->
