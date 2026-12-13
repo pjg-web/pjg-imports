@@ -11097,7 +11097,17 @@ const PRODUCTS = [
   }
 ];
 const WHATSAPP_NUMBER = "51945725360"; // WhatsApp PJG IMPORTS (Perú).
-const cart = {};
+const CART_STORAGE_KEY = "pjg_imports_cart_v1";
+const cart = (()=>{
+ try {
+  const saved = JSON.parse(localStorage.getItem(CART_STORAGE_KEY) || "{}");
+  return saved && typeof saved === "object" && !Array.isArray(saved) ? saved : {};
+ } catch(e) { return {}; }
+})();
+function saveCart(){
+ try { localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart)); }
+ catch(e) { console.warn("No se pudo guardar el carrito en este navegador.", e); }
+}
 const money = n => "S/ " + Number(n).toFixed(2);
 
 // Eventos de comercio electrónico para Google Analytics 4.
@@ -11201,6 +11211,7 @@ function updateCart(){
   if(!p||!p.available||productStock(p)<=0)delete cart[code];
   else cart[code]=Math.min(Math.max(1,Number(cart[code])||1),productStock(p));
  });
+ saveCart();
  const count=Object.values(cart).reduce((a,b)=>a+b,0);
  document.getElementById('cartCount').textContent=count;
  const rows=Object.entries(cart).map(([code,qty])=>{
