@@ -272,6 +272,19 @@ footer{background:var(--brown);color:#fff;text-align:center;padding:28px 18px;fo
 .install-help.show{display:block}
 @media(max-width:420px){.install-card{padding:22px 18px 16px}.install-card h2{font-size:21px}}
 
+
+/* Invitación al canal oficial de difusión de WhatsApp */
+.channel-invite{max-width:1160px;margin:16px auto 22px;padding:0 20px}
+.channel-invite-panel{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:19px 24px;border:1px solid #cde8e7;border-radius:17px;background:linear-gradient(105deg,#effbfa 0%,#f7fcff 55%,#fff9ed 100%);box-shadow:0 5px 16px #19364a0c}
+.channel-invite-copy{display:flex;align-items:center;gap:14px;min-width:0}
+.channel-invite-icon{flex:0 0 48px;width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:#d9f5e8;font-size:27px}
+.channel-invite h2{margin:0 0 5px;color:#19334d;font-size:19px}
+.channel-invite p{margin:0;color:#536779;font-size:13px;line-height:1.45}
+.channel-invite-link{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:43px;padding:0 17px;border-radius:11px;background:#16834b;color:#fff;text-decoration:none;font-size:12px;font-weight:850;letter-spacing:.25px}
+.channel-invite-link:hover{filter:brightness(.94)}
+.channel-footer-link{display:inline-block;margin-top:10px;color:#fff;text-decoration:underline;text-underline-offset:3px;font-weight:800}
+@media(max-width:600px){.channel-invite{margin:12px auto 16px;padding:0 12px}.channel-invite-panel{align-items:stretch;flex-direction:column;padding:17px;border-radius:15px;gap:13px}.channel-invite h2{font-size:17px}.channel-invite p{font-size:12px}.channel-invite-link{width:100%;min-height:42px}}
+
 </style>
 <!-- Google Analytics 4 - PJG IMPORTS -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-NVJJ26P5B7"></script>
@@ -301,6 +314,15 @@ footer{background:var(--brown);color:#fff;text-align:center;padding:28px 18px;fo
  <button class="campaign-arrow campaign-next" type="button" aria-label="Campaña siguiente">›</button>
  <div class="campaign-dots" aria-label="Elegir campaña"><button class="is-active" type="button" data-go-slide="0" aria-label="Ver Navidad"></button><button type="button" data-go-slide="1" aria-label="Ver Año Nuevo"></button><button type="button" data-go-slide="2" aria-label="Ver Juguetes"></button></div>
 </section>
+<section class="channel-invite" aria-label="Canal de difusión PJG IMPORTS">
+ <div class="channel-invite-panel">
+  <div class="channel-invite-copy">
+   <div class="channel-invite-icon" aria-hidden="true">📢</div>
+   <div><h2>¡Únete al canal de PJG IMPORTS!</h2><p>Entérate primero de nuevos productos, novedades y promociones. Síguenos en nuestro canal oficial de WhatsApp.</p></div>
+  </div>
+  <a class="channel-invite-link" href="https://whatsapp.com/channel/0029Vb5xcvbAjPXVehveI51w" target="_blank" rel="noopener">UNIRME AL CANAL DE WHATSAPP ↗</a>
+ </div>
+</section>
 <section class="welcome" id="welcomePanel">
  <div class="welcome-panel">
   <div class="welcome-copy">
@@ -310,6 +332,7 @@ footer{background:var(--brown);color:#fff;text-align:center;padding:28px 18px;fo
    <div class="welcome-actions">
     <a class="welcome-cta primary" href="#products">Explorar productos <span aria-hidden="true">→</span></a>
     <a class="welcome-cta secondary" href="https://wa.me/51936234524" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+    <a class="welcome-cta secondary" href="https://whatsapp.com/channel/0029Vb5xcvbAjPXVehveI51w" target="_blank" rel="noopener">📢 Unirme al canal</a>
    </div>
   </div>
   <div class="welcome-side">
@@ -363,7 +386,7 @@ footer{background:var(--brown);color:#fff;text-align:center;padding:28px 18px;fo
 <nav class="category-home-nav" id="categoryHomeNav" aria-label="Navegación de categoría"><button class="category-home-btn" type="button" onclick="goHome()" aria-label="Ir a la pantalla principal">⌂ <span>INICIO</span></button><button class="category-back-btn" type="button" onclick="goBack()" aria-label="Regresar a la página anterior">← <span>REGRESAR</span></button></nav>
 <section class="controls"><input id="search" class="search" type="search" placeholder="Buscar por nombre o código..." aria-label="Buscar productos"><select id="category" class="filter"><option value="all">Todas las categorías</option><option value="ACCESORIOS PERSONALES">Accesorios Personales</option><option value="ALIMENTOS">Alimentos</option><option value="AÑO NUEVO">Año Nuevo</option><option value="BAÑO">Baño</option><option value="BEBÉ">Bebé</option><option value="COCINA">Cocina</option><option value="ELECTRODOMESTICOS">Electrodomesticos</option><option value="ENVASE PARA BEBIDAS">Envase Para Bebidas</option><option value="EQUIPAJE Y BOLSOS">Equipaje Y Bolsos</option><option value="FERRETERIA">Ferreteria</option><option value="HALLOWEEN">Halloween</option><option value="HOGAR">Hogar</option><option value="JUGUETES">Juguetes</option><option value="LIMPIEZA">Limpieza</option><option value="NAVIDAD">Navidad</option><option value="ROPA">Ropa</option><option value="SALUD Y BELLEZA">Salud Y Belleza</option><option value="TECNOLOGIA">Tecnologia</option><option value="UTILES DE ESCRITORIO">Utiles De Escritorio</option><option value="VARIOS">Varios</option></select><select id="availability" class="filter"><option value="all">Todos los productos</option><option value="available">Disponibles</option><option value="sold">Agotados</option><option value="offers">En oferta</option></select></section>
 <div class="count" id="count"></div><main class="grid" id="products"></main>
-<footer><div class="gold">PJG IMPORTS</div><p>IMPORTAMOS CALIDAD, ENTREGAMOS CONFIANZA.</p></footer>
+<footer><div class="gold">PJG IMPORTS</div><p>IMPORTAMOS CALIDAD, ENTREGAMOS CONFIANZA.</p><a class="channel-footer-link" href="https://whatsapp.com/channel/0029Vb5xcvbAjPXVehveI51w" target="_blank" rel="noopener">Únete a nuestro canal de difusión de WhatsApp</a></footer>
 <div class="overlay" id="cartOverlay" onclick="if(event.target===this)closeCart()"><div class="modal cart-modal" role="dialog" aria-modal="true" aria-labelledby="cartTitle"><div class="modal-head"><div><h3 id="cartTitle">Tu carrito</h3><p class="cart-subtitle">Revisa tus productos antes de realizar el pedido.</p></div><button class="close" aria-label="Cerrar carrito" onclick="closeCart()">×</button></div><div class="cart-list" id="cartList"></div><div class="cart-summary"><div class="total"><span>Total del pedido</span><span id="cartTotal">S/ 0.00</span></div><button class="checkout" id="checkoutButton" onclick="checkout()" disabled>Continuar con mis datos</button></div><form id="customerForm" class="customer-form" onsubmit="sendWhatsAppOrder(event)" style="display:none"><h4>Datos para coordinar tu pedido</h4><p class="form-intro">Completa tus datos de contacto y entrega. Revisaremos contigo la disponibilidad y el costo del envío por WhatsApp.</p><label for="customerName">Nombre y apellido *</label><input id="customerName" name="customerName" type="text" autocomplete="name" maxlength="100" required placeholder="Como podemos llamarte"><label for="customerPhone">Celular de contacto *</label><input id="customerPhone" name="customerPhone" type="tel" inputmode="numeric" autocomplete="tel-national" pattern="[0-9]{9}" maxlength="9" minlength="9" required placeholder="9 dígitos"><div class="form-grid"><div><label for="customerDepartment">Departamento *</label><input id="customerDepartment" name="customerDepartment" type="text" autocomplete="address-level1" maxlength="60" required placeholder="Ej. Lima"></div><div><label for="customerProvince">Provincia *</label><input id="customerProvince" name="customerProvince" type="text" autocomplete="address-level2" maxlength="60" required placeholder="Ej. Huaral"></div></div><label for="customerDistrict">Distrito *</label><input id="customerDistrict" name="customerDistrict" type="text" autocomplete="address-level3" maxlength="60" required placeholder="Tu distrito"><label for="customerAddress">Dirección de entrega *</label><textarea id="customerAddress" name="customerAddress" rows="2" maxlength="220" autocomplete="street-address" required placeholder="Avenida, calle, número, urbanización, etc."></textarea><label for="customerReference">Referencia (opcional)</label><input id="customerReference" name="customerReference" type="text" maxlength="160" placeholder="Cerca de..."><button class="checkout send-order" type="submit">Enviar pedido por WhatsApp</button><button class="back-to-cart" type="button" onclick="hideCheckoutForm()">Volver al carrito</button><p class="privacy-note">Tus datos se utilizarán únicamente para coordinar este pedido. No solicitamos claves ni datos de tarjetas.</p></form><p class="note" id="waNote">El pedido se enviará al WhatsApp de PJG IMPORTS: 936 234 524. El costo del envío se coordina por separado.</p></div></div>
 <script>
 const PRODUCTS = [
