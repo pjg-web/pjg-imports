@@ -11273,7 +11273,8 @@ function goHome(){
  document.getElementById('search').value='';
  render();
  window.scrollTo({top:0,behavior:'smooth'});
-}\nfunction showProductByCode(code){
+}
+function showProductByCode(code){
  document.getElementById('category').value='all';
  document.getElementById('availability').value='all';
  document.getElementById('search').value=code;
@@ -11317,7 +11318,9 @@ function render(){
  const quickCategories=document.getElementById('quickCategories');
  const campaignCarousel=document.getElementById('campaignCarousel');
  const trustStrip=document.querySelector('.trust-strip');
- const categoryHomeNav=document.getElementById('categoryHomeNav');\n if(categoryHomeNav) categoryHomeNav.style.display=(c!=='all'||q||f!=='all')?'block':'none';\n const isHome=(c==='all'&&!q&&f==='all');
+ const categoryHomeNav=document.getElementById('categoryHomeNav');
+ if(categoryHomeNav) categoryHomeNav.style.display=(c!=='all'||q||f!=='all')?'block':'none';
+ const isHome=(c==='all'&&!q&&f==='all');
  if(welcomePanel) welcomePanel.style.display=isHome?'block':'none';
  if(quickCategories) quickCategories.style.display=isHome?'block':'none';
  if(campaignCarousel) campaignCarousel.style.display=isHome?'block':'none';
