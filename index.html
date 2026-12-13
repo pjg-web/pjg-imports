@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#12C8C5">
+<meta name="description" content="PJG IMPORTS: productos de calidad, ventas al por mayor y menor, envíos a todo el Perú.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="PJG IMPORTS">
 <title>PJG IMPORTS | Tienda virtual</title>
 <style>
 :root{--navy:#142B4A;--gold:#D6A84F;--turquoise:#12C8C5;--pink:#C51B9B;--brown:#142B4A;--ink:#18283d;--muted:#667085;--paper:#ffffff;--line:#e3e7ed}
@@ -11317,5 +11323,13 @@ function closePhotoViewer(){document.getElementById('photoViewer').style.display
 document.addEventListener('click',e=>{const im=e.target.closest('.photo img,.gallery img');if(!im)return;const card=im.closest('.card');const code=card.querySelector('.code').textContent;const p=PRODUCTS.find(x=>x.code===code);if(!p)return;trackGA4('select_item',{item_list_name:p.category,items:[analyticsItem(p,1)]});const all=[p.image,...(p.gallery||[])];const idx=all.indexOf(im.getAttribute('src'));openPhoto(code,Math.max(0,idx));});
 document.addEventListener('keydown',e=>{if(document.getElementById('photoViewer').style.display!=='flex')return;if(e.key==='Escape')closePhotoViewer();if(e.key==='ArrowRight')movePhoto(1);if(e.key==='ArrowLeft')movePhoto(-1);});
 let startX=0;document.getElementById('photoViewer').addEventListener('touchstart',e=>{startX=e.changedTouches[0].screenX},{passive:true});document.getElementById('photoViewer').addEventListener('touchend',e=>{const dx=e.changedTouches[0].screenX-startX;if(Math.abs(dx)>45)movePhoto(dx<0?1:-1)},{passive:true});
-</script></body></html>
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(err => console.warn('No se pudo activar el modo aplicación:', err));
+  });
+}
+</script>
+</body></html>
 <!-- Actualización de catálogo PJG IMPORTS: imágenes COC-007 incluidas -->
