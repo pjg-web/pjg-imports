@@ -1,0 +1,22 @@
+{
+  "id": "./",
+  "name": "PJG IMPORTS",
+  "short_name": "PJG IMPORTS",
+  "description": "Importamos calidad, entregamos confianza.",
+  "lang": "es-PE",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#142B4A",
+  "categories": ["shopping"],
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
