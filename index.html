@@ -12,9 +12,10 @@ header{position:relative;background:linear-gradient(105deg,#12C8C5 0%,#258FE8 48
 .brand{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;position:relative;min-height:108px;max-width:520px;margin:0 auto;background:#fff;border-radius:0 0 16px 16px;padding:10px 18px;box-shadow:0 3px 14px #12384a12}
 .brand-logo{display:block;width:min(230px,56vw);max-height:78px;object-fit:contain;object-position:center;background:transparent;border-radius:0;padding:0;mix-blend-mode:normal}
 .brand h1{font-size:27px;letter-spacing:2px;margin:0;color:var(--ink)}.brand>div{text-align:center}.slogan{font-size:10px;color:#526477;letter-spacing:1px;margin-top:2px}
-.cart-btn{position:absolute;right:max(20px,calc((100vw - 1200px)/2));top:50%;transform:translateY(-50%);width:44px;height:44px;padding:0;border:1px solid #ffffffa8;color:#fff;background:#ffffff20;border-radius:11px;font-size:0;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:2px}
-.cart-btn span{font-size:11px}
-.cart-btn::before{content:"🛒";font-size:18px}
+.cart-btn{position:absolute;right:12px;top:50%;transform:translateY(-50%);min-width:94px;height:54px;padding:6px 11px;border:2px solid #fff;color:#142B4A;background:linear-gradient(135deg,#FFE7A8 0%,#D6A84F 100%);border-radius:15px;font-size:11px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;box-shadow:0 4px 0 #9B7028,0 7px 15px rgba(20,43,74,.25);text-shadow:0 1px 0 rgba(255,255,255,.35);z-index:5}
+.cart-btn span{display:inline-flex;align-items:center;justify-content:center;min-width:21px;height:21px;padding:0 5px;border-radius:50px;background:#C51B9B;color:#fff;font-size:11px;font-weight:900;border:1px solid #fff}
+.cart-btn::before{content:"🛒";font-size:23px;line-height:1}
+.cart-btn:active{transform:translateY(calc(-50% + 3px));box-shadow:0 1px 0 #9B7028,0 3px 8px rgba(20,43,74,.2)}
 .hero:empty{display:none}.hero{max-width:1200px;margin:0 auto;padding:0 20px}.category-cover{display:none;width:100%;max-width:760px;height:auto;margin:22px auto 18px;border-radius:14px}
 .controls{max-width:1200px;margin:0 auto;padding:18px 20px 22px;display:flex;gap:12px;flex-wrap:wrap}
 .search{flex:1;min-width:230px;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:15px;background:white;outline-color:var(--turquoise)}
