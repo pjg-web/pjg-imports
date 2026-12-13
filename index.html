@@ -151,6 +151,31 @@ footer{background:var(--brown);color:#fff;text-align:center;padding:28px 18px;fo
 .cart-btn span{top:0;right:-3px;min-width:22px;height:22px;padding:0 5px;font-size:11px;box-shadow:0 2px 5px #142b4a35}
 .cart-btn:active{transform:translateY(3px);box-shadow:0 2px 0 #9B7028,0 4px 10px rgba(20,43,74,.2)}
 @media(max-width:560px){.cart-btn{top:auto;right:16px;bottom:20px;width:56px;min-width:56px;height:56px;border-radius:50%;box-shadow:0 4px 0 #9B7028,0 7px 16px rgba(20,43,74,.28)}.cart-btn::before{font-size:27px}.cart-btn span{top:0;right:-3px;min-width:20px;height:20px;font-size:10px}}
+
+/* Ajuste visual de portada principal: banners completos, claros y sin recortes */
+.campaign-track{
+  min-height:clamp(250px,31vw,390px);
+  background:linear-gradient(115deg,#e9fbfa 0%,#ffffff 48%,#fff8e8 100%);
+  border:1px solid #dcece9;
+  box-shadow:0 12px 28px rgba(20,43,74,.09);
+}
+.campaign-slide{min-height:inherit;background:transparent}
+.campaign-slide>img{
+  object-fit:contain;
+  object-position:center;
+  background:linear-gradient(115deg,#e9fbfa 0%,#ffffff 48%,#fff8e8 100%);
+}
+.campaign-slide[role="button"]{cursor:pointer}
+.campaign-slide:focus-visible{outline:3px solid #D6A84F;outline-offset:-5px}
+@media(max-width:600px){
+  .campaign-track{min-height:clamp(205px,58vw,285px);border-radius:16px}
+  .campaign-slide{min-height:inherit}
+  .campaign-slide>img{object-fit:contain;object-position:center}
+}
+@media(prefers-reduced-motion:reduce){
+  .campaign-slide{transition:none}
+}
+
 </style>
 <!-- Google Analytics 4 - PJG IMPORTS -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-NVJJ26P5B7"></script>
