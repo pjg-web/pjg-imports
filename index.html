@@ -176,6 +176,39 @@ footer{background:var(--brown);color:#fff;text-align:center;padding:28px 18px;fo
   .campaign-slide{transition:none}
 }
 
+
+/* Secciones comerciales de inicio: destacados, ofertas y categorías */
+.quick-categories{padding-top:22px;padding-bottom:24px}
+.quick-heading h3{color:#142B4A}
+.category-tile{border:1px solid #e4ecec;border-radius:16px;background:linear-gradient(145deg,#ffffff,#f0fbfa);box-shadow:0 5px 15px rgba(20,43,74,.06);transition:transform .18s ease,box-shadow .18s ease}
+.category-tile:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(20,43,74,.12)}
+.category-tile-photo{border-radius:12px;overflow:hidden;background:#f5fbfa}
+.category-tile-photo img{transition:transform .25s ease}
+.category-tile:hover .category-tile-photo img{transform:scale(1.04)}
+.home-products{max-width:1200px;margin:22px auto 30px;padding:0 20px}
+.home-products-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:14px}
+.home-products-head h3{margin:0;color:#142B4A;font-size:clamp(19px,3vw,25px);font-weight:900}
+.home-products-head p{margin:5px 0 0;color:#667085;font-size:13px}
+.home-products-head .home-view-all{border:0;background:transparent;color:#126e70;font-weight:800;cursor:pointer;padding:8px 0}
+.home-product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.home-product{min-width:0;overflow:hidden;border:1px solid #e6eeee;border-radius:16px;background:#fff;box-shadow:0 5px 16px rgba(20,43,74,.06);display:flex;flex-direction:column}
+.home-product-photo{height:178px;padding:10px;background:linear-gradient(145deg,#f1fbfa,#fff8ec);display:flex;align-items:center;justify-content:center;position:relative}
+.home-product-photo img{width:100%;height:100%;object-fit:contain}
+.home-product-tag{position:absolute;top:9px;left:9px;border-radius:20px;padding:5px 8px;background:#142B4A;color:white;font-size:10px;font-weight:900}
+.home-product-info{padding:12px;display:flex;flex-direction:column;gap:7px;flex:1}
+.home-product-name{font-size:12px;line-height:1.35;font-weight:850;color:#142B4A;text-transform:uppercase;min-height:32px}
+.home-product-code{font-size:10px;color:#8792a2}
+.home-product-prices{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.home-product-old{font-size:11px;color:#7b8492;text-decoration:line-through}
+.home-product-price{font-size:19px;font-weight:900;color:#c51b78}
+.home-product-actions{display:flex;gap:7px;margin-top:auto}
+.home-product-actions button{flex:1;border:0;border-radius:9px;padding:9px 6px;font-size:11px;font-weight:850;cursor:pointer}
+.home-product-view{background:#eef7f6;color:#126e70}
+.home-product-add{background:#142B4A;color:#fff}
+.home-empty{padding:18px;border:1px dashed #d5e2e2;border-radius:14px;color:#687385;text-align:center;font-size:13px}
+@media(max-width:760px){.home-product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.home-product-photo{height:150px}.home-product-info{padding:10px}.home-products{padding:0 12px}.home-products-head{align-items:center}}
+@media(max-width:360px){.home-product-photo{height:128px}.home-product-actions button{font-size:10px;padding:8px 4px}}
+
 </style>
 <!-- Google Analytics 4 - PJG IMPORTS -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-NVJJ26P5B7"></script>
@@ -249,6 +282,15 @@ footer{background:var(--brown);color:#fff;text-align:center;padding:28px 18px;fo
   <button class="category-tile" data-category="VARIOS" aria-label="Ver productos de Varios"><span class="category-tile-photo"><img src="assets/varios/Gemini_Generated_Image_immz2ximmz2ximmz.png" alt="Varios" loading="lazy" onerror="this.style.display='none'"></span><span class="category-tile-name">Varios</span></button>
  </div>
  <button class="category-view-all category-tile" data-category="all">Ver todos los productos <span aria-hidden="true">→</span></button>
+</section>
+
+<section class="home-products" id="featuredProducts" aria-label="Productos destacados">
+ <div class="home-products-head"><div><h3>⭐ Productos destacados</h3><p>Una selección de productos disponibles para ti.</p></div><button class="home-view-all" type="button" onclick="showAllProducts()">Ver todo →</button></div>
+ <div class="home-product-grid" id="featuredGrid"></div>
+</section>
+<section class="home-products" id="specialOffers" aria-label="Ofertas especiales">
+ <div class="home-products-head"><div><h3>💛 Ofertas especiales</h3><p>Precios de liquidación en productos disponibles.</p></div><button class="home-view-all" type="button" onclick="showAllOffers()">Ver ofertas →</button></div>
+ <div class="home-product-grid" id="offersGrid"></div>
 </section>
 <section class="trust-strip" aria-label="Ventajas de comprar en PJG IMPORTS">
  <div class="trust-item"><b>📦</b> Variedad de productos</div>
@@ -11163,6 +11205,42 @@ function orderedProductImages(p){
  const gallery = Array.isArray(p.gallery) ? p.gallery : [];
  return [cover, ...gallery.filter(src => src && src !== cover)];
 }
+
+function homeProductCard(p,tag){
+ const oldPrice=Number(p.price),salePrice=Number(p.liquidation);
+ const saving=oldPrice>0&&salePrice<oldPrice?Math.round((oldPrice-salePrice)/oldPrice*100):0;
+ const photo=p.image?'<img src="'+p.image+'" alt="'+p.name.replace(/"/g,'&quot;')+'" loading="lazy" decoding="async">':'<span>Foto pendiente</span>';
+ return '<article class="home-product"><div class="home-product-photo">'+photo+(tag?'<span class="home-product-tag">'+tag+'</span>':'')+'</div><div class="home-product-info"><div class="home-product-name">'+p.name+'</div><div class="home-product-code">'+p.code+'</div><div class="home-product-prices">'+(saving?'<span class="home-product-old">'+money(oldPrice)+'</span>':'')+'<span class="home-product-price">'+money(salePrice)+'</span></div><div class="home-product-actions"><button class="home-product-view" type="button" onclick="showProductByCode(\''+p.code+'\')">Ver producto</button><button class="home-product-add" type="button" onclick="addToCart(\''+p.code+'\')">Agregar</button></div></div></article>';
+}
+function updateHomeSections(isHome){
+ const featured=document.getElementById('featuredProducts');
+ const offers=document.getElementById('specialOffers');
+ if(featured)featured.style.display=isHome?'block':'none';
+ if(offers)offers.style.display=isHome?'block':'none';
+ if(!isHome)return;
+ const available=PRODUCTS.filter(p=>p.available&&Number(p.stock)>0&&Number(p.liquidation)>0);
+ const discountRate=p=>Number(p.price)>0?Math.max(0,(Number(p.price)-Number(p.liquidation))/Number(p.price)):0;
+ const featuredItems=[...available].sort((a,b)=>discountRate(b)-discountRate(a)||Number(b.stock)-Number(a.stock)||a.code.localeCompare(b.code)).slice(0,8);
+ const offerItems=available.filter(p=>Number(p.price)>Number(p.liquidation)).sort((a,b)=>discountRate(b)-discountRate(a)||a.code.localeCompare(b.code)).slice(0,8);
+ document.getElementById('featuredGrid').innerHTML=featuredItems.length?featuredItems.map(p=>homeProductCard(p,'DESTACADO')).join(''):'<div class="home-empty">Pronto tendremos productos destacados disponibles.</div>';
+ document.getElementById('offersGrid').innerHTML=offerItems.length?offerItems.map(p=>homeProductCard(p,'OFERTA')).join(''):'<div class="home-empty">Estamos preparando nuevas ofertas para ti.</div>';
+}
+function showProductByCode(code){
+ document.getElementById('category').value='all';
+ document.getElementById('availability').value='all';
+ document.getElementById('search').value=code;
+ render();
+ document.getElementById('products').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function showAllProducts(){
+ document.getElementById('category').value='all';document.getElementById('availability').value='available';document.getElementById('search').value='';render();
+ document.getElementById('products').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function showAllOffers(){
+ document.getElementById('category').value='all';document.getElementById('availability').value='available';document.getElementById('search').value='';render();
+ document.getElementById('products').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
 function render(){
  const q=document.getElementById('search').value.trim().toLowerCase();
  const f=document.getElementById('availability').value;
@@ -11226,6 +11304,7 @@ function render(){
  <div class="info"><div class="code">${p.code}</div><div class="name">${p.name}</div><div class="category-tag">${p.category}</div>${p.description?`<div class="description" style="margin:7px 0;color:#43536a;font-size:13px;font-weight:600">${p.description}</div>`:""}<div class="status">${p.available?'● DISPONIBLE':'● AGOTADO'}</div>
  <div class="prices"><div><div class="price-label">Precio</div><div class="price ${p.available?'regular-crossed':''}">${money(p.price)}</div></div>${p.available?`<div><div class="liquidation-label">PRECIO LIQUIDACIÓN</div><div class="liquidation">${money(p.liquidation)}</div></div>`:""}</div>
  <button class="add" ${p.available?'':'disabled'} onclick="addToCart('${p.code}')">${p.available?'Agregar al carrito':'No disponible'}</button></div></article>`).join(''):'<div class="empty">No encontramos productos con esa búsqueda.</div>';
+ updateHomeSections(isHome);
 }
 function productStock(p){return Math.max(0,Number(p&&p.stock)||0);}
 function addToCart(code){
