@@ -11538,7 +11538,7 @@ if ('serviceWorker' in navigator) {
  let shown=false;
  const show=()=>{
   if(shown||isStandalone())return;
-  try{const dismissed=Number(localStorage.getItem('pjgInstallDismissedAt')||0);if(dismissed&&Date.now()-dismissed<7*24*60*60*1000)return;}catch(e){}
+  try{const dismissed=Number(localStorage.getItem('pjgInstallDismissedAt')||0);if(dismissed&&Date.now()-dismissed<48*60*60*1000)return;}catch(e){}
   shown=true;overlay.classList.add('show');
  };
  window.addEventListener('beforeinstallprompt',event=>{
