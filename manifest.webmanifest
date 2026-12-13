@@ -15,9 +15,9 @@
   ],
   "icons": [
     {
-      "src": "./logo-pjg.jpg",
+      "src": "./pjg-logo-cropped.png",
       "sizes": "any",
-      "type": "image/jpeg",
+      "type": "image/png",
       "purpose": "any"
     }
   ]
