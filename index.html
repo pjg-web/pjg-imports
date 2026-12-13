@@ -209,6 +209,46 @@ footer{background:var(--brown);color:#fff;text-align:center;padding:28px 18px;fo
 @media(max-width:760px){.home-product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.home-product-photo{height:150px}.home-product-info{padding:10px}.home-products{padding:0 12px}.home-products-head{align-items:center}}
 @media(max-width:360px){.home-product-photo{height:128px}.home-product-actions button{font-size:10px;padding:8px 4px}}
 
+
+/* Ajustes de portada móvil: más contenido visible y navegación despejada */
+.welcome{margin:16px auto 6px}
+.welcome-panel{padding:clamp(20px,3vw,34px);gap:18px}
+.welcome h2{max-width:680px}
+.welcome-copy p{line-height:1.5}
+.welcome-benefit{min-height:92px}
+.category-tile-photo{background:linear-gradient(145deg,#f3fbfa,#f8f9fc)}
+.category-tile-photo img{object-fit:contain;padding:5px}
+.category-tile-name{display:block;padding:10px 7px 12px;font-size:13px;font-weight:800;line-height:1.25;color:#24364b}
+@media(max-width:700px){
+ .welcome{margin:10px auto 4px;padding:0 12px}
+ .welcome-panel{padding:18px 16px;gap:13px;border-radius:19px}
+ .welcome-kicker{font-size:10px;padding:6px 9px}
+ .welcome h2{font-size:clamp(25px,7vw,30px);line-height:1.08;margin:11px 0 8px;letter-spacing:-.55px}
+ .welcome-copy p{font-size:13px;line-height:1.48;margin:0 0 13px}
+ .welcome-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ .welcome-cta{min-height:44px;padding:0 9px;border-radius:10px;font-size:12px;text-align:center}
+ .welcome-side{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .welcome-benefit{min-height:75px;padding:10px;border-radius:13px}
+ .welcome-benefit .benefit-icon{font-size:19px}
+ .welcome-benefit strong{font-size:12px;line-height:1.2;margin:5px 0 3px}
+ .welcome-benefit small{font-size:10px;line-height:1.3}
+ .quick-categories{margin-top:12px}
+ .quick-heading{display:block;margin-bottom:9px}
+ .quick-heading h3{font-size:18px}
+ .quick-heading span{display:block;margin-top:3px;font-size:11px}
+ .category-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .category-tile{border-radius:13px}
+ .category-tile-photo{aspect-ratio:1.45/1}
+ .category-tile-name{font-size:12px;padding:8px 5px 10px}
+ .cart-btn{right:14px;bottom:82px;top:auto;width:54px;min-width:54px;height:54px}
+ .cart-btn::before{font-size:23px}
+}
+@media(max-width:380px){
+ .welcome-actions{grid-template-columns:1fr}
+ .welcome-cta{font-size:13px}
+ .welcome-panel{padding:16px 13px}
+}
+
 </style>
 <!-- Google Analytics 4 - PJG IMPORTS -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-NVJJ26P5B7"></script>
