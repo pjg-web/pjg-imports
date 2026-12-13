@@ -11237,8 +11237,8 @@ function showAllProducts(){
  document.getElementById('products').scrollIntoView({behavior:'smooth',block:'start'});
 }
 function showAllOffers(){
- document.getElementById('category').value='all';document.getElementById('availability').value='available';document.getElementById('search').value='';render();
- document.getElementById('products').scrollIntoView({behavior:'smooth',block:'start'});
+ const section=document.getElementById('specialOffers');
+ if(section)section.scrollIntoView({behavior:'smooth',block:'start'});
 }
 
 function render(){
