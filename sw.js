@@ -1,10 +1,10 @@
-const CACHE_VERSION = 'pjg-imports-v6';
+const CACHE_VERSION = 'pjg-imports-v7';
 const APP_SHELL = [
   './',
   './index.html',
   './manifest.webmanifest',
   './icon.svg',
-  './logo-pjg.jpg',
+  './pjg-logo-cropped.png',
   './assets/icons/icon-192.png',
   './assets/icons/icon-512.png'
 ];
