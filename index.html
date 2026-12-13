@@ -11249,24 +11249,29 @@ function sendWhatsAppOrder(event){
  };
  const lines=Object.entries(cart).map(([code,q])=>{const p=PRODUCTS.find(x=>x.code===code);return p?`• ${p.name} (${code}) x ${q} = ${money(p.liquidation*q)}`:null;}).filter(Boolean);
  const total=Object.entries(cart).reduce((sum,[code,q])=>{const p=PRODUCTS.find(x=>x.code===code);return sum+(p?Number(p.liquidation)*q:0);},0);
- const msg=`Hola, deseo realizar este pedido en PJG IMPORTS:
+ const msg=`¡Hola, PJG IMPORTS! 👋😊
+Quiero realizar el siguiente pedido:
 
-DATOS DEL CLIENTE
-Nombre: ${customer.name}
-Celular: ${customer.phone}
-
-DIRECCIÓN DE ENTREGA
-Departamento: ${customer.department}
-Provincia: ${customer.province}
-Distrito: ${customer.district}
-Dirección: ${customer.address}${customer.reference?'\nReferencia: '+customer.reference:''}
-
-PRODUCTOS
+🛍️ *MI PEDIDO*
 ${lines.join('\n')}
 
-Total de productos: ${money(total)}
+💰 *TOTAL DE PRODUCTOS: ${money(total)}*
 
-Por favor, confirmen disponibilidad y costo del envío antes de coordinar el pago.`;
+👤 *DATOS DEL CLIENTE*
+🙋 Nombre: ${customer.name}
+📱 Celular: ${customer.phone}
+
+📦 *DIRECCIÓN DE ENTREGA*
+🗺️ Departamento: ${customer.department}
+📍 Provincia: ${customer.province}
+🏘️ Distrito: ${customer.district}
+🏠 Dirección: ${customer.address}${customer.reference?'\n🧭 Referencia: '+customer.reference:''}
+
+🚚 Por favor, confirmen la disponibilidad de los productos y el costo del envío.
+💳 Quedo atento(a) a las indicaciones para continuar con el pedido.
+
+✨ ¡Gracias por elegir PJG IMPORTS!
+*IMPORTAMOS CALIDAD, ENTREGAMOS CONFIANZA.*`;
  trackGA4('begin_checkout',{currency:'PEN',value:total,items:analyticsCartItems()});
  trackGA4('whatsapp_order_click',{currency:'PEN',value:total,items:analyticsCartItems()});
  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`,'_blank');
