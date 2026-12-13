@@ -100,6 +100,8 @@ footer{background:var(--brown);color:#fff;text-align:center;padding:28px 18px;fo
 .category-tile:hover,.category-tile:focus-visible{transform:translateY(-4px);box-shadow:0 9px 22px #19364a1a;border-color:#12aeb7;outline:none}
 .category-tile-photo{display:flex;align-items:center;justify-content:center;aspect-ratio:1.35/1;background:linear-gradient(145deg,#e8fbfa,#f6f9fc);overflow:hidden}
 .category-tile-photo img{width:100%;height:100%;object-fit:cover;transition:transform .55s cubic-bezier(.2,.7,.2,1),filter .55s ease;animation:categoryImageDrift 7s ease-in-out infinite;transform-origin:center}
+/* Asegura que las portadas de estas tres categorías se vean completas y sin transparencia */
+.category-tile[data-category="NAVIDAD"] .category-tile-photo img,.category-tile[data-category="JUGUETES"] .category-tile-photo img,.category-tile[data-category="AÑO NUEVO"] .category-tile-photo img{opacity:1!important;visibility:visible!important;filter:none!important;mix-blend-mode:normal!important}
 .category-tile:nth-child(3n+2) .category-tile-photo img{animation-delay:-2.3s}
 .category-tile:nth-child(3n) .category-tile-photo img{animation-delay:-4.6s}
 .category-tile:hover .category-tile-photo img,.category-tile:focus-visible .category-tile-photo img{transform:scale(1.09);filter:saturate(1.08)}
