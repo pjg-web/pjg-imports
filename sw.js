@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'pjg-imports-v1';
+const CACHE_VERSION = 'pjg-imports-v2';
 const APP_SHELL = [
   './',
   './index.html',
